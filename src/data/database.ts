@@ -19,6 +19,15 @@ export async function migrateDatabase(db: SQLiteDatabase) {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   const currentVersion = row?.user_version ?? 0;
 
+  if (currentVersion > DATABASE_VERSION) {
+    throw new Error('This database requires a newer version of BattleReef. Update the app to continue.');
+  }
+  await db.withTransactionAsync(async () => {
+    await applyMigrations(db, currentVersion);
+  });
+}
+
+async function applyMigrations(db: SQLiteDatabase, currentVersion: number) {
   if (currentVersion < 1) {
     await db.execAsync(`
       CREATE TABLE IF NOT EXISTS aquariums (

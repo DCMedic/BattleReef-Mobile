@@ -1,0 +1,14 @@
+# BattleReef Mobile interface
+
+Use the official assets in assets/brand and the existing Brand and Layout tokens.
+Keep the five tabs, dark surfaces, cyan actions, labeled inputs, readable error
+messages and safe-area spacing. Allow long tank names to wrap. Expose selected,
+disabled and pending states to assistive technology. Keep restore accessible
+without a profile. Use native permissions only on supported platforms.
+Never show another tank's data under the active profile. Preserve local records
+on failure and distinguish completed recurring tasks from their next occurrence.
+
+Before release, check first use, populated and failure states at phone and tablet
+widths, long text, keyboard and screen reader behavior. Inspect screenshots,
+test persistence after restart, and verify native files, camera and notifications
+on both iOS and Android. A web export alone cannot establish native readiness.

@@ -1,5 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { aquariumTypes, parameterCatalog, taskRecurrences } from '@/domain/models';
 import { BACKUP_SCHEMA_VERSION, MAX_BACKUP_MEDIA_FILE_BYTES, MAX_BACKUP_MEDIA_TOTAL_BYTES, type BattleReefBackup, type BackupMediaEntry } from '@/services/data-export';
 import { deleteManagedMedia, restoreManagedMediaBase64, type ManagedMedia } from '@/services/media-storage';
 
@@ -61,9 +62,41 @@ export function parseAndValidateBackup(raw: string): BattleReefBackup {
   }
   if (!isString(aquarium.createdAt) || Number.isNaN(Date.parse(aquarium.createdAt))) throw new Error('Backup aquarium creation time is invalid.');
 
-  for (const key of ['readings','tasks','husbandryEvents','livestock','equipment','inventoryEvents','targetOverrides','photos']) {
-    requireArray(value.data[key], key);
+  if (!aquariumTypes.some((type) => type === aquarium.type)) throw new Error('Unknown aquarium type.');
+  const ids = new Map<string, Set<string>>();
+  for (const key of ['readings', 'tasks', 'husbandryEvents', 'livestock', 'equipment', 'inventoryEvents', 'targetOverrides', 'photos']) {
+    const seen = new Set<string>();
+    ids.set(key, seen);
+    for (const row of requireArray(value.data[key], key)) {
+      if (!isRecord(row) || row.aquariumId !== aquarium.id) throw new Error(`Invalid aquarium reference in ${key}.`);
+      const id = key === 'targetOverrides' ? row.parameter : row.id;
+      if (!isString(id) || !id.trim() || seen.has(id)) throw new Error(`Invalid or duplicate identifier in ${key}.`);
+      seen.add(id);
+      if (key === 'readings' || key === 'targetOverrides') {
+        if (!isString(row.parameter) || !Object.prototype.hasOwnProperty.call(parameterCatalog, row.parameter)) {
+          throw new Error('Unknown water parameter.');
+        }
+      }
+      if (key === 'readings' && (!Number.isFinite(row.value) || !isString(row.recordedAt) || Number.isNaN(Date.parse(row.recordedAt)))) {
+        throw new Error('Invalid water reading.');
+      }
+      if (key === 'targetOverrides' && (typeof row.min !== 'number' || typeof row.max !== 'number' ||
+        !Number.isFinite(row.min) || !Number.isFinite(row.max) || row.min > row.max)) throw new Error('Invalid target range.');
+      if (key === 'tasks') {
+        if (value.schemaVersion === 1 && row.recurrence === undefined) row.recurrence = 'none';
+        if (!taskRecurrences.some((item) => item === row.recurrence) ||
+          (row.dueAt === null ? row.recurrence !== 'none' : !isString(row.dueAt) || Number.isNaN(Date.parse(row.dueAt)))) {
+          throw new Error('Invalid task schedule.');
+        }
+      }
+      if (key === 'inventoryEvents') {
+        const items = row.entityType === 'livestock' ? 'livestock' : row.entityType === 'equipment' ? 'equipment' : null;
+        if (!items || !isString(row.entityId) || !ids.get(items)?.has(row.entityId)) throw new Error('Inventory history references an unknown item.');
+      }
+    }
   }
+
+  if (value.schemaVersion === 1) value.media = [];
 
   if (value.schemaVersion >= 2) {
     const media = requireArray(value.media, 'media');
@@ -81,6 +114,7 @@ export function parseAndValidateBackup(raw: string): BattleReefBackup {
       if (!entry.base64 || !/^[A-Za-z0-9+/=\r\n]+$/.test(entry.base64)) {
         throw new Error('Backup contains an invalid media payload.');
       }
+      if (!ids.get('photos')?.has(entry.photoId)) throw new Error('Unknown backup photo.');
       if (mediaPhotoIds.has(entry.photoId)) throw new Error('Backup contains duplicate media for one photo.');
       mediaPhotoIds.add(entry.photoId);
 
@@ -210,7 +244,7 @@ export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup
       const entityId = event.entityType === 'livestock'
         ? livestockIds.get(event.entityId)
         : equipmentIds.get(event.entityId);
-      if (!entityId) continue;
+      if (!entityId) throw new Error('Inventory history references an unknown item.');
       await db.runAsync(
         `INSERT INTO inventory_events
           (id, aquarium_id, entity_type, entity_id, kind, from_status, to_status, note, occurred_at, created_at)

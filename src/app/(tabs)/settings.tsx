@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View, Alert } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, Alert, Platform } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
 import { Card } from '@/components/app/ui';
@@ -29,7 +29,9 @@ export default function SettingsScreen() {
       if (kind === 'backup') await exportBackup(exportData);
       else await exportReadingsCsv(exportData);
     } catch (caught) {
-      Alert.alert('Export unavailable', caught instanceof Error ? caught.message : 'Could not export BattleReef data.');
+      const message = caught instanceof Error ? caught.message : 'Could not export BattleReef data.';
+      if (Platform.OS === 'web') window.alert(message);
+      else Alert.alert('Export unavailable', message);
     } finally {
       setExporting(false);
     }
@@ -81,14 +83,14 @@ export default function SettingsScreen() {
             <View style={styles.menuText}><Text style={styles.menuTitle}>Export water tests as CSV</Text><Text style={styles.menuBody}>Portable spreadsheet-friendly history with values, timestamps, sources, and notes</Text></View>
             <Ionicons color={Brand.textFaint} name="share-outline" size={19} />
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/backup/restore')} style={styles.menuRow}>
-            <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="cloud-upload-outline" size={21} /></View>
-            <View style={styles.menuText}><Text style={styles.menuTitle}>Restore BattleReef backup</Text><Text style={styles.menuBody}>Validate and import a BattleReef archive as a separate aquarium</Text></View>
-            <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />
-          </Pressable>
-          <Text style={styles.dataNote}>Full backups include readable BattleReef-managed photo files plus their metadata. Missing or legacy photo references remain represented and are reported during restore.</Text>
         </>
       ) : null}
+      <Pressable accessibilityRole="button" onPress={() => router.push('/backup/restore')} style={styles.menuRow}>
+        <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="cloud-upload-outline" size={21} /></View>
+        <View style={styles.menuText}><Text style={styles.menuTitle}>Restore BattleReef backup</Text><Text style={styles.menuBody}>Validate and import a BattleReef archive as a separate aquarium</Text></View>
+        <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />
+      </Pressable>
+      <Text style={styles.dataNote}>Full backups include readable BattleReef-managed photo files plus their metadata. Missing or legacy photo references remain represented and are reported during restore.</Text>
 
       <Text style={styles.sectionTitle}>Architecture guardrails</Text>
       {roadmap.map((item) => (

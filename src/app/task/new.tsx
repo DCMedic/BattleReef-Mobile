@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { FormScreen } from '@/components/app/form-screen';
 import { Field, PrimaryButton } from '@/components/app/ui';
@@ -18,7 +18,10 @@ export default function NewTaskScreen() {
   const [error, setError] = useState('');
 
   const parsedDue = dueDate.trim() ? new Date(`${dueDate.trim()}T12:00:00`) : null;
-  const dueValid = !parsedDue || !Number.isNaN(parsedDue.getTime());
+  const dueValid = !parsedDue || (
+    /^\d{4}-\d{2}-\d{2}$/.test(dueDate.trim()) &&
+    parsedDue.getDate() === Number(dueDate.trim().slice(-2))
+  );
   const valid = Boolean(selectedAquarium) && title.trim().length >= 2 && dueValid && (recurrence === 'none' || Boolean(parsedDue));
 
   async function save() {
@@ -35,7 +38,7 @@ export default function NewTaskScreen() {
   }
 
   return (
-    <FormScreen intro={`Add a maintenance item for ${selectedAquarium?.name ?? 'your aquarium'}. Due tasks can notify you locally even when BattleReef is offline.`}>
+    <FormScreen intro={`Add a maintenance item for ${selectedAquarium?.name ?? 'your aquarium'}. Set a due date to track it on your task list.`}>
       <Field
         autoCapitalize="sentences"
         autoFocus
@@ -65,7 +68,7 @@ export default function NewTaskScreen() {
         ))}
       </View>
       {recurrence !== 'none' && !parsedDue ? <Text style={styles.hint}>Recurring tasks require a due date.</Text> : null}
-      <Text style={styles.hint}>BattleReef will request notification permission when the first future reminder is scheduled.</Text>
+      <Text style={styles.hint}>{Platform.OS === 'web' ? 'Local reminders are available on iOS and Android.' : 'BattleReef will request notification permission when the first future reminder is scheduled.'}</Text>
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
       <PrimaryButton disabled={!valid || saving} label={saving ? 'Saving…' : 'Add task'} onPress={() => void save()} />
     </FormScreen>

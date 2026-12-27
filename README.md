@@ -27,6 +27,7 @@ npm run start
 Useful checks:
 
 ```bash
+npm test
 npm run typecheck
 npm run lint
 npm run doctor

@@ -49,7 +49,7 @@ function safeName(value: string) {
 
 function csvCell(value: unknown) {
   if (value === null || value === undefined) return '';
-  const text = String(value);
+  const text = typeof value === 'string' && /^\s*[=+@-]/.test(value) ? "'" + value : String(value);
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
