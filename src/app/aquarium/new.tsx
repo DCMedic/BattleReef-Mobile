@@ -62,7 +62,7 @@ export default function NewAquariumScreen() {
         <Text style={styles.label}>Aquarium type</Text>
         <View style={styles.options}>
           {aquariumTypes.map((item) => (
-            <Pressable key={item} onPress={() => setType(item)} style={[styles.option, item === type && styles.optionActive]}>
+            <Pressable accessibilityRole="button" accessibilityState={{ selected: item === type }} key={item} onPress={() => setType(item)} style={[styles.option, item === type && styles.optionActive]}>
               <Text style={[styles.optionText, item === type && styles.optionTextActive]}>{typeLabels[item]}</Text>
             </Pressable>
           ))}
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   group: { gap: 8 },
   label: { color: Brand.text, fontSize: 13, fontWeight: '800' },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  option: { paddingHorizontal: 13, paddingVertical: 11, borderRadius: 12, borderWidth: 1, borderColor: Brand.border, backgroundColor: Brand.surface },
+  option: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 13, paddingVertical: 11, borderRadius: 12, borderWidth: 1, borderColor: Brand.border, backgroundColor: Brand.surface },
   optionActive: { backgroundColor: Brand.cyanSoft, borderColor: Brand.cyan },
   optionText: { color: Brand.textMuted, fontSize: 13, fontWeight: '700' },
   optionTextActive: { color: Brand.cyan },

@@ -23,3 +23,7 @@ overscan margins, a persistent selected state and a separate high-contrast
 focus outline. Display the temporary-storage warning at all times on the
 dashboard. Test directional focus, Select, the numeric keypad and Back on
 a physical remote before distribution.
+
+## Mandatory Apple review
+
+Apply the [BattleReef Apple Platform Design Standard](docs/apple-platform-design-standard.md) to all shared or Apple-facing UI changes. Record browser, simulator and physical results separately using the repository review template.

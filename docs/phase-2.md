@@ -74,3 +74,27 @@ verify the outer artifact digest, extract package.cms, decrypt locally with
 OpenSSL CMS using the matching private key, then compare the package ZIP
 SHA-256 with the run log. Discard any failed or mismatched output. Do not
 upload the decrypted package or tester screenshots to public issues.
+
+## Phase 2B · 0.9.1 build 2
+
+Use the [Apple design standard](apple-platform-design-standard.md) and [release checklist](beta-release.md). Keep the app on 0.9.1. Distinguish packages with their commit and digest because multiple internal builds can share a version. Do not publish simulator captures as store screenshots.
+
+### Repeatable verification
+
+- Run `npm run beta:check` for type, lint, dependency, configuration, database and mobile browser checks. The 100,000-reading case verifies restored values and order, interrupts a second restore at row 50,001, and checks row counts and foreign keys. The file adapter tests compare a 20 MiB synthetic payload byte for byte. They simulate partial writes. They cannot reproduce OS termination or memory pressure.
+- Run the TV sequence in the release checklist. The web session preview uses the tvOS dashboard without a database. Check all nine tiles, directional keys, selection, invalid input, Back, duplicate decimal, Delete, save and session reset. Check the stored TV path separately. Navigation by browser keys does not establish Siri Remote behavior.
+- For private copy review after web export, run `PREVIEW_DIR="$(mktemp -d)" bash tests/browser.sh dist previews` with a known private directory in place of the temporary path if needed. Use the eight synthetic captures for composition review only. Capture native screens on matching Apple hardware or simulators before store use.
+- Run internal native checks on a disposable simulator. Verify the default launch, appearance changes, enlarged content size, foreground return, termination and relaunch. On hardware, repeat with 24 hours offline, reconnect, deny camera and photo access, schedule and cancel one reminder, and verify a device backup before upgrade. Record peak memory and latency for large restores with Instruments. A browser or Node benchmark is not a device memory measurement.
+
+### Private defect workflow
+
+Send redacted feedback through Mobile support. Keep the original private. Record a ticket ID, time, app version, build, commit, device, OS, appearance, input method, steps, expected and observed result, reproducibility and impact in the private test register. Do not publish images, backups or personal details in GitHub. A public issue may contain a separately reproduced synthetic case only.
+
+| Severity | Example | Action |
+| --- | --- | --- |
+| Critical | Data loss, cross-tank exposure or unexpected equipment action | Halt distribution, preserve evidence and notify the release owner |
+| High | Restore fails, duplicate reminder, startup crash or inaccessible primary action | Block affected build until fixed and retested |
+| Medium | Recoverable layout or navigation problem | Assign a fix and retest on the same device class |
+| Low | Copy or cosmetic defect | Track through the next design review |
+
+Move each report from received to reproduced, assigned, fixed, verified and closed. Record the fix commit and independent retest evidence. Reopen on recurrence. A release owner must review unresolved findings and all untested hardware before expanding access.

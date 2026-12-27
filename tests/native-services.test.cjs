@@ -108,7 +108,11 @@ test('managed photo survives export and restore byte for byte, including cleanup
     husbandryEvents: [],
   };
   await exportBackup(data);
+  assert.equal(parseAndValidateBackup(shared).data.photos[0].uri, '');
   const [entry] = parseAndValidateBackup(shared).media;
+  const missing = { ...data.photos[0], uri: path.join(root, 'unavailable.png') };
+  assert.equal(await exportBackup({...data, photos: [missing]}), 1);
+  assert.equal(parseAndValidateBackup(shared).media.length, 0);
   const restored = await storage.restoreManagedMediaBase64(entry.storageKey, entry.base64);
   assert.deepEqual(await fs.readFile(restored.uri), await fs.readFile(source));
   assert.deepEqual(await fs.readdir(root), ['battlereef-media']);
@@ -117,6 +121,12 @@ test('managed photo survives export and restore byte for byte, including cleanup
   await fs.truncate(large, 20 * 1024 * 1024 + 1);
   await assert.rejects(storage.readManagedMediaBase64(large), /backup limit/);
   await fs.truncate(large, 20 * 1024 * 1024);
+  const largeData = { ...data, photos: [{...data.photos[0], uri: large, storageKey: 'large.jpg'}] };
+  assert.equal(await exportBackup(largeData), 0);
+  const [largeEntry] = parseAndValidateBackup(shared).media;
+  const copy = await storage.restoreManagedMediaBase64(largeEntry.storageKey, largeEntry.base64);
+  assert.deepEqual(await fs.readFile(copy.uri), await fs.readFile(large));
+  await storage.deleteManagedMedia(copy.uri);
   const items = Array.from({length: 6}, (_, index) => ({...data.photos[0], uri: large, id: String(index)}));
   await assert.rejects(exportBackup({...data, photos: items}), /100 MB backup limit/);
   await fs.rm(large);

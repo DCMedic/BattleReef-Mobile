@@ -12,8 +12,8 @@ import { exportBackup, exportReadingsCsv } from '@/services/data-export';
 const roadmap = [
   { icon: 'phone-portrait-outline' as const, title: 'Standalone by design', body: 'Logging, maintenance, and insights work without aquarium hardware.' },
   { icon: 'cloud-offline-outline' as const, title: 'Offline first', body: 'Core records are stored locally and remain available without internet.' },
-  { icon: 'sparkles-outline' as const, title: 'Future ecosystem integrations', body: 'Voice, shortcuts, routines, and optional cloud services arrive after the core experience.' },
-  { icon: 'hardware-chip-outline' as const, title: 'Matter-ready future', body: 'BRMC integration and direct control remain reserved for active hardware production.' },
+  { icon: 'sparkles-outline' as const, title: 'Future ecosystem integrations', body: 'Voice shortcuts and optional cloud services are under consideration.' },
+  { icon: 'hardware-chip-outline' as const, title: 'Equipment control', body: 'This beta cannot pair with equipment or send commands.' },
 ];
 
 export default function SettingsScreen() {
@@ -26,8 +26,14 @@ export default function SettingsScreen() {
     setExporting(true);
     try {
       const exportData = await getSelectedAquariumExportData();
-      if (kind === 'backup') await exportBackup(exportData);
-      else await exportReadingsCsv(exportData);
+      if (kind === 'backup') {
+        const missing = await exportBackup(exportData);
+        if (missing) {
+          const warning = `Photo records without image files: ${missing}. Keep the originals until you verify the backup.`;
+          if (Platform.OS === 'web') window.alert(warning);
+          else Alert.alert('Incomplete photo backup', warning);
+        }
+      } else await exportReadingsCsv(exportData);
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : 'Could not export BattleReef data.';
       if (Platform.OS === 'web') window.alert(message);
@@ -38,9 +44,9 @@ export default function SettingsScreen() {
   }
 
   return (
-    <Screen subtitle="Account, aquariums, and product information" title="More">
+    <Screen subtitle="Aquariums, backups and beta information" title="More">
       <Card>
-        <View style={styles.brandRow}><Image source={require('@/assets/brand/battlereef-logo-full.webp')} style={styles.wordmark} /></View>
+        <View style={styles.brandRow}><Image source={require('@/assets/brand/battlereef-mark.webp')} accessibilityLabel="BattleReef" style={styles.mark} /></View>
         <View style={styles.planRow}>
           <View><Text style={styles.planLabel}>CURRENT PLAN</Text><Text style={styles.planName}>Basic</Text></View>
           <View style={styles.badge}><Text style={styles.badgeText}>BETA</Text></View>
@@ -92,7 +98,7 @@ export default function SettingsScreen() {
       </Pressable>
       <Text style={styles.dataNote}>Full backups include readable BattleReef-managed photo files plus their metadata. Missing or legacy photo references remain represented and are reported during restore.</Text>
 
-      <Text style={styles.sectionTitle}>Architecture guardrails</Text>
+      <Text style={styles.sectionTitle}>About this beta</Text>
       {roadmap.map((item) => (
         <View key={item.title} style={styles.menuRow}>
           <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name={item.icon} size={21} /></View>
@@ -107,7 +113,7 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   brandRow: { alignItems: 'center', paddingVertical: 8 },
-  wordmark: { width: 250, height: 92, resizeMode: 'contain' },
+  mark: { width: 72, height: 72, resizeMode: 'contain' },
   planRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 },
   planLabel: { color: Brand.textFaint, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
   planName: { color: Brand.text, fontSize: 22, fontWeight: '900', marginTop: 3 },

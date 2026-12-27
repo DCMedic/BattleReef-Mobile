@@ -32,9 +32,24 @@ for model in $devices; do
     exit 1
   fi
   xcrun simctl io "$device" screenshot "$RUNNER_TEMP/$model.png"
-  echo "Launch verified on $model"
+  if [ "$sdk" = iphonesimulator ]; then
+    for appearance in light dark; do
+      xcrun simctl ui "$device" appearance "$appearance"
+      sleep 2
+      xcrun simctl io "$device" screenshot "$RUNNER_TEMP/$model-$appearance.png"
+    done
+    xcrun simctl ui "$device" content_size accessibility-extra-extra-extra-large
+    sleep 3
+    xcrun simctl io "$device" screenshot "$RUNNER_TEMP/$model-large.png"
+    xcrun simctl ui "$device" content_size large
+  fi
+  xcrun simctl terminate "$device" "$id"
+  restarted=$(xcrun simctl launch "$device" "$id")
+  sleep 10
+  ps -p "${restarted##* }" -o command= | grep -F "$scheme.app/"
+  echo "Launch and restart verified on $model"
   xcrun simctl shutdown "$device"
 done
 ditto -c -k --keepParent "$app" "$RUNNER_TEMP/package.zip"
 cd "$RUNNER_TEMP"
-for model in $devices; do zip -q package.zip "$model.png"; done
+for model in $devices; do zip -q package.zip "$model"*.png; done

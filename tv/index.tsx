@@ -1,6 +1,8 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import {
+  BackHandler,
+  Platform,
   Image,
   Pressable,
   ScrollView,
@@ -40,6 +42,46 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
     }
     load().catch(() => setError('Cannot open TV storage. Restart the app to retry.'));
   }, [db]);
+
+  useEffect(() => {
+    function clearDraft() {
+      if (busy || (!value && !error)) return false;
+      setValue('');
+      setError('');
+      return true;
+    }
+    if (Platform.OS !== 'web') {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', clearDraft);
+      return () => subscription.remove();
+    }
+    // The browser preview lacks the native TV focus engine.
+    function navigate(e: KeyboardEvent) {
+      if (e.key === 'Escape' && clearDraft()) e.preventDefault();
+      if (!e.key.startsWith('Arrow') || document.activeElement?.tagName === 'INPUT') return;
+      const controls = Array.from(document.querySelectorAll<HTMLElement>('[role="button"], input'));
+      const current = document.activeElement;
+      if (!current || !controls.includes(current as HTMLElement)) return;
+      const origin = current.getBoundingClientRect();
+      const horizontal = e.key === 'ArrowRight' || e.key === 'ArrowLeft';
+      const direction = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+      let best = Infinity;
+      let next: HTMLElement | undefined;
+      for (const control of controls) {
+        const rect = control.getBoundingClientRect();
+        const dx = rect.x + rect.width / 2 - origin.x - origin.width / 2;
+        const dy = rect.y + rect.height / 2 - origin.y - origin.height / 2;
+        const ahead = (horizontal ? dx : dy) * direction;
+        const across = Math.abs(horizontal ? dy : dx);
+        if (ahead <= 1 || (horizontal && across > origin.height / 2)) continue;
+        const score = ahead + across * 0.6;
+        if (score < best) { best = score; next = control; }
+      }
+      e.preventDefault();
+      next?.focus();
+    }
+    window.addEventListener('keydown', navigate);
+    return () => window.removeEventListener('keydown', navigate);
+  }, [value, error, busy]);
 
   async function save() {
     if (!id || busy) return;
@@ -91,6 +133,7 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
               key={key}
               focusable
               accessibilityRole="button"
+              accessibilityLabel={item.label + (latest ? `, ${latest.value} ${item.unit}` : ", no test yet")}
               accessibilityState={{ selected: selected === key }}
               {...focusProps(key)}
               onPress={() => {
@@ -105,7 +148,7 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
                 focus === key && styles.focus,
               ]}
             >
-              <Text style={label}>{item.label}</Text>
+              <Text style={label}>{selected === key ? '✓ ' : ''}{item.label}</Text>
               <Text style={{ fontSize: 42 * scale, color: Brand.text, fontWeight: '700' }}>
                 {latest ? latest.value.toFixed(item.decimals) : '···'} <Text style={label}>{item.unit}</Text>
               </Text>
@@ -130,13 +173,14 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
           placeholderTextColor={Brand.textMuted}
           onChangeText={setValue}
         /> : (
-          <Text accessibilityLabel="Test value" style={[label, {flex: 1, color: Brand.text}]}>
+          <Text accessibilityLiveRegion="polite" accessibilityLabel={field.label + " test value " + (value || "empty")} style={[label, {flex: 1, color: Brand.text}]}>
             {value || 'Select digits below'}
           </Text>
         )}
         <Pressable
           focusable
           {...focusProps('save')}
+          accessibilityState={{ disabled: !id || busy, busy }}
           disabled={!id || busy}
           accessibilityRole="button"
           onPress={save}
@@ -148,7 +192,7 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
       {!db && (
         <View style={[styles.row, {gap: 8 * scale}]}>
           {['1','2','3','4','5','6','7','8','9','0','.','Delete'].map(key => (
-            <Pressable key={key} focusable accessibilityRole="button" {...focusProps(key)}
+            <Pressable key={key} focusable accessibilityLabel={key === '.' ? 'Decimal point' : key} accessibilityRole="button" {...focusProps(key)}
               onPress={() => {
                 setError('');
                 setValue(current => {

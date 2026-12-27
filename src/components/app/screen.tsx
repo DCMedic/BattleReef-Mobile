@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Brand, Layout } from '@/constants/theme';
@@ -12,13 +12,15 @@ type ScreenProps = PropsWithChildren<{
 }>;
 
 export function Screen({ title, subtitle, action, wide, children }: ScreenProps) {
+  const { width, fontScale } = useWindowDimensions();
+  const stack = width / fontScale < 310;
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
       <ScrollView contentContainerStyle={[styles.content, wide && { maxWidth: 1120 }]} showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <View style={styles.headerText}>
+        <View style={[styles.header, stack && { flexDirection: 'column', alignItems: 'flex-start' }]}>
+          <View style={stack ? undefined : styles.headerText}>
             <Text style={styles.eyebrow}>BATTLEREEF</Text>
-            <Text style={styles.title}>{title}</Text>
+            <Text accessibilityRole="header" style={styles.title}>{title}</Text>
             {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
           </View>
           {action}

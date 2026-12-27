@@ -184,3 +184,30 @@ test('legacy padded sizes normalize, malformed media fails and failed writes cle
   assert.deepEqual(deleted,['file:///new.jpg']);
   assert.equal((await repo.listAquariums(db)).length,2);
 });
+
+test('100,000 readings round-trip in order and survive a failed second import', async t => {
+  const db = await database(t);
+  const backup = parseAndValidateBackup(JSON.stringify(await archive(db, 100000, 0)));
+  backup.data.readings.forEach((row, i) => {
+    row.value = 7 + (i % 100) / 100;
+    row.recordedAt = new Date(1700000000000 + i * 60000).toISOString();
+  });
+  const started = performance.now();
+  const id = await restoreBackup(db, backup);
+  t.diagnostic('Restore ms ' + Math.round(performance.now() - started));
+  const rows = await repo.listAllReadings(db, id);
+  assert.equal(rows.length, 100000);
+  for (const [index, row] of rows.entries()) {
+    const i = (Date.parse(row.recordedAt) - 1700000000000) / 60000;
+    assert.equal(i, rows.length - index - 1);
+    assert.equal(row.value, backup.data.readings[i].value);
+    assert.equal(row.aquariumId, id);
+  }
+  const failAt = backup.data.readings[50000].recordedAt;
+  await db.execAsync(`CREATE TRIGGER interrupt BEFORE INSERT ON parameter_readings
+    WHEN NEW.recorded_at = '${failAt}' BEGIN SELECT RAISE(ABORT,'interrupted'); END;`);
+  await assert.rejects(restoreBackup(db, backup), /interrupted/);
+  assert.equal((await repo.listAquariums(db)).length, 2);
+  assert.equal((await db.getFirstAsync('SELECT count(*) AS n FROM parameter_readings')).n, 200000);
+  assert.deepEqual(await db.getAllAsync('PRAGMA foreign_key_check'), []);
+});

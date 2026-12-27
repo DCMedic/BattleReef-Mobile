@@ -62,7 +62,7 @@ export default function NewTaskScreen() {
       <Text style={styles.label}>Repeat</Text>
       <View style={styles.chips}>
         {taskRecurrences.map((item) => (
-          <Pressable key={item} onPress={() => setRecurrence(item)} style={[styles.chip, recurrence === item && styles.active]}>
+          <Pressable accessibilityRole="button" accessibilityState={{ selected: recurrence === item }} key={item} onPress={() => setRecurrence(item)} style={[styles.chip, recurrence === item && styles.active]}>
             <Text style={[styles.chipText, recurrence === item && styles.activeText]}>{item}</Text>
           </Pressable>
         ))}
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   error: { color: Brand.red, fontSize: 13, lineHeight: 18 },
   label: { color: Brand.text, fontSize: 13, fontWeight: '800' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 12, paddingVertical: 9, borderRadius: 11, borderWidth: 1, borderColor: Brand.border, backgroundColor: Brand.surface },
+  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 9, borderRadius: 11, borderWidth: 1, borderColor: Brand.border, backgroundColor: Brand.surface },
   active: { backgroundColor: Brand.cyanSoft, borderColor: Brand.cyan },
   chipText: { color: Brand.textMuted, fontSize: 12, fontWeight: '800', textTransform: 'capitalize' },
   activeText: { color: Brand.cyan },
