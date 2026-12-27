@@ -72,10 +72,10 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
       contentContainerStyle={{ paddingHorizontal: '6%', paddingVertical: (db ? 48 : 32) * scale, gap: (db ? 22 : 16) * scale }}
     >
       <View style={styles.row}>
-        {db ? <Image
+        <Image
           style={{ width: 80 * scale, height: 80 * scale }}
-          source={require('../assets/brand/battlereef-mark.webp')}
-        /> : null}
+          source={db ? require('../assets/brand/battlereef-mark.webp') : require('../assets/brand/app-icon.png')}
+        />
         <View style={{ flex: 1 }}>
           <Text style={{ fontSize: 44 * scale, color: Brand.text, fontWeight: '800' }}>TV test reef</Text>
           <Text style={label}>75 gal · {db ? 'Temporary test data on this TV only.' : 'Session only. Tests clear on exit.'} No phone sync.</Text>
