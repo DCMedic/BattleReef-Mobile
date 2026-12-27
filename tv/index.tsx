@@ -1,5 +1,4 @@
-import { registerRootComponent } from 'expo';
-import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
+import type { SQLiteDatabase } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import {
   Image,
@@ -13,12 +12,11 @@ import {
 } from 'react-native';
 
 import { Brand } from '@/constants/theme';
-import { migrateDatabase } from '@/data/database';
+import { validateReading } from '@/domain/validation';
 import { createAquarium, createReading, listAquariums, listReadings } from '@/data/repository';
 import { parameterCatalog, type ParameterKey, type ParameterReading } from '@/domain/models';
 
-function Dashboard() {
-  const db = useSQLiteContext();
+export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
   const { width } = useWindowDimensions();
   const scale = Math.max(0.65, Math.min(1.4, width / 1600));
   const [id, setId] = useState('');
@@ -30,6 +28,10 @@ function Dashboard() {
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     async function load() {
+      if (!db) {
+        setId('session');
+        return;
+      }
       const tank =
         (await listAquariums(db))[0] ??
         (await createAquarium(db, { name: 'TV test reef', volumeGallons: 75, type: 'reef' }));
@@ -44,7 +46,14 @@ function Dashboard() {
     setBusy(true);
     try {
       if (!/^\d+(\.\d+)?$/.test(value.trim())) throw Error('Enter a numeric reading.');
-      const reading = await createReading(db, id, { parameter: selected, value: Number(value), note: null });
+      const input = { parameter: selected, value: Number(value), note: null };
+      const check = validateReading(input);
+      if (!check.valid) throw Error(check.message);
+      const now = new Date().toISOString();
+      const reading: ParameterReading = db ? await createReading(db, id, input) : {
+        ...input, id: now, aquariumId: id, unit: parameterCatalog[selected].unit,
+        recordedAt: now, source: 'manual_user', confidence: null, confirmedAt: now,
+      };
       setReadings((rows) => [reading, ...rows].slice(0, 250));
       setValue('');
       setError('');
@@ -69,7 +78,7 @@ function Dashboard() {
         />
         <View style={{ flex: 1 }}>
           <Text style={{ fontSize: 44 * scale, color: Brand.text, fontWeight: '800' }}>TV test reef</Text>
-          <Text style={label}>75 gal · Temporary test data on this TV only. No phone sync.</Text>
+          <Text style={label}>75 gal · {db ? 'Temporary test data on this TV only.' : 'Session only. Tests clear on exit.'} No phone sync.</Text>
         </View>
         <Text style={[label, { color: Brand.cyan }]}>BATTLEREEF / 0.9.1</Text>
       </View>
@@ -153,12 +162,3 @@ const styles = StyleSheet.create({
   active: { backgroundColor: Brand.cyanSoft, borderColor: Brand.cyan },
   focus: { borderColor: Brand.text, backgroundColor: Brand.surfaceRaised },
 });
-
-function App() {
-  return (
-    <SQLiteProvider databaseName="tv-test.db" onInit={migrateDatabase}>
-      <Dashboard />
-    </SQLiteProvider>
-  );
-}
-registerRootComponent(App);

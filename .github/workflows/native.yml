@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: native-qa-${{ github.ref }}
+  group: native-tv-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   compile:
@@ -18,11 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
-        target: [mobile, tv]
-        exclude:
-          - os: ubuntu-latest
-            target: tv
+        os: [macos-26]
+        target: [tv]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:

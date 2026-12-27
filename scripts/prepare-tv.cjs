@@ -28,7 +28,7 @@ write('package.json', {
   name: 'battlereef-tv',
   private: true,
   version: source.version,
-  main: 'tv/index.tsx',
+  main: 'tv/entry.js',
   dependencies,
   overrides: source.overrides,
   devDependencies: {
