@@ -23,9 +23,18 @@ for model in $devices; do
   xcrun simctl bootstatus "$device" -b
   xcrun simctl install "$device" "$app"
   result=$(xcrun simctl launch "$device" "$id")
-  sleep 12
-  xcrun simctl spawn "$device" launchctl list | grep -F "$id" | grep -w "${result##* }"
+  echo "$result"
+  sleep 18
+  pid=${result##* }
+  if ! ps -p "$pid" -o command= | grep -F "$scheme.app/"; then
+    xcrun simctl spawn "$device" log show --last 1m --style compact --predicate "process == '$scheme' AND (messageType == error OR messageType == fault)" | tail -35 || true
+    find "$HOME/Library/Logs/DiagnosticReports" -name "$scheme*.ips" -exec head -c 4000 {} \; || true
+    exit 1
+  fi
+  xcrun simctl io "$device" screenshot "$RUNNER_TEMP/$model.png"
   echo "Launch verified on $model"
   xcrun simctl shutdown "$device"
 done
 ditto -c -k --keepParent "$app" "$RUNNER_TEMP/package.zip"
+cd "$RUNNER_TEMP"
+for model in $devices; do zip -q package.zip "$model.png"; done

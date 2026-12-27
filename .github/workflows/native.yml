@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: native-${{ github.ref }}
+  group: native-qa-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   compile:
@@ -20,6 +20,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-26]
         target: [mobile, tv]
+        exclude:
+          - os: ubuntu-latest
+            target: tv
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:

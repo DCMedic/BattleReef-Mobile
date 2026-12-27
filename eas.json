@@ -21,6 +21,23 @@
       "android": {
         "buildType": "app-bundle"
       }
+    },
+    "simulator": {
+      "extends": "preview",
+      "ios": {
+        "simulator": true,
+        "buildConfiguration": "Release"
+      }
+    },
+    "internalStore": {
+      "distribution": "store",
+      "autoIncrement": false,
+      "ios": {
+        "buildConfiguration": "Release"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
     }
   },
   "submit": {
