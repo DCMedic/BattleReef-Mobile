@@ -58,18 +58,16 @@ Microphone access is explicitly disabled for image picking.
 
 The iOS privacy manifest declares no tracking and no app-level collected-data categories. Third-party/native dependency privacy manifests remain the responsibility of their respective packages and must still be verified in the generated production archive before TestFlight submission.
 
-## Required account-side setup
+## Internal release sequence
 
-These values are deliberately not committed to the repository because they belong to authorized service accounts:
+The mobile app is linked to [BattleReef Application](https://expo.dev/accounts/battlereef-ltd/projects/battlereef-application). Verify the owner and project with `eas project:info` from a clean checkout. The simulator build cannot be installed on physical devices. TV has separate identifiers and a separate release process.
 
-1. Link the project to the BattleReef Expo/EAS organization and persist the generated EAS project ID.
-2. Confirm Apple Developer team ownership of `com.battlereef.mobile`.
-3. Create the BattleReef app in App Store Connect and record its Apple/ASC app ID.
-4. Create `com.battlereef.mobile` in Google Play Console.
-5. Configure Google Play service-account credentials for automated submission only if desired.
-6. Generate and review the first production iOS and Android binaries.
-7. Submit iOS to TestFlight and Android to the Play internal testing track.
-8. Review store-generated privacy/permission warnings before external testing.
+1. Confirm the Apple team, agreements and access to Certificates, Identifiers & Profiles. Register or verify the existing bundle ID. Check the App Store Connect record before creating one. Check whether build 2 is available for 0.9.1. If already used, update the candidate numbers and rerun checks.
+2. Choose a path. For TestFlight, use `eas build --platform ios --profile internalStore` with authorized distribution credentials. For direct ad hoc testing, register each approved device with `eas device:create` before building with the preview profile. TestFlight does not require device registration.
+3. Confirm the Google Play package, highest version code and existing upload certificate before creating or replacing any key. For a Play bundle, run `eas build --platform android --profile internalStore`. Keep the disposable Lab key separate.
+4. Review the actual signed packages, permissions, privacy manifests, encryption answers and any store warnings. Check the release identifier, build, signing team and digest. Preserve the approved signing keys in protected storage. Keep account credentials out of Git.
+5. After approval, submit only the verified build by its exact ID. Confirm processing succeeds and restrict access to internal testers. Check Play draft status before making any distribution change. No automatic upload or invitation is required to build.
+6. Follow the [device checks](phase-2.md) and record results before expanding access. Stop for lost data, unexpected sharing, failed restore, incorrect tank selection or duplicate reminders. Pause distribution and preserve a private backup before any reinstall.
 
 ## First beta acceptance criteria
 

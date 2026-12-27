@@ -40,7 +40,8 @@ and whether the issue survives restart. Use synthetic records and redact logs.
 
 ## Distribution prerequisites
 
-Use the verified BattleReef Expo organization and existing project, if any.
+Use the linked mobile project `@battlereef-ltd/battlereef-application`.
+Follow the [internal release sequence](beta-release.md#internal-release-sequence).
 Confirm project ownership, available build numbers, registered devices, Apple
 team and Android signing continuity before starting a device build. Never put
 service keys, passwords or signing material in the repository. Verify the
