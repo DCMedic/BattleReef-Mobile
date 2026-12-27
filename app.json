@@ -1,7 +1,13 @@
 {
   "expo": {
     "name": "BattleReef",
-    "slug": "battlereef-mobile",
+    "slug": "battlereef-application",
+    "owner": "battlereef-ltd",
+    "extra": {
+      "eas": {
+        "projectId": "44368162-0f4c-4d32-bc58-cd8e640766d1"
+      }
+    },
     "version": "0.9.1",
     "orientation": "default",
     "icon": "./assets/brand/app-icon.png",
