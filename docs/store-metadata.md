@@ -76,11 +76,24 @@ Testers should concentrate on:
 7. Before/after photo comparison
 8. Backup/export controls
 
-## Support and privacy placeholders
+## Release links
 
-Before external beta or public release, provide:
+Verify these destinations on the production domain and confirm mailbox delivery before listing. Use sample data only.
 
-- public privacy-policy URL
-- public support URL
-- support email/contact channel
-- verify the marketing link at https://battlereef.com/mobile
+- [Mobile privacy](https://battlereef.com/mobile-privacy)
+- [Mobile support](https://battlereef.com/mobile-support)
+- [Product page](https://battlereef.com/mobile)
+- Support contact is contact@battlereef.com.
+
+## Promotional copy for review
+
+Log water tests, compare recent readings and plan recurring care. BattleReef keeps aquarium records on your device and works offline.
+
+| Capture | Suggested caption |
+| --- | --- |
+| Overview | Check the latest readings for each aquarium |
+| Log | Record a water test with units and notes |
+| Timeline | Review the readings you entered |
+| Schedule | Plan recurring care around your routine |
+
+Use real native screens with synthetic records. Confirm that every value shown belongs to the displayed aquarium. Label TV previews as experimental and separate from mobile.

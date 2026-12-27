@@ -83,9 +83,11 @@ export async function exportBackup(data: AquariumExportData) {
     }
   }
 
-  const backup = createBackup(data, media);
+  // A backup only needs a media ID. Local sandbox paths can contain device identifiers.
+  const backup = createBackup({ ...data, photos: data.photos.map(photo => ({ ...photo, uri: '' })) }, media);
   const filename = `battlereef-${safeName(data.aquarium.name)}-${new Date().toISOString().slice(0, 10)}.br.json`;
   await writeAndShare(filename, JSON.stringify(backup), 'application/json');
+  return data.photos.length - media.length;
 }
 
 export async function exportReadingsCsv(data: AquariumExportData) {

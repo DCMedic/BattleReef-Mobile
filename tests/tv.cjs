@@ -30,6 +30,41 @@ const assert = require('node:assert/strict');
         await page.getByText('Save test').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight),
       );
     }
+    await page.goto('http://127.0.0.1:4191/?session', { waitUntil: 'networkidle' });
+    await page.getByText(/Session only/).waitFor();
+    const remote = key => page.keyboard.press(key);
+    const button = name => page.getByRole('button', { name, exact: true });
+    await button('Temperature, no test yet').focus();
+    for (const [direction, name] of [
+      ['Right','pH'],['Right','Salinity'],['Down','Nitrate'],['Left','Ammonia'],
+      ['Left','Alkalinity'],['Down','Phosphate'],['Right','Calcium'],['Right','Magnesium'],
+      ['Up','Nitrate'],['Up','Salinity'],['Left','pH'],
+    ]) {
+      await remote('Arrow' + direction);
+      assert.ok(await button(name + ', no test yet').evaluate(el => document.activeElement === el), name);
+    }
+    await remote('Enter');
+    await button('9').click();
+    await button('9').click();
+    await button('Save test').click();
+    await page.getByRole('alert').waitFor();
+    await remote('Escape');
+    await page.getByText('Select digits below').waitFor();
+    for (const k of ['8','Decimal point','Decimal point','3','Delete','2']) {
+      await button(k).focus();
+      await remote('Enter');
+    }
+    await button('Save test').focus();
+    await remote('Enter');
+    await button('pH, 8.2 pH').waitFor();
+    for (const width of [1280, 1920]) {
+      await page.setViewportSize({ width, height: width * 9 / 16 });
+      await page.waitForTimeout(350);
+      assert.ok(await button('Delete').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+      await page.screenshot({ path: '/tmp/remote' + width + '.png' });
+    }
+    await page.reload({ waitUntil: 'networkidle' });
+    await button('pH, no test yet').waitFor();
     assert.deepEqual(errors, []);
     console.log('TV web smoke passed');
   } finally {

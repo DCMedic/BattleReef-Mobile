@@ -22,6 +22,7 @@ export function PrimaryButton({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: Boolean(disabled) }}
       disabled={disabled}
       onPress={onPress}
@@ -58,7 +59,8 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
       <Text style={styles.label}>{label}</Text>
       <TextInput
         accessibilityLabel={label}
-        placeholderTextColor={Brand.textFaint}
+        accessibilityHint={hint}
+        placeholderTextColor={Brand.textMuted}
         selectionColor={Brand.cyan}
         style={styles.input}
         {...props}
@@ -85,7 +87,7 @@ export function EmptyState({
         <View style={styles.emptyIcon}>
           <Ionicons color={Brand.cyan} name={icon} size={28} />
         </View>
-        <Text style={styles.emptyTitle}>{title}</Text>
+        <Text accessibilityRole="header" style={styles.emptyTitle}>{title}</Text>
         <Text style={styles.emptyBody}>{body}</Text>
         {action}
       </View>
@@ -111,6 +113,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     minHeight: 48,
+    paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 14,
     backgroundColor: Brand.cyan,
@@ -119,7 +122,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
-  primaryButtonText: { color: Brand.navy, fontWeight: '900', fontSize: 15 },
+  primaryButtonText: { flexShrink: 1, textAlign: 'center', color: Brand.navy, fontWeight: '900', fontSize: 15 },
   iconButton: {
     width: 44,
     height: 44,
@@ -139,9 +142,10 @@ const styles = StyleSheet.create({
     color: Brand.text,
     fontSize: 16,
     backgroundColor: Brand.surfaceRaised,
-    borderColor: Brand.border,
+    borderColor: Brand.textFaint,
     borderWidth: 1,
     borderRadius: 14,
+    paddingVertical: 10,
     paddingHorizontal: 14,
   },
   hint: { color: Brand.textMuted, fontSize: 12, lineHeight: 17 },

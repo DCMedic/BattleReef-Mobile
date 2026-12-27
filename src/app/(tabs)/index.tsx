@@ -17,6 +17,7 @@ import { formatWhen } from '@/utils/format';
 
 export default function HomeScreen() {
   const { width, fontScale } = useWindowDimensions();
+  const stack = width < 360 || fontScale > 1.3;
   const wide = width >= 760 && fontScale <= 1.2;
   const router = useRouter();
   const { aquariums, dataError, husbandryEvents, loading, readings, selectedAquarium, selectAquarium, targetOverrides, tasks } = useAppData();
@@ -107,20 +108,20 @@ export default function HomeScreen() {
                 <Text style={styles.localText}>Local</Text>
               </View>
             </View>
-            <View style={styles.summaryRow}>
-              <View style={styles.summaryItem}>
+            <View style={[styles.summaryRow, fontScale > 1.3 && { flexDirection: 'column', gap: 8 }]}>
+              <View style={[styles.summaryItem, fontScale > 1.3 && { flex: 0 }]}>
                 <Text style={styles.summaryValue}>{readings.length === 250 ? '250+' : readings.length}</Text>
-                <Text style={styles.summaryLabel}>readings</Text>
+                <Text style={styles.summaryLabel}>{readings.length === 1 ? 'reading' : 'readings'}</Text>
               </View>
-              <View style={styles.divider} />
-              <View style={styles.summaryItem}>
+              {fontScale <= 1.3 && <View style={styles.divider} />}
+              <View style={[styles.summaryItem, fontScale > 1.3 && { flex: 0 }]}>
                 <Text style={styles.summaryValue}>{openTasks}</Text>
-                <Text style={styles.summaryLabel}>open tasks</Text>
+                <Text style={styles.summaryLabel}>{openTasks === 1 ? 'open task' : 'open tasks'}</Text>
               </View>
-              <View style={styles.divider} />
-              <View style={styles.summaryItem}>
+              {fontScale <= 1.3 && <View style={styles.divider} />}
+              <View style={[styles.summaryItem, fontScale > 1.3 && { flex: 0 }]}>
                 <Text style={styles.summaryValue}>{Object.keys(latest).length}</Text>
-                <Text style={styles.summaryLabel}>parameters</Text>
+                <Text style={styles.summaryLabel}>{Object.keys(latest).length === 1 ? 'parameter' : 'parameters'}</Text>
               </View>
             </View>
           </Card>
@@ -128,7 +129,7 @@ export default function HomeScreen() {
           {stability ? (
             <View style={wide && { flex: 1 }}>
             <Card>
-              <View style={styles.stabilityRow}>
+              <View style={[styles.stabilityRow, stack && { flexDirection: 'column', alignItems: 'stretch' }]}>
                 <View>
                   <Text style={styles.sectionLabel}>STABILITY SCORE</Text>
                   <View style={styles.scoreLine}>
@@ -137,9 +138,9 @@ export default function HomeScreen() {
                   </View>
                   <Text style={styles.scoreLabel}>{stability.label}</Text>
                 </View>
-                <View style={styles.scoreDetails}>
+                <View style={[styles.scoreDetails, stack && { flex: 0 }]}>
                   <Text style={styles.scoreExplanation}>{stability.explanation}</Text>
-                  <Pressable onPress={() => router.push('/targets')}><Text style={styles.link}>Adjust targets</Text></Pressable>
+                  <Pressable accessibilityRole="button" onPress={() => router.push('/targets')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={styles.link}>Adjust targets</Text></Pressable>
                 </View>
               </View>
             </Card>
@@ -147,13 +148,13 @@ export default function HomeScreen() {
           ) : null}
           </View>
 
-          <View style={styles.actionGrid}>
-            <Pressable onPress={() => router.push('/reading/new')} style={styles.quickAction}>
+          <View style={[styles.actionGrid, stack && { flexDirection: 'column' }]}>
+            <Pressable accessibilityRole="button" onPress={() => router.push('/reading/new')} style={[styles.quickAction, stack && { flex: 0, minHeight: 120 }]}>
               <View style={styles.actionIcon}><Ionicons color={Brand.cyan} name="water" size={22} /></View>
               <Text style={styles.actionTitle}>Log water test</Text>
               <Text style={styles.actionBody}>Record a parameter reading</Text>
             </Pressable>
-            <Pressable onPress={() => router.push('/event/new')} style={styles.quickAction}>
+            <Pressable accessibilityRole="button" onPress={() => router.push('/event/new')} style={[styles.quickAction, stack && { flex: 0, minHeight: 120 }]}>
               <View style={styles.actionIcon}><Ionicons color={Brand.cyan} name="add-circle" size={22} /></View>
               <Text style={styles.actionTitle}>Log activity</Text>
               <Text style={styles.actionBody}>Water change, feeding, dosing, or observation</Text>
@@ -163,12 +164,12 @@ export default function HomeScreen() {
           {advisories.length > 0 ? (
             <>
               <View style={styles.sectionHeader}>
-                <Text style={styles.sectionTitle}>Advisories</Text>
+                <Text accessibilityRole="header" style={styles.sectionTitle}>Advisories</Text>
                 <Text style={styles.advisoryCount}>{advisories.length} active</Text>
               </View>
               {advisories.slice(0, 2).map((advisory) => (
                 <Pressable
-                  key={advisory.parameter}
+                  accessibilityRole="button" key={advisory.parameter}
                   onPress={() => router.push({ pathname: '/analysis/advisory', params: { parameter: advisory.parameter } })}
                   style={[
                     styles.advisoryCard,
@@ -195,12 +196,12 @@ export default function HomeScreen() {
           {materialChanges.length > 0 ? (
             <>
               <View style={styles.sectionHeader}>
-                <Text style={styles.sectionTitle}>What changed?</Text>
+                <Text accessibilityRole="header" style={styles.sectionTitle}>What changed?</Text>
                 <Text style={styles.insightCount}>{materialChanges.length} detected</Text>
               </View>
               {materialChanges.slice(0, 2).map((change) => (
                 <Pressable
-                  key={change.parameter}
+                  accessibilityRole="button" key={change.parameter}
                   onPress={() => router.push({ pathname: '/analysis/change', params: { parameter: change.parameter } })}
                   style={styles.insightCard}>
                   <View style={styles.insightIcon}>
@@ -220,8 +221,8 @@ export default function HomeScreen() {
           ) : null}
 
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Latest parameters</Text>
-            <Pressable onPress={() => router.push('/logbook')}><Text style={styles.link}>View timeline</Text></Pressable>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Latest parameters</Text>
+            <Pressable accessibilityRole="button" onPress={() => router.push('/logbook')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={styles.link}>View timeline</Text></Pressable>
           </View>
 
           {Object.keys(latest).length === 0 ? (
@@ -246,7 +247,7 @@ export default function HomeScreen() {
                 return (
                   <Pressable
                     key={key}
-                    disabled={!trend}
+                    accessibilityRole="button" accessibilityState={{ disabled: !trend }} disabled={!trend}
                     onPress={() => router.push({ pathname: '/analysis/trend', params: { parameter: key } })}
                     style={[styles.parameterCard, wide && { width: '31%' }, (width < 360 || fontScale > 1.3) && { width: '100%' }]}>
                     <View style={styles.parameterTopRow}>
@@ -298,7 +299,7 @@ const styles = StyleSheet.create({
   selectorWrap: { flex: 1, gap: 8 },
   sectionLabel: { color: Brand.textFaint, fontSize: 10, fontWeight: '900', letterSpacing: 1.6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { maxWidth: '100%', paddingHorizontal: 13, paddingVertical: 9, borderRadius: 12, backgroundColor: Brand.surface, borderWidth: 1, borderColor: Brand.border },
+  chip: { minHeight: 44, justifyContent: 'center', maxWidth: '100%', paddingHorizontal: 13, paddingVertical: 9, borderRadius: 12, backgroundColor: Brand.surface, borderWidth: 1, borderColor: Brand.border },
   chipActive: { backgroundColor: Brand.cyanSoft, borderColor: Brand.cyan },
   chipText: { color: Brand.textMuted, fontSize: 13, fontWeight: '700' },
   chipTextActive: { color: Brand.cyan },

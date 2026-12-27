@@ -92,3 +92,11 @@ MVP is complete when a user can:
 - No control-plane code or ambiguous control language ships in the standalone app.
 - Accessibility and keyboard behavior are tested on representative iOS and Android devices.
 - Crash-free sessions and local database migration success are release-blocking metrics.
+
+## Phase 2B entitlement review
+
+0.9.1 has no billing or entitlement enforcement. The Basic label describes the beta experience. Multiple tanks, targets, trends, CSV and local backups remain available to test. The table above describes possible future packaging.
+
+For a future paid version, isolate feature decisions in one entitlement service. Verify purchases through the store before unlocking paid actions. Handle pending, restored, expired, refunded and offline states explicitly. Never make existing records, export, restore, task completion or critical reminders depend on a live entitlement check. Preserve read and export access to historical data and extra tanks after downgrade. A missing receipt must never trigger data deletion. Keep purchase state separate from hardware authorization.
+
+Before enabling billing, test fresh install, purchase cancellation, restore on a second device, loss of connectivity, expiration with multiple tanks, refund and renewed access. Resolve pricing and grandfathering before displaying purchase prompts.

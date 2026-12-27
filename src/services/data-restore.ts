@@ -111,6 +111,8 @@ export function parseAndValidateBackup(raw: string): BattleReefBackup {
       if (typeof entry.byteLength !== 'number' || !Number.isFinite(entry.byteLength) || entry.byteLength < 0) {
         throw new Error('Backup media size is invalid.');
       }
+      if (!/^[a-zA-Z0-9._-]{1,160}$/.test(entry.storageKey)) throw new Error('Invalid media storage key.');
+      if (entry.byteLength > MAX_BACKUP_MEDIA_FILE_BYTES + 2) throw new Error('A backup photo exceeds the supported 20 MB limit.');
       const encoded = entry.base64.replace(/[\r\n]/g, '');
       if (!encoded || encoded.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
         throw new Error('Backup contains an invalid media payload.');
@@ -200,13 +202,17 @@ export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup
       aquariumId, `${source.aquarium.name} (Restored)`, source.aquarium.type, source.aquarium.volumeGallons, source.aquarium.createdAt,
     );
 
-    for (const reading of source.readings) {
+    // Stay under SQLite's older 999-variable limit and bound bridge allocations.
+    const batchSize = 90;
+    for (let start = 0; start < source.readings.length; start += batchSize) {
+      const rows = source.readings.slice(start, start + batchSize);
+      const placeholders = rows.map(() => '(?,?,?,?,?,?,?,?,?,?)').join(',');
       await db.runAsync(
         `INSERT INTO parameter_readings
           (id, aquarium_id, parameter, value, unit, recorded_at, note, source, confidence, confirmed_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        restoredId('reading', reading.id), aquariumId, reading.parameter, reading.value, reading.unit,
-        reading.recordedAt, reading.note, reading.source, reading.confidence, reading.confirmedAt,
+          VALUES ${placeholders}`,
+        ...rows.flatMap(r => [restoredId('reading', r.id), aquariumId, r.parameter, r.value, r.unit,
+          r.recordedAt, r.note, r.source, r.confidence, r.confirmedAt]),
       );
     }
 
@@ -276,7 +282,7 @@ export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup
         `INSERT INTO photo_records
           (id, aquarium_id, uri, caption, linked_livestock_id, captured_at, created_at, storage_key, media_state, viewpoint, lighting_profile, guided_capture)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        restoredId('photo', photo.id), aquariumId, managed?.uri ?? photo.uri, photo.caption,
+        restoredId('photo', photo.id), aquariumId, managed?.uri ?? '', photo.caption,
         photo.linkedLivestockId ? livestockIds.get(photo.linkedLivestockId) ?? null : null,
         photo.capturedAt, photo.createdAt, managed?.storageKey ?? null, managed ? 'managed' : 'missing',
         photo.viewpoint, photo.lightingProfile, photo.guidedCapture ? 1 : 0,

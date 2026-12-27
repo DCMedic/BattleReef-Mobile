@@ -61,7 +61,7 @@ export default function NewReadingScreen() {
             const selected = key === selectedParameter;
             const item = parameterCatalog[key];
             return (
-              <Pressable key={key} onPress={() => { setParameter(key); setValue(''); }} style={[styles.parameter, selected && styles.parameterActive]}>
+              <Pressable accessibilityRole="button" accessibilityState={{ selected }} key={key} onPress={() => { setParameter(key); setValue(''); }} style={[styles.parameter, selected && styles.parameterActive]}>
                 <Ionicons color={selected ? Brand.cyan : Brand.textMuted} name={item.icon} size={20} />
                 <Text style={[styles.parameterText, selected && styles.parameterTextActive]}>{item.label}</Text>
               </Pressable>
