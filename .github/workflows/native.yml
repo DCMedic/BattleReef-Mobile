@@ -1,0 +1,65 @@
+name: Internal native checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/native.yml'
+      - 'scripts/native-*'
+      - 'scripts/transfer.crt'
+permissions:
+  contents: read
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compile:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    name: ${{ matrix.os }} / ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-26]
+        target: [mobile, tv]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+      - uses: actions/setup-java@v4
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare isolated native project
+        run: |
+          npm ci --no-audit
+          if [ "${{ matrix.target }}" = tv ]; then
+            npm run tv:prepare
+            cd .tv-build
+            npm ci --no-audit
+            echo EXPO_TV=1 >> "$GITHUB_ENV"
+          fi
+          echo "PROJECT=$PWD" >> "$GITHUB_ENV"
+      - name: Compile and verify Android
+        if: runner.os == 'Linux'
+        run: bash scripts/native-android.sh
+      - name: Compile and launch on Apple simulators
+        if: runner.os == 'macOS'
+        run: bash scripts/native-apple.sh
+      - name: Encrypt internal package
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then export PATH="$(brew --prefix openssl@3)/bin:$PATH"; fi
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/package.zip" -outform DER -out "$RUNNER_TEMP/package.cms" scripts/transfer.crt
+          shasum -a 256 "$RUNNER_TEMP/package.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ runner.os }}-${{ matrix.target }}-091
+          path: ${{ runner.temp }}/package.cms
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
