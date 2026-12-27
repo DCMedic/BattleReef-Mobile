@@ -6,7 +6,7 @@ import { Brand, Layout } from '@/constants/theme';
 
 export function FormScreen({ children, intro }: PropsWithChildren<{ intro: string }>) {
   return (
-    <SafeAreaView edges={['bottom']} style={styles.safeArea}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.safeArea}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.introWrap}>

@@ -1,0 +1,129 @@
+const errors = [];
+const { chromium } = require('playwright');
+(async () => {
+  let b = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
+  });
+  try {
+    let p = await b.newPage({ viewport: { width: 390, height: 844 } });
+    p.setDefaultTimeout(15000);
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('console', (m) => {
+      if (m.type() === 'error') console.log(m.text().slice(0, 300));
+    });
+    let click = async (t) => p.getByText(t, { exact: true }).filter({ visible: true }).first().click(),
+      show = async (n) => {
+        await p.waitForTimeout(550);
+        console.log(n, (await p.locator('body').innerText()).slice(-500));
+        await p.screenshot({ path: '/tmp/' + n + '.png' });
+      };
+    await p.goto('http://127.0.0.1:4191/', { waitUntil: 'networkidle' });
+    await show('start');
+    await click('Create your first aquarium');
+    await p.getByPlaceholder('Main reef').fill('Test Reef');
+    await p.getByPlaceholder('120').fill('75');
+    await click('Create aquarium');
+    await show('created');
+    const assert = require('node:assert/strict');
+    const wait = async (t) => p.getByText(t, { exact: true }).filter({ visible: true }).first().waitFor();
+    await wait('Log water test');
+    await p.context().setOffline(true);
+    await click('Log water test');
+    await p.getByPlaceholder('0.0').fill('78.2');
+    await click('Save & view timeline');
+    await show('timeline');
+    await click('Tasks');
+    await click('Add first task');
+    await p.getByPlaceholder('20% water change').fill('Filter check');
+    let date = p.getByPlaceholder('YYYY-MM-DD');
+    await date.fill('2027-02-30');
+    await wait('Enter a valid date in YYYY-MM-DD format.');
+    await date.fill('2027-01-12');
+    await click('weekly');
+    await show('taskform');
+    await p.getByText('Add task', { exact: true }).filter({ visible: true }).last().click();
+    await wait('Filter check');
+    await click('Filter check');
+    await wait('Completed');
+    await show('tasks');
+    assert.equal(await p.getByText('Filter check', { exact: true }).count(), 2);
+    await click('More');
+    await show('more');
+    const save = async (t, file) => {
+      const pending = p.waitForEvent('download');
+      await click(t);
+      await (await pending).saveAs('/tmp/' + file);
+    };
+    await save('Export BattleReef backup', 'tank.json');
+    await save('Export water tests as CSV', 'tank.csv');
+    const backup = require('/tmp/tank.json');
+    assert.match(require('node:fs').readFileSync('/tmp/tank.csv', 'utf8'), /78.2/);
+    assert.equal(backup.data.readings[0].value, 78.2);
+    assert.equal(backup.data.tasks.length, 2);
+    await click('Add aquarium');
+    await p.getByPlaceholder('Main reef').fill('Second Tank');
+    await p.getByPlaceholder('120').fill('25');
+    await click('Create aquarium');
+    await click('Home');
+    await wait('No readings yet');
+    await click('Test Reef');
+    await p.waitForTimeout(400);
+    await p.context().setOffline(false);
+    await p.reload({ waitUntil: 'networkidle' });
+    await show('reloaded');
+    assert.match(await p.locator('body').innerText(), /78.2/);
+    await p.close();
+    p = await b.newPage({ viewport: { width: 320, height: 740 } });
+    p.setDefaultTimeout(15000);
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('dialog', async (d) => {
+      console.log(d.message());
+      await d.accept();
+    });
+    await p.goto('http://127.0.0.1:4191/', { waitUntil: 'networkidle' });
+    await click('More');
+    await click('Restore BattleReef backup');
+    const bad = structuredClone(backup);
+    bad.data.readings[0].parameter = 'invalid';
+    const badfile = p.waitForEvent('filechooser');
+    await click('Choose BattleReef backup');
+    const reject = p.waitForEvent('dialog');
+    await (
+      await badfile
+    ).setFiles({
+      name: 'invalid.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(bad)),
+    });
+    assert.match((await reject).message(), /Unknown water parameter/);
+    const chooser = p.waitForEvent('filechooser');
+    await click('Choose BattleReef backup');
+    await (await chooser).setFiles('/tmp/tank.json');
+    await wait('Restore as new aquarium');
+    await show('restore');
+    await click('Restore as new aquarium');
+    await wait('Log water test');
+    await show('restored');
+    assert.match(await p.locator('body').innerText(), /78.2/);
+    await p.setViewportSize({ width: 768, height: 1024 });
+    await show('tablet');
+    for (const [width, height] of [
+      [1024, 768],
+      [844, 390],
+      [1920, 1080],
+    ]) {
+      await p.setViewportSize({ width, height });
+      await show('home' + width);
+      await wait('Log water test');
+      assert.ok(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+    }
+    assert.deepEqual(errors, []);
+    console.log('PASS');
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e.message);
+  process.exitCode = 1;
+});

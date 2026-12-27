@@ -16,7 +16,7 @@ Last updated: 2026-09-02
 
 | Layer | Technology | Responsibility |
 |---|---|---|
-| Application | Expo SDK 57 / React Native 0.86 / React 19.2 | Cross-platform runtime |
+| Application | Expo SDK 58 / React Native 0.88 / React 19.3 | Cross-platform runtime |
 | Navigation | Expo Router | Typed file-based routes and deep-link readiness |
 | Presentation | React Native components and BattleReef tokens | Accessible branded UI |
 | Application state | Context provider with repository operations | Selected aquarium and refreshed domain views |

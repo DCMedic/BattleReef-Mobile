@@ -1,37 +1,39 @@
 {
   "name": "battlereef-mobile",
   "main": "expo-router/entry",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
-    "expo": "~57.0.34",
-    "expo-constants": "~57.0.17",
-    "expo-document-picker": "~57.0.3",
-    "expo-file-system": "~57.0.6",
-    "expo-font": "~57.0.3",
-    "expo-image-picker": "~57.0.22",
-    "expo-linking": "~57.0.14",
-    "expo-notifications": "~57.0.26",
-    "expo-router": "~57.0.32",
-    "expo-sharing": "~57.0.27",
-    "expo-splash-screen": "~57.0.12",
-    "expo-sqlite": "~57.0.7",
-    "expo-status-bar": "~57.0.1",
-    "expo-system-ui": "~57.0.4",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.3",
-    "react-native-gesture-handler": "~2.32.0",
-    "react-native-reanimated": "4.5.1",
-    "react-native-safe-area-context": "~5.7.0",
-    "react-native-screens": "~4.26.0",
-    "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.10.1"
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.18",
+    "expo-font": "~58.0.12",
+    "expo-image-picker": "~58.0.10",
+    "expo-linking": "~58.0.18",
+    "expo-notifications": "~58.1.12",
+    "expo-router": "~58.1.2",
+    "expo-sharing": "~58.0.25",
+    "expo-splash-screen": "~58.0.16",
+    "expo-sqlite": "~58.0.20",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "~0.21.4",
+    "react-native-worklets": "0.13.3"
   },
   "devDependencies": {
-    "@types/react": "~19.2.2",
+    "@react-native-tvos/config-tv": "0.1.7",
+    "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-expo": "^57.0.2",
+    "eslint-config-expo": "~58.0.4",
+    "playwright": "^1.66.1",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
@@ -43,15 +45,20 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "doctor": "npx expo-doctor",
-    "export:web": "expo export --platform web",
+    "export:web": "EXPO_NO_BUNDLE_SPLITTING=1 expo export --platform web",
     "config:check": "expo config --type public > /dev/null",
-    "beta:check": "npm test && npm run typecheck && npm run lint && npm run doctor && npm run config:check && npm run export:web",
-    "test": "node --import tsx --test tests/*.test.cjs"
+    "beta:check": "npm audit --audit-level=high && npm test && npm run typecheck && npm run lint && npm run doctor && npm run config:check && npm run export:web && npm run test:browser",
+    "test": "node --import tsx --test tests/*.test.cjs",
+    "tv:prepare": "node scripts/prepare-tv.cjs",
+    "test:browser": "bash tests/browser.sh"
   },
   "private": true,
   "overrides": {
     "@expo/fingerprint": {
       "minimatch": "11.0.28"
+    },
+    "@react-native-tvos/config-tv": {
+      "glob": "15.0.16"
     }
   }
 }

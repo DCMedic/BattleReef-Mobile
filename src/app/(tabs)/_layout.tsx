@@ -2,13 +2,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { useWindowDimensions, type ColorValue } from 'react-native';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Brand } from '@/constants/theme';
 
 type TabIconName = React.ComponentProps<typeof Ionicons>['name'];
 
 function icon(name: TabIconName) {
   function TabIcon({ color, size }: { color: ColorValue; size: number }) {
-    return <Ionicons color={color} name={name} size={size} />;
+    return <Ionicons color={typeof color === 'string' ? color : Brand.textMuted} name={name} size={size} />;
   }
   TabIcon.displayName = `TabIcon(${name})`;
   return TabIcon;
@@ -16,6 +17,7 @@ function icon(name: TabIconName) {
 
 export default function TabLayout() {
   const { width } = useWindowDimensions();
+  const paddingBottom = Math.max(8, useSafeAreaInsets().bottom);
   return (
     <Tabs
       screenOptions={{
@@ -26,8 +28,8 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: Brand.surface,
           borderTopColor: Brand.border,
-          height: 66,
-          paddingBottom: 8,
+          height: 58 + paddingBottom,
+          paddingBottom,
           paddingTop: 7,
         },
         tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },

@@ -3,8 +3,8 @@
 ## Candidate identity
 
 - Product: BattleReef Mobile
-- Marketing version: 0.9.0
-- Initial beta build: 1
+- Marketing version: 0.9.1
+- Internal beta build: 2
 - iOS bundle identifier: com.battlereef.mobile
 - Android package: com.battlereef.mobile
 - URI scheme: battlereef
@@ -16,6 +16,7 @@ Before any beta build:
 
 ```bash
 npm ci
+npx playwright install chromium
 npm run beta:check
 ```
 
@@ -99,3 +100,52 @@ Before public store release, complete:
 - beta crash/defect review
 - final security and dependency audit
 - final Basic/Pro entitlement implementation and store billing configuration
+
+## 0.9.1 internal test plan
+
+Build 2 uses SQLite schema 10 and backup schema 2. Preserve a private backup
+before upgrading an existing installation. Restore always makes a new tank.
+Use the mobile preview profile for signed internal testing. Check available
+build numbers, signing credentials, bundle IDs and registered testers first.
+No store submission is part of the candidate preparation.
+
+1. Install over 0.9.0 on iPhone, iPad, Android phone and tablet. Compare tank
+   selection, readings, photos and tasks before and after a cold restart.
+2. Rotate during data entry, try split view and enlarged text, and navigate
+   with VoiceOver or TalkBack. Repeat in airplane mode.
+3. Grant and deny camera, library and reminder permissions. Check local delivery,
+   recurrence, import and sharing. Restore a backup with actual image files
+   on a low-memory device. Check 20 MiB individual and 100 MiB aggregate limits.
+   Verify failure leaves the original tank intact. The automated large test
+   uses 10,000 readings and 1,000 photo records with no image bytes.
+4. Stop distribution on data loss, missing permissions, broken navigation or
+   startup failures. Retain the original database and export before reinstalling.
+
+### Experimental TV companion
+
+Run from the repository root in a clean checkout.
+
+```sh
+npm ci
+npm run tv:prepare
+cd .tv-build
+npm ci
+export EXPO_TV=1
+npx expo prebuild --clean --no-install
+npx tsc --noEmit
+npx expo export --platform all
+cd ..
+bash tests/browser.sh .tv-build/dist tv
+```
+
+Regenerate after source changes. Use only disposable generated native folders.
+For native testing use a Mac with Xcode, install pods and select an Apple TV
+destination for the generated workspace. On Android select a TV emulator or
+device. Check TV icons, remote focus across nine parameters, decimal entry,
+save, error recovery, sleep, restart, storage eviction and Back. Native builds
+require their own signing setup for com.battlereef.mobile.tv.
+
+This is a single 75-gallon test reef for manually entered water tests. It
+does not synchronize, mirror mobile data, send commands or implement the
+full mobile app. Use synthetic data only. The web keyboard exercise cannot
+establish Siri Remote support.

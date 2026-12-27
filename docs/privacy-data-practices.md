@@ -43,3 +43,16 @@ Restore operations validate the archive before database modification and import 
 ## Release review requirement
 
 This document describes the repository's intended beta behavior. Store privacy disclosures must be verified against the actual generated iOS/Android production binaries and any services enabled at distribution time.
+
+## 0.9.1 internal review
+
+Generated iOS usage strings cover camera and photo library access. The app
+declares no tracking or collection. Android requests removal of microphone,
+overlay and legacy storage permissions during manifest merging. Verify the
+final merged manifest, library privacy declarations, local reminders and
+allow/deny paths on signed builds. Test older supported Android photo pickers
+with storage permissions blocked. Exported JSON can contain readable notes
+and photo data. Keep test backups in private storage.
+
+TV uses its own local test database. tvOS may purge cached readings. The TV
+target excludes the mobile photo picker, sharing and notification modules.

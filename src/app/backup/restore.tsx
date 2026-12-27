@@ -43,6 +43,9 @@ export default function RestoreBackupScreen() {
       if (result.canceled) return;
 
       const asset = result.assets[0];
+      if (asset.size !== undefined && asset.size > 160 * 1024 * 1024) {
+        throw new Error('The selected backup exceeds the 160 MB import limit.');
+      }
       const raw = await readPickedFile(asset.uri);
       const parsed = parseAndValidateBackup(raw);
       setBackup(parsed);

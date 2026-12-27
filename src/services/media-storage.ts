@@ -1,5 +1,7 @@
 import * as FileSystem from 'expo-file-system/legacy';
 
+import { MAX_BACKUP_MEDIA_FILE_BYTES } from './backup-format';
+
 export type ManagedMedia = {
   uri: string;
   storageKey: string;
@@ -52,8 +54,9 @@ export async function deleteManagedMedia(uri: string) {
 export async function readManagedMediaBase64(uri: string) {
   const info = await FileSystem.getInfoAsync(uri);
   if (!info.exists) throw new Error('Managed photo file is missing.');
+  if (info.size > MAX_BACKUP_MEDIA_FILE_BYTES) throw new Error('A photo exceeds the 20 MB backup limit.');
   const base64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
-  return { base64, byteLength: Math.floor((base64.length * 3) / 4) };
+  return { base64, byteLength: Math.floor((base64.length * 3) / 4) - (base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0) };
 }
 
 export async function restoreManagedMediaBase64(storageKey: string, base64: string): Promise<ManagedMedia> {

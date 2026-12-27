@@ -4,8 +4,9 @@ const { DatabaseSync } = require('node:sqlite');
 const { migrateDatabase } = require('../src/data/database.ts');
 const repo = require('../src/data/repository.ts');
 
-async function database(t) {
+async function database(t, fixture = '') {
   const sqlite = new DatabaseSync(':memory:');
+  if (fixture) sqlite.exec(fixture);
   t.after(() => sqlite.close());
   const db = {
     execAsync: async sql => sqlite.exec(sql),
@@ -89,4 +90,97 @@ test('inventory history and targets stay with their aquarium', async t => {
   await assert.rejects(repo.saveTargetOverride(db, id, 'ph', 9, 8));
   assert.equal((await repo.listTargetOverrides(db, id))[0].min, 8);
   assert.deepEqual(await db.getAllAsync('PRAGMA foreign_key_check'), []);
+});
+
+const { createBackup } = require('../src/services/backup-format.ts');
+const { parseAndValidateBackup, restoreBackup, previewBackup } = require('../src/services/data-restore.ts');
+
+test('schema 1 preserves aquarium, manual reading and maintenance history through schema 10', async t => {
+  const db = await database(t, `
+    CREATE TABLE aquariums(id TEXT PRIMARY KEY, name TEXT,type TEXT,volume_gallons REAL,created_at TEXT);
+    CREATE TABLE parameter_readings(id TEXT PRIMARY KEY,aquarium_id TEXT,parameter TEXT,value REAL,unit TEXT,recorded_at TEXT,note TEXT);
+    CREATE TABLE maintenance_tasks(id TEXT PRIMARY KEY,aquarium_id TEXT,title TEXT,due_at TEXT,completed_at TEXT,created_at TEXT);
+    CREATE TABLE app_preferences(key TEXT PRIMARY KEY,value TEXT);
+    INSERT INTO aquariums VALUES('a','Legacy','reef',75,'2026-01-01');
+    INSERT INTO parameter_readings VALUES('r','a','ph',8.2,'pH','2026-01-01',NULL);
+    INSERT INTO maintenance_tasks VALUES('t','a','Service',NULL,NULL,'2026-01-01');
+    PRAGMA user_version=1;`);
+  assert.equal((await repo.listAquariums(db))[0].name,'Legacy');
+  assert.equal((await repo.listReadings(db,'a'))[0].source,'manual_user');
+  assert.equal((await repo.listTasks(db,'a'))[0].recurrence,'none');
+  assert.equal((await db.getFirstAsync('PRAGMA user_version')).user_version,10);
+});
+
+test('schema 9 adds recurring task fields without losing existing completions', async t=>{
+  const db=await database(t);
+  const {id}=await repo.createAquarium(db,tank);
+  const task=await repo.createTask(db,id,{title:'Check',dueAt:null,recurrence:'none'});
+  await repo.completeTask(db,task,null);
+  await db.execAsync(`DROP INDEX idx_tasks_parent;
+    ALTER TABLE maintenance_tasks DROP COLUMN recurrence;
+    ALTER TABLE maintenance_tasks DROP COLUMN notification_id;
+    ALTER TABLE maintenance_tasks DROP COLUMN parent_task_id;
+    PRAGMA user_version=9;`);
+  await migrateDatabase(db);
+  const [row]=await repo.listTasks(db,id);
+  assert.ok(row.completedAt);
+  assert.equal(row.notificationId,null);
+  assert.equal(await repo.getSelectedAquariumId(db),id);
+});
+
+async function archive(db,count,photos) {
+  const aquarium=await repo.createAquarium(db,tank);
+  for(let i=0;i<count;i++) await repo.createReading(db,aquarium.id,{parameter:'ph',value:8.2,note:null});
+  for(let i=0;i<photos;i++) await repo.createPhotoRecord(db,aquarium.id,{
+    uri:'file:///test.jpg',storageKey:'test.jpg',mediaState:'managed',caption:null,
+    linkedLivestockId:null,viewpoint:null,lightingProfile:null,guidedCapture:false
+  });
+  return createBackup({aquarium,readings:await repo.listAllReadings(db,aquarium.id),
+    photos:await repo.listAllPhotos(db,aquarium.id), tasks:[],livestock:[],equipment:[],
+    inventoryEvents:[],targetOverrides:[],husbandryEvents:[]});
+}
+
+test('10,000 tests and 1,000 photo records survive export and restore beyond dashboard limits',async t=>{
+  const db=await database(t);
+  const backup=parseAndValidateBackup(JSON.stringify(await archive(db,10000,1000)));
+  const id=await restoreBackup(db,backup);
+  assert.notEqual(id,backup.data.aquarium.id);
+  assert.equal((await repo.listReadings(db,id)).length,250);
+  assert.equal((await repo.listPhotos(db,id)).length,250);
+  assert.equal((await repo.listAllReadings(db,id)).length,10000);
+  const photos=await repo.listAllPhotos(db,id);
+  assert.equal(photos.length,1000);
+  assert.ok(photos.every(p=>p.mediaState==='missing'));
+  assert.deepEqual(await db.getAllAsync('PRAGMA foreign_key_check'),[]);
+});
+
+test('schema 1 archives restore photo metadata and warn when files are unavailable',async t=>{
+  const db=await database(t);
+  const backup=await archive(db,1,1);
+  backup.schemaVersion=1;
+  delete backup.media;
+  const parsed=parseAndValidateBackup(JSON.stringify(backup));
+  assert.equal(previewBackup(parsed).warnings.length,1);
+  const id=await restoreBackup(db,parsed);
+  assert.equal((await repo.listPhotos(db,id))[0].mediaState,'missing');
+});
+
+test('legacy padded sizes normalize, malformed media fails and failed writes clean up',async t=>{
+  const db=await database(t);
+  const backup=await archive(db,1,1);
+  const entry={photoId:backup.data.photos[0].id,storageKey:'p.jpg',mimeType:'image/jpeg',byteLength:3,base64:'YQ=='};
+  backup.media=[entry];
+  const parse=()=>parseAndValidateBackup(JSON.stringify(backup));
+  assert.equal(previewBackup(parse()).mediaBytes,1);
+  entry.base64='=YQ=';
+  assert.throws(parse,/payload/);
+  entry.base64='YQ==';
+  const deleted=[];
+  const storage={restoreManagedMediaBase64:async()=>({uri:'file:///new.jpg',storageKey:'new.jpg'}),deleteManagedMedia:async uri=>deleted.push(uri)};
+  const id=await restoreBackup(db,parse(),storage);
+  assert.equal((await repo.listPhotos(db,id))[0].storageKey,'new.jpg');
+  await db.execAsync("CREATE TRIGGER reject BEFORE INSERT ON photo_records BEGIN SELECT RAISE(ABORT,'write failure'); END;");
+  await assert.rejects(restoreBackup(db,parse(),storage),/write failure/);
+  assert.deepEqual(deleted,['file:///new.jpg']);
+  assert.equal((await repo.listAquariums(db)).length,2);
 });

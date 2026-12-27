@@ -12,3 +12,14 @@ Before release, check first use, populated and failure states at phone and table
 widths, long text, keyboard and screen reader behavior. Inspect screenshots,
 test persistence after restart, and verify native files, camera and notifications
 on both iOS and Android. A web export alone cannot establish native readiness.
+
+Allow portrait and landscape. Keep forms at 760 logical pixels or less. On the
+overview, pair status cards from 760 pixels when text scaling permits. Keep
+screen edges clear of notches and the bottom gesture area. Check 320 and 390
+pixel phones, landscape, a 768 pixel tablet and a full-width desktop.
+
+The experimental TV test reef uses the official mark, a three-column grid,
+overscan margins, a persistent selected state and a separate high-contrast
+focus outline. Display the temporary-storage warning at all times on the
+dashboard. Test directional focus, Select, the system keyboard and Back on
+a physical remote before distribution.
