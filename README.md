@@ -47,7 +47,7 @@ npm run export:web
 
 Beta candidate `0.9.1` (build 2). Core MVP development is complete and the repository includes preview/production EAS build profiles, local-first backup/restore, release configuration validation, and pre-beta QA hardening.
 
-Store distribution still requires the project to be linked to the authorized Expo/EAS account and the corresponding Apple Developer/App Store Connect and Google Play Console applications.
+The mobile app is linked to the BattleReef Expo project. The [release checklist](docs/beta-release.md) covers device signing, store records and internal testing. Simulator and Lab packages are for evaluation only.
 
 See [internal testing](docs/beta-release.md) for 0.9.1 device acceptance
 and the separate experimental tvOS and Android TV target. For browser QA

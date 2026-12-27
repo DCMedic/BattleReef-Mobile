@@ -4,9 +4,13 @@
 
 BattleReef
 
-## Subtitle / short description
+## App Store subtitle
 
-Smarter aquarium care, offline first.
+Offline aquarium care
+
+## Google Play short description
+
+Track aquarium readings, photos and maintenance reminders offline.
 
 ## Full description
 
@@ -35,7 +39,17 @@ BattleReef does not directly control aquarium equipment in this release. Future 
 
 ## Keywords / discovery concepts
 
-aquarium, reef, saltwater, freshwater, coral, fish tank, water testing, aquarium maintenance, reef tank, husbandry
+aquarium,reef,saltwater,freshwater,coral,fish,tank,water,testing,maintenance,logbook,reminders
+
+## TestFlight beta description
+
+Keep a record of your aquariums, water tests, photos and recurring care tasks offline. This internal beta uses local records and cannot control aquarium equipment. Use sample data and keep a separate backup.
+
+## What to test
+
+Create two sample tanks. Switch between them after logging different pH readings. Restart offline and check that each tank kept its own history. Schedule a reminder, attach a sample photo, export a backup and restore it as a new tank. Verify that the original is unchanged. Try enlarged text and screen rotation.
+
+Report the device model, OS, build number, steps, expected result and actual result. Use private beta feedback. Omit personal photos, aquarium backups and account details.
 
 ## Beta tester focus
 
@@ -69,4 +83,4 @@ Before external beta or public release, provide:
 - public privacy-policy URL
 - public support URL
 - support email/contact channel
-- marketing website URL
+- verify the marketing link at https://battlereef.com/mobile
