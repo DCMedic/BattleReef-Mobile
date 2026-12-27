@@ -4,44 +4,8 @@ import * as Sharing from 'expo-sharing';
 import { readManagedMediaBase64 } from '@/services/media-storage';
 import { Platform } from 'react-native';
 
-import type {
-  Aquarium, Equipment, HusbandryEvent, InventoryEvent, Livestock,
-  MaintenanceTask, ParameterReading, PhotoRecord, TargetOverride,
-} from '@/domain/models';
-
-export const BACKUP_SCHEMA_VERSION = 2;
-export const MAX_BACKUP_MEDIA_FILE_BYTES = 20 * 1024 * 1024;
-export const MAX_BACKUP_MEDIA_TOTAL_BYTES = 100 * 1024 * 1024;
-
-export type AquariumExportData = {
-  aquarium: Aquarium;
-  readings: ParameterReading[];
-  tasks: MaintenanceTask[];
-  husbandryEvents: HusbandryEvent[];
-  livestock: Livestock[];
-  equipment: Equipment[];
-  inventoryEvents: InventoryEvent[];
-  targetOverrides: TargetOverride[];
-  photos: PhotoRecord[];
-};
-
-export type BackupMediaEntry = {
-  photoId: string;
-  storageKey: string;
-  mimeType: string;
-  byteLength: number;
-  base64: string;
-};
-
-export type BattleReefBackup = {
-  format: 'battlereef-backup';
-  schemaVersion: number;
-  exportedAt: string;
-  app: 'BattleReef Mobile';
-  scope: 'aquarium';
-  data: AquariumExportData;
-  media?: BackupMediaEntry[];
-};
+import { createBackup, MAX_BACKUP_MEDIA_FILE_BYTES, MAX_BACKUP_MEDIA_TOTAL_BYTES, type AquariumExportData, type BackupMediaEntry } from './backup-format';
+export * from './backup-format';
 
 function safeName(value: string) {
   return value.trim().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'aquarium';
@@ -82,18 +46,6 @@ async function writeAndShare(filename: string, content: string, mimeType: string
   } finally {
     await FileSystem.deleteAsync(uri, { idempotent: true });
   }
-}
-
-export function createBackup(data: AquariumExportData, media: BackupMediaEntry[] = []): BattleReefBackup {
-  return {
-    format: 'battlereef-backup',
-    schemaVersion: BACKUP_SCHEMA_VERSION,
-    exportedAt: new Date().toISOString(),
-    app: 'BattleReef Mobile',
-    scope: 'aquarium',
-    data,
-    media,
-  };
 }
 
 function mimeTypeForStorageKey(storageKey: string) {

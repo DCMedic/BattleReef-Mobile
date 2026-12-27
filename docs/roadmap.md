@@ -2,7 +2,7 @@
 
 ## Foundation 0.1 — complete in this milestone
 
-- SDK 57 TypeScript project and branded navigation
+- SDK 58 TypeScript project and branded navigation
 - Offline SQLite schema and versioned migration
 - Multiple aquarium development model
 - Aquarium creation

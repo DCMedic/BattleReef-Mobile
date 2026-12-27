@@ -2,8 +2,8 @@
   "expo": {
     "name": "BattleReef",
     "slug": "battlereef-mobile",
-    "version": "0.9.0",
-    "orientation": "portrait",
+    "version": "0.9.1",
+    "orientation": "default",
     "icon": "./assets/brand/app-icon.png",
     "scheme": "battlereef",
     "userInterfaceStyle": "dark",
@@ -11,7 +11,7 @@
       "icon": "./assets/brand/app-icon.png",
       "bundleIdentifier": "com.battlereef.mobile",
       "supportsTablet": true,
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -30,7 +30,13 @@
         "monochromeImage": "./assets/brand/adaptive-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 1
+      "versionCode": 2,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "output": "static",

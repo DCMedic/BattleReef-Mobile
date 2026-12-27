@@ -26,7 +26,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22.13.1"
+          node-version: "24.x"
           cache: npm
 
       - name: Install dependencies
@@ -46,3 +46,29 @@ jobs:
 
       - name: Export web bundle
         run: npm run export:web
+
+      - name: Check dependencies and SQLite regression suite
+        run: |
+          npm audit --audit-level=high
+          npm test
+
+      - name: Test navigation, offline use, exports and restore
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:browser
+
+      - name: Validate TV prebuild and dashboard
+        env:
+          EXPO_TV: '1'
+        run: |
+          npm run tv:prepare
+          cd .tv-build
+          npm ci
+          npm audit --audit-level=high
+          npx expo prebuild --no-install --clean
+          grep -q 'SDKROOT = appletvos' ios/*.xcodeproj/project.pbxproj
+          grep -q LEANBACK_LAUNCHER android/app/src/main/AndroidManifest.xml
+          npx tsc --noEmit
+          npx expo export --platform all --max-workers 2
+          cd ..
+          bash tests/browser.sh .tv-build/dist tv

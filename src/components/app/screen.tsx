@@ -7,13 +7,14 @@ import { Brand, Layout } from '@/constants/theme';
 type ScreenProps = PropsWithChildren<{
   title: string;
   subtitle?: string;
+  wide?: boolean;
   action?: ReactNode;
 }>;
 
-export function Screen({ title, subtitle, action, children }: ScreenProps) {
+export function Screen({ title, subtitle, action, wide, children }: ScreenProps) {
   return (
-    <SafeAreaView edges={['top']} style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
+      <ScrollView contentContainerStyle={[styles.content, wide && { maxWidth: 1120 }]} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <View style={styles.headerText}>
             <Text style={styles.eyebrow}>BATTLEREEF</Text>

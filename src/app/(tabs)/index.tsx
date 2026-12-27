@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
 import { Card, EmptyState, IconButton, LoadingState, PrimaryButton } from '@/components/app/ui';
@@ -16,6 +16,8 @@ import { useAppData } from '@/providers/app-data-provider';
 import { formatWhen } from '@/utils/format';
 
 export default function HomeScreen() {
+  const { width, fontScale } = useWindowDimensions();
+  const wide = width >= 760 && fontScale <= 1.2;
   const router = useRouter();
   const { aquariums, dataError, husbandryEvents, loading, readings, selectedAquarium, selectAquarium, targetOverrides, tasks } = useAppData();
 
@@ -43,7 +45,7 @@ export default function HomeScreen() {
   const advisories = selectedAquarium ? buildAdvisories(selectedAquarium, readings, targetOverrides) : [];
 
   return (
-    <Screen
+    <Screen wide={wide}
       action={<Image source={require('@/assets/brand/battlereef-mark.webp')} style={styles.logo} />}
       subtitle="Your aquarium, understood."
       title="Overview">
@@ -90,6 +92,8 @@ export default function HomeScreen() {
           </View>
 
           {switchError ? <Text accessibilityRole="alert" style={{ color: Brand.red }}>{switchError}</Text> : null}
+          <View style={{ flexDirection: wide ? 'row' : 'column', gap: 18 }}>
+          <View style={wide && { flex: 1 }}>
           <Card>
             <View style={styles.tankHeader}>
               <View style={{ flex: 1 }}>
@@ -105,7 +109,7 @@ export default function HomeScreen() {
             </View>
             <View style={styles.summaryRow}>
               <View style={styles.summaryItem}>
-                <Text style={styles.summaryValue}>{readings.length}</Text>
+                <Text style={styles.summaryValue}>{readings.length === 250 ? '250+' : readings.length}</Text>
                 <Text style={styles.summaryLabel}>readings</Text>
               </View>
               <View style={styles.divider} />
@@ -120,8 +124,9 @@ export default function HomeScreen() {
               </View>
             </View>
           </Card>
-
+          </View>
           {stability ? (
+            <View style={wide && { flex: 1 }}>
             <Card>
               <View style={styles.stabilityRow}>
                 <View>
@@ -138,7 +143,9 @@ export default function HomeScreen() {
                 </View>
               </View>
             </Card>
+            </View>
           ) : null}
+          </View>
 
           <View style={styles.actionGrid}>
             <Pressable onPress={() => router.push('/reading/new')} style={styles.quickAction}>
@@ -241,7 +248,7 @@ export default function HomeScreen() {
                     key={key}
                     disabled={!trend}
                     onPress={() => router.push({ pathname: '/analysis/trend', params: { parameter: key } })}
-                    style={styles.parameterCard}>
+                    style={[styles.parameterCard, wide && { width: '31%' }, (width < 360 || fontScale > 1.3) && { width: '100%' }]}>
                     <View style={styles.parameterTopRow}>
                       <Text style={styles.parameterLabel}>{parameterCatalog[key].label}</Text>
                       <View style={[styles.statusDot, { backgroundColor: statusColor }]} />

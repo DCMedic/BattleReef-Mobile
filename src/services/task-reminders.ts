@@ -1,4 +1,13 @@
-import * as Notifications from 'expo-notifications';
+import {
+  AndroidImportance,
+  SchedulableTriggerInputTypes,
+  cancelScheduledNotificationAsync,
+  getPermissionsAsync,
+  requestPermissionsAsync,
+  scheduleNotificationAsync,
+  setNotificationChannelAsync,
+  setNotificationHandler,
+} from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import type { MaintenanceTask, TaskRecurrence } from '@/domain/models';
@@ -6,7 +15,7 @@ import type { MaintenanceTask, TaskRecurrence } from '@/domain/models';
 const CHANNEL_ID = 'battlereef-reminders';
 
 if (Platform.OS !== 'web') {
-  Notifications.setNotificationHandler({
+  setNotificationHandler({
     handleNotification: async () => ({
       shouldPlaySound: false,
       shouldSetBadge: false,
@@ -20,17 +29,17 @@ async function ensurePermission() {
   if (Platform.OS === 'web') return false;
 
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
+    await setNotificationChannelAsync(CHANNEL_ID, {
       name: 'Aquarium care reminders',
-      importance: Notifications.AndroidImportance.HIGH,
+      importance: AndroidImportance.HIGH,
       vibrationPattern: [0, 180, 120, 180],
     });
   }
 
-  const existing = await Notifications.getPermissionsAsync();
+  const existing = await getPermissionsAsync();
   if (existing.status === 'granted') return true;
 
-  const requested = await Notifications.requestPermissionsAsync();
+  const requested = await requestPermissionsAsync();
   return requested.status === 'granted';
 }
 
@@ -41,14 +50,14 @@ export async function scheduleTaskReminder(task: MaintenanceTask) {
   if (Number.isNaN(due.getTime()) || due.getTime() <= Date.now()) return null;
   if (!(await ensurePermission())) return null;
 
-  return Notifications.scheduleNotificationAsync({
+  return scheduleNotificationAsync({
     content: {
       title: 'BattleReef care reminder',
       body: task.title,
       data: { route: '/tasks', taskId: task.id, aquariumId: task.aquariumId },
     },
     trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      type: SchedulableTriggerInputTypes.DATE,
       date: due,
       channelId: Platform.OS === 'android' ? CHANNEL_ID : undefined,
     },
@@ -58,7 +67,7 @@ export async function scheduleTaskReminder(task: MaintenanceTask) {
 export async function cancelTaskReminder(notificationId: string | null) {
   if (!notificationId || Platform.OS === 'web') return;
   try {
-    await Notifications.cancelScheduledNotificationAsync(notificationId);
+    await cancelScheduledNotificationAsync(notificationId);
   } catch {
     // The OS may already have delivered or removed the notification.
   }

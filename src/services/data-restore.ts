@@ -1,8 +1,8 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { aquariumTypes, parameterCatalog, taskRecurrences } from '@/domain/models';
-import { BACKUP_SCHEMA_VERSION, MAX_BACKUP_MEDIA_FILE_BYTES, MAX_BACKUP_MEDIA_TOTAL_BYTES, type BattleReefBackup, type BackupMediaEntry } from '@/services/data-export';
-import { deleteManagedMedia, restoreManagedMediaBase64, type ManagedMedia } from '@/services/media-storage';
+import { BACKUP_SCHEMA_VERSION, MAX_BACKUP_MEDIA_FILE_BYTES, MAX_BACKUP_MEDIA_TOTAL_BYTES, type BattleReefBackup, type BackupMediaEntry } from './backup-format';
+import type { ManagedMedia } from '@/services/media-storage';
 
 export type RestorePreview = {
   aquariumName: string;
@@ -111,17 +111,22 @@ export function parseAndValidateBackup(raw: string): BattleReefBackup {
       if (typeof entry.byteLength !== 'number' || !Number.isFinite(entry.byteLength) || entry.byteLength < 0) {
         throw new Error('Backup media size is invalid.');
       }
-      if (!entry.base64 || !/^[A-Za-z0-9+/=\r\n]+$/.test(entry.base64)) {
+      const encoded = entry.base64.replace(/[\r\n]/g, '');
+      if (!encoded || encoded.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
         throw new Error('Backup contains an invalid media payload.');
       }
       if (!ids.get('photos')?.has(entry.photoId)) throw new Error('Unknown backup photo.');
       if (mediaPhotoIds.has(entry.photoId)) throw new Error('Backup contains duplicate media for one photo.');
       mediaPhotoIds.add(entry.photoId);
 
-      const estimatedBytes = Math.floor((entry.base64.replace(/[\r\n]/g, '').length * 3) / 4);
-      if (Math.abs(estimatedBytes - entry.byteLength) > 2) throw new Error('Backup media size verification failed.');
-      if (entry.byteLength > MAX_BACKUP_MEDIA_FILE_BYTES) throw new Error('A backup photo exceeds the supported 20 MB limit.');
-      totalMediaBytes += entry.byteLength;
+      const legacySize = encoded.length * 3 / 4;
+      const bytes = legacySize - (encoded.endsWith('==') ? 2 : encoded.endsWith('=') ? 1 : 0);
+      // Beta 0.9.0 included padding in the recorded length.
+      if (entry.byteLength !== legacySize && entry.byteLength !== bytes) throw new Error('Backup media size verification failed.');
+      entry.byteLength = bytes;
+      entry.base64 = encoded;
+      if (bytes > MAX_BACKUP_MEDIA_FILE_BYTES) throw new Error('A backup photo exceeds the supported 20 MB limit.');
+      totalMediaBytes += bytes;
       if (totalMediaBytes > MAX_BACKUP_MEDIA_TOTAL_BYTES) throw new Error('Backup media exceeds the supported 100 MB total limit.');
     }
   }
@@ -166,7 +171,8 @@ function restoredId(prefix: string, original: string) {
   return `${prefix}_restore_${Date.now()}_${Math.random().toString(36).slice(2,8)}_${fragment}`;
 }
 
-export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup) {
+export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup,
+  storage?: Pick<typeof import('./media-storage'), 'restoreManagedMediaBase64' | 'deleteManagedMedia'>) {
   const source = backup.data;
   const aquariumId = restoredId('aq', source.aquarium.id);
   const livestockIds = new Map(source.livestock.map((item) => [item.id, restoredId('livestock', item.id)]));
@@ -176,11 +182,13 @@ export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup
   const createdMediaUris: string[] = [];
 
   try {
+    const photoIds = new Set(source.photos.map(photo => photo.id));
     for (const entry of (backup.media ?? []) as BackupMediaEntry[]) {
-      const photoExists = source.photos.some((photo) => photo.id === entry.photoId);
+      const photoExists = photoIds.has(entry.photoId);
       if (!photoExists) throw new Error('Backup media references an unknown photo record.');
 
-      const managed = await restoreManagedMediaBase64(entry.storageKey, entry.base64);
+      storage ??= await import('./media-storage');
+      const managed = await storage.restoreManagedMediaBase64(entry.storageKey, entry.base64);
       restoredMedia.set(entry.photoId, managed);
       createdMediaUris.push(managed.uri);
     }
@@ -279,7 +287,7 @@ export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup
     return aquariumId;
   } catch (error) {
     for (const uri of createdMediaUris) {
-      await deleteManagedMedia(uri);
+      await storage?.deleteManagedMedia(uri);
     }
     throw error;
   }
