@@ -43,6 +43,16 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
     load().catch(() => setError('Cannot open TV storage. Restart the app to retry.'));
   }, [db]);
 
+  // tvOS forwards Menu to BackHandler only while explicitly intercepted.
+  // Release it immediately when the system should handle navigation again.
+  const interceptMenu = !busy && Boolean(value || error);
+  useEffect(() => {
+    if (Platform.OS !== 'ios' || !Platform.isTV || !interceptMenu) return;
+    const { TVEventControl } = require('react-native');
+    TVEventControl.enableTVMenuKey();
+    return () => TVEventControl.disableTVMenuKey();
+  }, [interceptMenu]);
+
   useEffect(() => {
     function clearDraft() {
       if (busy || (!value && !error)) return false;
