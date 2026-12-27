@@ -21,5 +21,5 @@ pixel phones, landscape, a 768 pixel tablet and a full-width desktop.
 The experimental TV test reef uses the official mark, a three-column grid,
 overscan margins, a persistent selected state and a separate high-contrast
 focus outline. Display the temporary-storage warning at all times on the
-dashboard. Test directional focus, Select, the system keyboard and Back on
+dashboard. Test directional focus, Select, the numeric keypad and Back on
 a physical remote before distribution.

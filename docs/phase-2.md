@@ -34,7 +34,7 @@ and whether the issue survives restart. Use synthetic records and redact logs.
    upgrade from 0.9.0. Preserve a separate backup before that upgrade.
 5. Inspect compact and split-screen layouts at enlarged text sizes. Complete
    the flow with VoiceOver or TalkBack. On TV, travel through every tile
-   using only the remote, save a decimal pH, test invalid input, Back and wake.
+   using only the remote. Use the on-screen keypad on Apple TV. Save a decimal pH, test invalid input, Back and wake.
 6. Stop testing on unexpected writes, crashes, data loss or cross-tank data.
    Preserve the original export. Do not downgrade an upgraded database.
 
