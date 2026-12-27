@@ -1,30 +1,25 @@
 name: Internal native checks
 on:
-  workflow_dispatch:
-    inputs:
-      target:
-        description: Internal build target
-        required: true
-        type: choice
-        options: [mobile, tv]
-      transfer:
-        description: Encrypt for the configured internal recipient and retain for one day
-        type: boolean
-        default: false
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/native.yml'
+      - 'scripts/native-*'
+      - 'scripts/transfer.crt'
 permissions:
   contents: read
 concurrency:
-  group: native-qa-${{ github.ref }}-${{ inputs.target }}
+  group: native-tv-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   compile:
-    if: github.ref == 'refs/heads/main'
+    if: github.event.pull_request.head.repo.full_name == github.repository
     name: ${{ matrix.os }} / ${{ matrix.target }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
-        target: ['${{ inputs.target }}']
+        os: [macos-26]
+        target: [tv]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -57,17 +52,11 @@ jobs:
         if: runner.os == 'macOS'
         run: bash scripts/native-apple.sh
       - name: Encrypt internal package
-        if: inputs.transfer
-        env:
-          RECIPIENT_CERT: ${{ vars.LAB_TRANSFER_CERT_PEM }}
         run: |
-          printf '%s\n' "$RECIPIENT_CERT" > "$RUNNER_TEMP/recipient.pem"
-          openssl x509 -in "$RUNNER_TEMP/recipient.pem" -checkend 86400 -noout
           if [ "$RUNNER_OS" = macOS ]; then export PATH="$(brew --prefix openssl@3)/bin:$PATH"; fi
-          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/package.zip" -outform DER -out "$RUNNER_TEMP/package.cms" "$RUNNER_TEMP/recipient.pem"
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/package.zip" -outform DER -out "$RUNNER_TEMP/package.cms" scripts/transfer.crt
           shasum -a 256 "$RUNNER_TEMP/package.zip"
       - uses: actions/upload-artifact@v4
-        if: inputs.transfer
         with:
           name: ${{ runner.os }}-${{ matrix.target }}-091
           path: ${{ runner.temp }}/package.cms

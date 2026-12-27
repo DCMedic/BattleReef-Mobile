@@ -69,13 +69,13 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
   return (
     <ScrollView
       style={{ backgroundColor: Brand.background }}
-      contentContainerStyle={{ paddingHorizontal: '6%', paddingVertical: 48 * scale, gap: 22 * scale }}
+      contentContainerStyle={{ paddingHorizontal: '6%', paddingVertical: (db ? 48 : 32) * scale, gap: (db ? 22 : 16) * scale }}
     >
       <View style={styles.row}>
-        <Image
+        {db ? <Image
           style={{ width: 80 * scale, height: 80 * scale }}
           source={require('../assets/brand/battlereef-mark.webp')}
-        />
+        /> : null}
         <View style={{ flex: 1 }}>
           <Text style={{ fontSize: 44 * scale, color: Brand.text, fontWeight: '800' }}>TV test reef</Text>
           <Text style={label}>75 gal · {db ? 'Temporary test data on this TV only.' : 'Session only. Tests clear on exit.'} No phone sync.</Text>
@@ -100,7 +100,7 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
               }}
               style={[
                 styles.box,
-                { width: '32%', flexGrow: 1, padding: 20 * scale },
+                { width: '32%', flexGrow: 1, padding: (db ? 20 : 14) * scale },
                 selected === key && styles.active,
                 focus === key && styles.focus,
               ]}
@@ -120,7 +120,7 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
         <Text style={[label, { flex: 1 }]}>
           {field.label} ({field.unit})
         </Text>
-        <TextInput
+        {db ? <TextInput
           {...focusProps('input')}
           style={[styles.box, label, { flex: 1, color: Brand.text }, focus === 'input' && styles.focus]}
           value={value}
@@ -129,7 +129,11 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
           placeholder="Enter value"
           placeholderTextColor={Brand.textMuted}
           onChangeText={setValue}
-        />
+        /> : (
+          <Text accessibilityLabel="Test value" style={[label, {flex: 1, color: Brand.text}]}>
+            {value || 'Select digits below'}
+          </Text>
+        )}
         <Pressable
           focusable
           {...focusProps('save')}
@@ -141,6 +145,24 @@ export default function Dashboard({ db }: { db?: SQLiteDatabase }) {
           <Text style={[label, { color: Brand.text }]}>Save test</Text>
         </Pressable>
       </View>
+      {!db && (
+        <View style={[styles.row, {gap: 8 * scale}]}>
+          {['1','2','3','4','5','6','7','8','9','0','.','Delete'].map(key => (
+            <Pressable key={key} focusable accessibilityRole="button" {...focusProps(key)}
+              onPress={() => {
+                setError('');
+                setValue(current => {
+                  if (key === 'Delete') return current.slice(0,-1);
+                  if (current.length >= 8 || (key === '.' && current.includes('.'))) return current;
+                  return current === '' && key === '.' ? '0.' : current + key;
+                });
+              }}
+              style={[styles.box,{flex:key === 'Delete' ? 2 : 1, padding:9*scale},focus===key && styles.focus]}>
+              <Text style={[label,{textAlign:'center',color:Brand.text}]}>{key}</Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
       {error ? (
         <Text accessibilityRole="alert" style={[label, { color: Brand.red }]}>
           {error}
