@@ -1,0 +1,102 @@
+name: Phase 2B Android runtime
+on:
+  push:
+    branches: [qa/native-091-phase2b]
+    paths: ['.github/workflows/phase2b-emulator.yml']
+permissions:
+  contents: read
+jobs:
+  compile:
+    name: ${{ matrix.os }} / ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: mobile }
+          - { os: ubuntu-latest, target: tv }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 6e0f702ab222a3ffd1501adadd621fafb1ce6eba
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+      - uses: actions/setup-java@v4
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare isolated native project
+        run: |
+          npm ci --no-audit
+          if [ "${{ matrix.target }}" = tv ]; then
+            npm run tv:prepare
+            cd .tv-build
+            npm ci --no-audit
+            echo EXPO_TV=1 >> "$GITHUB_ENV"
+          fi
+          echo "PROJECT=$PWD" >> "$GITHUB_ENV"
+      - name: Build isolated x86_64 lab APK
+        run: |
+          sed 's/arm64-v8a/x86_64/' scripts/native-android.sh | bash
+      - name: Start disposable Android emulator
+        run: |
+          set -eo pipefail
+          sudo chown "$USER" /dev/kvm
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager "emulator" "system-images;android-35;default;x86_64" > /dev/null
+          echo no | avdmanager create avd -n lab -k "system-images;android-35;default;x86_64"
+          emulator -avd lab -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > /tmp/emu.log 2>&1 &
+          trap 'tail -30 /tmp/emu.log' ERR
+          timeout 180 adb wait-for-device
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb shell input keyevent 82
+          adb install "$PROJECT/android/app/build/outputs/apk/release/app-release.apk"
+      - name: Verify launch, interaction and cold restart
+        run: |
+          set -eo pipefail
+          trap 'adb logcat -b crash -d | tail -50; adb logcat -s ReactNativeJS -d | tail -25' ERR
+          pkg=com.battlereef.mobile.lab
+          expected="Create your first aquarium"
+          if [ "${{ matrix.target }}" = tv ]; then
+            pkg=com.battlereef.mobile.tv.lab
+            expected="TV test reef"
+            adb shell wm size 1920x1080
+            adb shell wm density 240
+          fi
+          screen() {
+            sleep 3
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+            adb exec-out cat /sdcard/ui.xml > /tmp/ui.xml
+            grep -Fiq "$1" /tmp/ui.xml || { head -c 1800 /tmp/ui.xml; return 1; }
+            echo "Found $1"
+          }
+          launch() {
+            adb shell am force-stop "$pkg"
+            adb shell am start -W -n "$pkg/.MainActivity"
+            sleep 10
+            adb shell pidof "$pkg"
+            screen "$expected"
+          }
+          launch
+          if [ "${{ matrix.target }}" = mobile ]; then
+            point=$(python -c 'import xml.etree.ElementTree as et,re; a=next(n for n in et.parse("/tmp/ui.xml").iter() if "Create your first aquarium" in str(n.attrib)); x,y,r,b=map(int,re.findall("[0-9]+",a.get("bounds")));print((x+r)//2,(y+b)//2)')
+            adb shell input tap $point
+            screen "Aquarium name"
+            adb shell input keyevent BACK
+            screen "$expected"
+            adb shell wm size 1600x2560
+            adb shell wm density 320
+          else
+            screen "no test yet"
+            adb shell input keyevent DPAD_DOWN DPAD_RIGHT DPAD_CENTER
+            screen "$expected"
+            grep -q 'focused="true"' /tmp/ui.xml
+          fi
+          launch
+          if adb logcat -b crash -d | grep -F "$pkg"; then exit 1; fi
+          echo "Native runtime passed for $pkg"
