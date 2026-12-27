@@ -54,5 +54,5 @@ allow/deny paths on signed builds. Test older supported Android photo pickers
 with storage permissions blocked. Exported JSON can contain readable notes
 and photo data. Keep test backups in private storage.
 
-TV uses its own local test database. tvOS may purge cached readings. The TV
+Android TV uses a local test database. Apple TV test readings are session-only. The TV
 target excludes the mobile photo picker, sharing and notification modules.

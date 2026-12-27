@@ -145,7 +145,7 @@ device. Check TV icons, remote focus across nine parameters, decimal entry,
 save, error recovery, sleep, restart, storage eviction and Back. Native builds
 require their own signing setup for com.battlereef.mobile.tv.
 
-This is a single 75-gallon test reef for manually entered water tests. It
+Apple TV clears readings on exit. Android TV stores them locally. This is a single 75-gallon test reef for manually entered water tests. It
 does not synchronize, mirror mobile data, send commands or implement the
 full mobile app. Use synthetic data only. The web keyboard exercise cannot
 establish Siri Remote support.

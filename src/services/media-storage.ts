@@ -25,7 +25,12 @@ export async function importPhotoToManagedStorage(sourceUri: string): Promise<Ma
   const storageKey = `photo_${Date.now()}_${Math.random().toString(36).slice(2, 10)}.${extensionFromUri(sourceUri)}`;
   const destination = `${ROOT_DIRECTORY}/${storageKey}`;
 
-  await FileSystem.copyAsync({ from: sourceUri, to: destination });
+  try {
+    await FileSystem.copyAsync({ from: sourceUri, to: destination });
+  } catch (error) {
+    await deleteManagedMedia(destination);
+    throw error;
+  }
 
   return { uri: destination, storageKey };
 }
@@ -74,10 +79,14 @@ export async function restoreManagedMediaBase64(storageKey: string, base64: stri
 
   const restoredKey = `restore_${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${storageKey}`;
   const destination = `${ROOT_DIRECTORY}/${restoredKey}`;
-  await FileSystem.writeAsStringAsync(destination, base64, { encoding: FileSystem.EncodingType.Base64 });
-
-  const info = await FileSystem.getInfoAsync(destination);
-  if (!info.exists) throw new Error('Restored media file could not be verified.');
-
-  return { uri: destination, storageKey: restoredKey };
+  try {
+    await FileSystem.writeAsStringAsync(destination, base64, { encoding: FileSystem.EncodingType.Base64 });
+    const info = await FileSystem.getInfoAsync(destination);
+    const expected = Math.floor(base64.replace(/[=\r\n]/g, '').length * 3 / 4);
+    if (!info.exists || info.size !== expected) throw new Error('Restored media file could not be verified.');
+    return { uri: destination, storageKey: restoredKey };
+  } catch (error) {
+    await deleteManagedMedia(destination);
+    throw error;
+  }
 }

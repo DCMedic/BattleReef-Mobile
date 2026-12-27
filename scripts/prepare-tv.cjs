@@ -1,3 +1,4 @@
+require("./check-tv-runtime.cjs");
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
@@ -28,9 +29,9 @@ write('package.json', {
   name: 'battlereef-tv',
   private: true,
   version: source.version,
-  main: 'tv/index.tsx',
+  main: 'tv/entry.js',
   dependencies,
-  overrides: source.overrides,
+  overrides: { ...source.overrides, 'react-native': '$react-native' },
   devDependencies: {
     '@react-native-tvos/config-tv': source.devDependencies['@react-native-tvos/config-tv'],
     typescript: source.devDependencies.typescript,

@@ -38,9 +38,8 @@ async function writeAndShare(filename: string, content: string, mimeType: string
 
   if (!FileSystem.cacheDirectory) throw new Error('Export storage is unavailable on this device.');
   const uri = `${FileSystem.cacheDirectory}${filename}`;
-  await FileSystem.writeAsStringAsync(uri, content, { encoding: FileSystem.EncodingType.UTF8 });
-
   try {
+    await FileSystem.writeAsStringAsync(uri, content, { encoding: FileSystem.EncodingType.UTF8 });
     if (!(await Sharing.isAvailableAsync())) throw new Error('File sharing is unavailable on this device.');
     await Sharing.shareAsync(uri, { mimeType, dialogTitle: 'Export BattleReef data', UTI: mimeType === 'application/json' ? 'public.json' : 'public.comma-separated-values-text' });
   } finally {
