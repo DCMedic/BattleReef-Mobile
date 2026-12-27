@@ -47,12 +47,21 @@ jobs:
         run: |
           set -eo pipefail
           sudo chown "$USER" /dev/kvm
-          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          sdkmanager "emulator" "system-images;android-35;default;x86_64" > /dev/null
-          echo no | avdmanager create avd -n lab -k "system-images;android-35;default;x86_64"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          image="system-images;android-35;default;x86_64"
+          if [ "${{ matrix.target }}" = tv ]; then
+            sdkmanager --list > /tmp/images
+            tvimage=$(awk '$1 ~ /^system-images;android-3[3456];android-tv;x86_64$/ {print $1}' /tmp/images | sort -u | tail -1)
+            if [ -n "$tvimage" ]; then image="$tvimage"; fi
+          fi
+          echo "Runtime $image"
+          sdkmanager "platform-tools" "emulator" "$image" > /dev/null
+          adb version
+          echo no | avdmanager create avd -n lab -k "$image"
           emulator -avd lab -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > /tmp/emu.log 2>&1 &
           trap 'tail -30 /tmp/emu.log' ERR
-          timeout 180 adb wait-for-device
+          timeout 180 "$ANDROID_HOME/platform-tools/adb" wait-for-device
           timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
           adb shell input keyevent 82
           adb install "$PROJECT/android/app/build/outputs/apk/release/app-release.apk"
@@ -78,7 +87,7 @@ jobs:
           launch() {
             adb shell am force-stop "$pkg"
             adb shell am start -W -n "$pkg/.MainActivity"
-            sleep 10
+            sleep 15
             adb shell pidof "$pkg"
             screen "$expected"
           }
@@ -88,12 +97,16 @@ jobs:
             adb shell input tap $point
             screen "Aquarium name"
             adb shell input keyevent BACK
+            sleep 2
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+            if adb exec-out cat /sdcard/ui.xml | grep -i "Aquarium name" >/dev/null; then adb shell input keyevent BACK; fi
             screen "$expected"
             adb shell wm size 1600x2560
             adb shell wm density 320
           else
             screen "no test yet"
             adb shell input keyevent DPAD_DOWN DPAD_RIGHT DPAD_CENTER
+            sleep 2
             screen "$expected"
             grep -q 'focused="true"' /tmp/ui.xml
           fi
