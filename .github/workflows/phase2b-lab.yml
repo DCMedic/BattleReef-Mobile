@@ -1,0 +1,49 @@
+name: Phase 2B native validation
+on:
+  push:
+    branches: [qa/native-091-phase2b]
+    paths: ['.github/workflows/phase2b-lab.yml']
+permissions:
+  contents: read
+jobs:
+  compile:
+    name: ${{ matrix.os }} / ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: mobile }
+          - { os: ubuntu-latest, target: tv }
+          - { os: macos-26, target: tv }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 6e0f702ab222a3ffd1501adadd621fafb1ce6eba
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+      - uses: actions/setup-java@v4
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare isolated native project
+        run: |
+          npm ci --no-audit
+          if [ "${{ matrix.target }}" = tv ]; then
+            npm run tv:prepare
+            cd .tv-build
+            npm ci --no-audit
+            echo EXPO_TV=1 >> "$GITHUB_ENV"
+          fi
+          echo "PROJECT=$PWD" >> "$GITHUB_ENV"
+      - name: Compile and verify Android
+        if: runner.os == 'Linux'
+        run: bash scripts/native-android.sh
+      - name: Compile and launch on Apple simulators
+        if: runner.os == 'macOS'
+        run: bash scripts/native-apple.sh
