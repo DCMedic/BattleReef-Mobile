@@ -60,3 +60,16 @@ pairing and per-tank consent, authenticated encrypted transport, device key
 storage, session-bound sequence tracking, revocation and visible staleness
 after disconnect. Test rejected peers and lost devices. Do not expose control
 commands. Defer multi-writer synchronization until conflict handling is tested.
+
+## Repeating native checks
+
+Run Internal native checks manually on main and choose mobile or tv. Default
+runs compile and validate without uploading. With transfer enabled the
+workflow requires an approved, unexpired public encryption certificate in
+the repository variable LAB_TRANSFER_CERT_PEM. Verify its fingerprint with
+the internal recipient. Keep its private key offline and outside GitHub.
+Public project artifacts must contain ciphertext only. After downloading,
+verify the outer artifact digest, extract package.cms, decrypt locally with
+OpenSSL CMS using the matching private key, then compare the package ZIP
+SHA-256 with the run log. Discard any failed or mismatched output. Do not
+upload the decrypted package or tester screenshots to public issues.
