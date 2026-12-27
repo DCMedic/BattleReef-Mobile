@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
-import type { ColorValue } from 'react-native';
+import { useWindowDimensions, type ColorValue } from 'react-native';
 
 import { Brand } from '@/constants/theme';
 
@@ -15,6 +15,7 @@ function icon(name: TabIconName) {
 }
 
 export default function TabLayout() {
+  const { width } = useWindowDimensions();
   return (
     <Tabs
       screenOptions={{
@@ -34,7 +35,7 @@ export default function TabLayout() {
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: icon('home-outline') }} />
       <Tabs.Screen name="logbook" options={{ title: 'Timeline', tabBarIcon: icon('time-outline') }} />
       <Tabs.Screen name="tasks" options={{ title: 'Tasks', tabBarIcon: icon('checkmark-circle-outline') }} />
-      <Tabs.Screen name="inventory" options={{ title: 'Inventory', tabBarIcon: icon('cube-outline') }} />
+      <Tabs.Screen name="inventory" options={{ title: 'Inventory', tabBarLabel: width < 360 ? 'Stock' : 'Inventory', tabBarAccessibilityLabel: 'Inventory', tabBarIcon: icon('cube-outline') }} />
       <Tabs.Screen name="settings" options={{ title: 'More', tabBarIcon: icon('grid-outline') }} />
     </Tabs>
   );

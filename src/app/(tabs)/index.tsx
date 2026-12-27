@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
@@ -17,6 +18,20 @@ import { formatWhen } from '@/utils/format';
 export default function HomeScreen() {
   const router = useRouter();
   const { aquariums, dataError, husbandryEvents, loading, readings, selectedAquarium, selectAquarium, targetOverrides, tasks } = useAppData();
+
+  const [switching, setSwitching] = useState(false);
+  const [switchError, setSwitchError] = useState('');
+  async function switchTank(id: string) {
+    setSwitching(true);
+    setSwitchError('');
+    try {
+      await selectAquarium(id);
+    } catch {
+      setSwitchError('Could not switch aquariums. Please try again.');
+    } finally {
+      setSwitching(false);
+    }
+  }
 
   const latest = readings.reduce<Partial<Record<ParameterKey, (typeof readings)[number]>>>((result, reading) => {
     if (!result[reading.parameter]) result[reading.parameter] = reading;
@@ -62,7 +77,8 @@ export default function HomeScreen() {
                   return (
                     <Pressable
                       key={aquarium.id}
-                      onPress={() => void selectAquarium(aquarium.id)}
+                      accessibilityRole="button" accessibilityState={{ selected: active, disabled: switching }}
+                      disabled={switching} onPress={() => void switchTank(aquarium.id)}
                       style={[styles.chip, active && styles.chipActive]}>
                       <Text style={[styles.chipText, active && styles.chipTextActive]}>{aquarium.name}</Text>
                     </Pressable>
@@ -73,9 +89,10 @@ export default function HomeScreen() {
             <IconButton icon="add" label="Add aquarium" onPress={() => router.push('/aquarium/new')} />
           </View>
 
+          {switchError ? <Text accessibilityRole="alert" style={{ color: Brand.red }}>{switchError}</Text> : null}
           <Card>
             <View style={styles.tankHeader}>
-              <View>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.tankName}>{selectedAquarium.name}</Text>
                 <Text style={styles.tankMeta}>
                   {selectedAquarium.volumeGallons} gal · {selectedAquarium.type}
@@ -274,7 +291,7 @@ const styles = StyleSheet.create({
   selectorWrap: { flex: 1, gap: 8 },
   sectionLabel: { color: Brand.textFaint, fontSize: 10, fontWeight: '900', letterSpacing: 1.6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 13, paddingVertical: 9, borderRadius: 12, backgroundColor: Brand.surface, borderWidth: 1, borderColor: Brand.border },
+  chip: { maxWidth: '100%', paddingHorizontal: 13, paddingVertical: 9, borderRadius: 12, backgroundColor: Brand.surface, borderWidth: 1, borderColor: Brand.border },
   chipActive: { backgroundColor: Brand.cyanSoft, borderColor: Brand.cyan },
   chipText: { color: Brand.textMuted, fontSize: 13, fontWeight: '700' },
   chipTextActive: { color: Brand.cyan },
@@ -300,7 +317,7 @@ const styles = StyleSheet.create({
   actionIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: Brand.cyanSoft, alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
   actionTitle: { color: Brand.text, fontSize: 15, fontWeight: '800' },
   actionBody: { color: Brand.textMuted, fontSize: 12, lineHeight: 17, marginTop: 4 },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
+  sectionHeader: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
   sectionTitle: { color: Brand.text, fontSize: 19, fontWeight: '800' },
   insightCount: { color: Brand.cyan, fontSize: 11, fontWeight: '900' },
   advisoryCount: { color: Brand.amber, fontSize: 11, fontWeight: '900' },

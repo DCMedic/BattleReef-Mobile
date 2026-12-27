@@ -108,7 +108,7 @@ export function AppDataProvider({ children }: PropsWithChildren) {
   const [targetOverrides, setTargetOverrides] = useState<TargetOverride[]>([]);
   const [photos, setPhotos] = useState<PhotoRecord[]>([]);
 
-  const loadDetails = useCallback(async (aquariumId: string | null) => {
+  const loadDetails = useCallback(async (aquariumId: string | null, persist = false) => {
     if (!aquariumId) {
       setReadings([]);
       setTasks([]);
@@ -130,6 +130,8 @@ export function AppDataProvider({ children }: PropsWithChildren) {
       listInventoryEvents(db, aquariumId),
       listPhotos(db, aquariumId),
     ]);
+    if (persist) await saveSelectedAquariumId(db, aquariumId);
+    setSelectedAquariumId(aquariumId);
     setReadings(nextReadings);
     setTasks(nextTasks);
     setHusbandryEvents(nextEvents);
@@ -147,7 +149,6 @@ export function AppDataProvider({ children }: PropsWithChildren) {
       const savedId = await getSelectedAquariumId(db);
       const nextId = nextAquariums.some((item) => item.id === savedId) ? savedId : (nextAquariums[0]?.id ?? null);
       setAquariums(nextAquariums);
-      setSelectedAquariumId(nextId);
       await loadDetails(nextId);
     } catch (caught) {
       setDataError(caught instanceof Error ? caught.message : 'BattleReef could not load local aquarium data.');
@@ -166,21 +167,17 @@ export function AppDataProvider({ children }: PropsWithChildren) {
     if (aquariumId === previousId) return;
     if (!aquariums.some((item) => item.id === aquariumId)) throw new Error('Aquarium is no longer available.');
 
-    try {
-      await loadDetails(aquariumId);
-      await saveSelectedAquariumId(db, aquariumId);
-      setSelectedAquariumId(aquariumId);
-    } catch (caught) {
-      if (previousId) await loadDetails(previousId);
-      throw caught;
-    }
-  }, [aquariums, db, loadDetails, selectedAquariumId]);
+    await loadDetails(aquariumId, true);
+  }, [aquariums, loadDetails, selectedAquariumId]);
 
   const addAquarium = useCallback(async (input: NewAquarium) => {
     const aquarium = await insertAquarium(db, input);
-    setAquariums(await listAquariums(db));
-    await selectAquarium(aquarium.id);
-  }, [db, selectAquarium]);
+    // A new aquarium has no history. Publish the new profile and empty details together.
+    void loadDetails(null);
+    setAquariums((previous) => [aquarium, ...previous]);
+    setSelectedAquariumId(aquarium.id);
+    setDataError(null);
+  }, [db, loadDetails]);
 
   const addReading = useCallback(async (input: NewReading) => {
     if (!selectedAquariumId) throw new Error('Create an aquarium before logging a reading.');
@@ -252,7 +249,7 @@ export function AppDataProvider({ children }: PropsWithChildren) {
 
   const toggleTask = useCallback(async (task: MaintenanceTask) => {
     if (task.completedAt) {
-      await persistTaskReopen(db, task);
+      if (!(await persistTaskReopen(db, task))) return;
       try {
         const notificationId = await scheduleTaskReminder({ ...task, completedAt: null });
         if (notificationId) await setTaskNotificationId(db, task.id, notificationId);
@@ -260,9 +257,9 @@ export function AppDataProvider({ children }: PropsWithChildren) {
         // Reopening the task must not fail because notification scheduling failed.
       }
     } else {
-      await cancelTaskReminder(task.notificationId);
       const nextDueAt = nextRecurringDue(task.dueAt, task.recurrence);
       const nextTask = await persistTaskCompletion(db, task, nextDueAt);
+      await cancelTaskReminder(task.notificationId);
       if (nextTask) {
         try {
           const notificationId = await scheduleTaskReminder(nextTask);
@@ -331,7 +328,6 @@ export function AppDataProvider({ children }: PropsWithChildren) {
     }
 
     setAquariums(await listAquariums(db));
-    setSelectedAquariumId(restoredAquariumId);
     await saveSelectedAquariumId(db, restoredAquariumId);
     await loadDetails(restoredAquariumId);
   }, [db, loadDetails]);

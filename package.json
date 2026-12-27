@@ -4,14 +4,20 @@
   "version": "0.9.0",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
-    "expo": "~57.0.19",
+    "expo": "~57.0.34",
     "expo-constants": "~57.0.17",
+    "expo-document-picker": "~57.0.3",
+    "expo-file-system": "~57.0.6",
     "expo-font": "~57.0.3",
-    "expo-linking": "~57.0.9",
-    "expo-router": "~57.0.18",
-    "expo-splash-screen": "~57.0.8",
-    "expo-sqlite": "~57.0.2",
+    "expo-image-picker": "~57.0.22",
+    "expo-linking": "~57.0.14",
+    "expo-notifications": "~57.0.26",
+    "expo-router": "~57.0.32",
+    "expo-sharing": "~57.0.27",
+    "expo-splash-screen": "~57.0.12",
+    "expo-sqlite": "~57.0.7",
     "expo-status-bar": "~57.0.1",
+    "expo-system-ui": "~57.0.4",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
@@ -20,17 +26,13 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.10.1",
-    "expo-image-picker": "~57.0.14",
-    "expo-file-system": "~57.0.6",
-    "expo-notifications": "~57.0.16",
-    "expo-sharing": "~57.0.17",
-    "expo-document-picker": "~57.0.1"
+    "react-native-worklets": "0.10.1"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^57.0.2",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -43,7 +45,13 @@
     "doctor": "npx expo-doctor",
     "export:web": "expo export --platform web",
     "config:check": "expo config --type public > /dev/null",
-    "beta:check": "npm run typecheck && npm run lint && npm run doctor && npm run config:check && npm run export:web"
+    "beta:check": "npm test && npm run typecheck && npm run lint && npm run doctor && npm run config:check && npm run export:web",
+    "test": "node --import tsx --test tests/*.test.cjs"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.28"
+    }
+  }
 }

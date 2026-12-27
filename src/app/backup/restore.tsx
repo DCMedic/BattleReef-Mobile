@@ -52,7 +52,9 @@ export default function RestoreBackupScreen() {
       setBackup(null);
       setPreview(null);
       setFilename('');
-      Alert.alert('Backup rejected', caught instanceof Error ? caught.message : 'This backup could not be validated.');
+      const message = caught instanceof Error ? caught.message : 'This backup could not be validated.';
+      if (Platform.OS === 'web') window.alert(message);
+      else Alert.alert('Backup rejected', message);
     } finally {
       setChoosing(false);
     }
@@ -61,28 +63,28 @@ export default function RestoreBackupScreen() {
   async function restore() {
     if (!backup || !preview || restoring) return;
 
-    Alert.alert(
-      'Restore as a new aquarium?',
-      `BattleReef will import "${preview.aquariumName}" as a separate restored aquarium. Existing aquariums will not be overwritten.`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Restore',
-          onPress: () => {
-            setRestoring(true);
-            void restoreBackupArchive(backup)
-              .then(() => {
-                Alert.alert('Restore complete', 'The restored aquarium is now active.');
-                router.replace('/');
-              })
-              .catch((caught) => {
-                Alert.alert('Restore failed', caught instanceof Error ? caught.message : 'No data was restored.');
-              })
-              .finally(() => setRestoring(false));
-          },
-        },
-      ],
-    );
+    const message = `Import "${preview.aquariumName}" as a new aquarium? Existing aquariums will be preserved.`;
+    const apply = async () => {
+      setRestoring(true);
+      try {
+        await restoreBackupArchive(backup);
+        router.replace('/');
+      } catch (caught) {
+        const detail = caught instanceof Error ? caught.message : 'Could not finish the restore.';
+        if (Platform.OS === 'web') window.alert(detail);
+        else Alert.alert('Restore failed', detail);
+      } finally {
+        setRestoring(false);
+      }
+    };
+    if (Platform.OS === 'web') {
+      if (window.confirm(message)) await apply();
+      return;
+    }
+    Alert.alert('Restore backup', message, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Restore', onPress: () => void apply() },
+    ]);
   }
 
   const countRows = preview ? [
@@ -139,7 +141,7 @@ export default function RestoreBackupScreen() {
           <Text style={styles.safety}>
             Existing aquariums are never overwritten. Record identifiers are remapped, stale notification IDs are discarded, and failed restores roll back automatically.
           </Text>
-          <PrimaryButton disabled={restoring} label={restoring ? 'Restoring…' : 'Restore as new aquarium'} onPress={() => void restore()} />
+          <PrimaryButton disabled={choosing || restoring} label={restoring ? 'Restoring…' : 'Restore as new aquarium'} onPress={() => void restore()} />
 
           <Pressable accessibilityRole="button" disabled={restoring} onPress={() => { setBackup(null); setPreview(null); setFilename(''); }} style={styles.clear}>
             <Text style={styles.clearText}>Choose a different file</Text>

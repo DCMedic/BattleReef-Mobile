@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
@@ -13,11 +14,27 @@ export default function TasksScreen() {
   const router = useRouter();
   const { loading, selectedAquarium, tasks, toggleTask } = useAppData();
 
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  async function toggle(task: (typeof tasks)[number]) {
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      await toggleTask(task);
+    } catch {
+      setError('Could not refresh this task. Check its status before trying again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <Screen
       action={selectedAquarium ? <IconButton icon="add" label="Add task" onPress={() => router.push('/task/new')} /> : undefined}
       subtitle={selectedAquarium ? `Maintenance for ${selectedAquarium.name}` : 'Plan consistent aquarium care'}
       title="Tasks">
+      {error ? <Text accessibilityRole="alert" style={{ color: Brand.red }}>{error}</Text> : null}
       {loading ? <LoadingState /> : null}
       {!loading && !selectedAquarium ? (
         <EmptyState
@@ -37,16 +54,18 @@ export default function TasksScreen() {
       ) : null}
       {tasks.map((task) => {
         const completed = Boolean(task.completedAt);
+        const locked = completed && task.recurrence !== 'none';
         const dueState = getTaskDueState(task);
         const dueColor = dueState === 'overdue' ? Brand.red : dueState === 'due_today' ? Brand.amber : Brand.textMuted;
         return (
           <Pressable
-            accessibilityHint={completed ? 'Reopens this maintenance task when supported.' : 'Marks this maintenance task complete.'}
+            disabled={busy || locked}
+            accessibilityHint={locked ? 'The next occurrence is listed separately.' : completed ? 'Reopens this maintenance task when supported.' : 'Marks this maintenance task complete.'}
             accessibilityLabel={`${task.title}. ${completed ? 'Completed' : dueState === 'overdue' ? 'Overdue' : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}`}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: completed }}
+            accessibilityState={{ checked: completed, disabled: busy || locked }}
             key={task.id}
-            onPress={() => void toggleTask(task)}
+            onPress={() => void toggle(task)}
             style={[styles.row, completed && styles.completedRow, dueState === 'overdue' && styles.overdueRow]}>
             <View style={[styles.check, completed && styles.checked, dueState === 'overdue' && styles.overdueCheck]}>
               {completed ? <Ionicons color={Brand.navy} name="checkmark" size={18} /> : null}

@@ -107,7 +107,10 @@ export async function createAquarium(db: SQLiteDatabase, input: NewAquarium) {
   const validation = validateAquarium(input);
   if (!validation.valid) throw new Error(validation.message);
   const aquarium: Aquarium = { id: createId('aq'), name: input.name.trim(), type: input.type, volumeGallons: input.volumeGallons, createdAt: new Date().toISOString() };
-  await db.runAsync('INSERT INTO aquariums (id, name, type, volume_gallons, created_at) VALUES (?, ?, ?, ?, ?)', aquarium.id, aquarium.name, aquarium.type, aquarium.volumeGallons, aquarium.createdAt);
+  await db.withTransactionAsync(async () => {
+    await db.runAsync('INSERT INTO aquariums (id, name, type, volume_gallons, created_at) VALUES (?, ?, ?, ?, ?)', aquarium.id, aquarium.name, aquarium.type, aquarium.volumeGallons, aquarium.createdAt);
+    await saveSelectedAquariumId(db, aquarium.id);
+  });
   return aquarium;
 }
 
@@ -190,7 +193,11 @@ export async function completeTask(db: SQLiteDatabase, task: MaintenanceTask, ne
 
   let nextTask: MaintenanceTask | null = null;
   await db.withTransactionAsync(async () => {
-    await db.runAsync('UPDATE maintenance_tasks SET completed_at = ?, notification_id = NULL WHERE id = ?', completedAt, task.id);
+    const result = await db.runAsync(
+      'UPDATE maintenance_tasks SET completed_at = ?, notification_id = NULL WHERE id = ? AND aquarium_id = ? AND completed_at IS NULL',
+      completedAt, task.id, task.aquariumId,
+    );
+    if (!result.changes) return;
 
     if (task.recurrence !== 'none' && nextDueAt) {
       nextTask = {
@@ -218,8 +225,12 @@ export async function completeTask(db: SQLiteDatabase, task: MaintenanceTask, ne
 }
 
 export async function reopenTask(db: SQLiteDatabase, task: MaintenanceTask) {
-  if (!task.completedAt || task.recurrence !== 'none') return;
-  await db.runAsync('UPDATE maintenance_tasks SET completed_at = NULL WHERE id = ?', task.id);
+  if (!task.completedAt || task.recurrence !== 'none') return false;
+  const result = await db.runAsync(
+    'UPDATE maintenance_tasks SET completed_at = NULL WHERE id = ? AND aquarium_id = ? AND completed_at = ?',
+    task.id, task.aquariumId, task.completedAt,
+  );
+  return result.changes === 1;
 }
 
 export async function listHusbandryEvents(db: SQLiteDatabase, aquariumId: string) {
