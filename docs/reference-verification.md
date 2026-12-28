@@ -1,5 +1,21 @@
 # Reference Library verification register
 
+## Edition 9 · Milestone E · 28 December 2026
+
+### Identity review
+
+The [Bella Goby listing](https://www.liveaquaria.com/products/bella-goby) spells the heading Valencienna bella and explicitly identifies the animal in its overview as [Valenciennea bella](https://www.marinespecies.org/aphia.php?p=taxdetails&id=277028). Index that spelling and preserve the original record. This resolves one listing discrepancy, without identifying individual specimens.
+
+The [Dutch Caribbean register](https://www.dutchcaribbeanspecies.org/linnaeus_ng/app/views/species/name.php?id=99437) links Astraea tecta broadly to Lithopoma tectum. Retain the hold in light of the doubtful GBIF target. [WoRMS](https://www.marinespecies.org/aphia.php?id=1048076&p=taxdetails) lists Euphyllia paraancora and Fimbriaphyllia parancora. Neither exactly matches the supplier combination. The [sea star record list](https://www.marinespecies.org/aphia.php?p=taxlist&pid=123137&rComp=%3E%3D&tRank=220) includes Leiaster teres. Sharing an epithet does not establish Linckia teres.
+
+Rechecked all ten supplier pages. Keep those three and the six remaining cases (Paracentropyge, Paragobius, Protoreaster, Turbo, Pavona and Ophiolepsis) unresolved pending a direct cross-reference or verified supplier correction. All nine retain the same protective advisory.
+
+### Husbandry and images
+
+The [review table](species-review.md) links all 113 notes. Supplemental husbandry sources for the existing natural history links include [Bothus lunatus](https://www.liveaquaria.com/products/assorted-flounder) and [Culaea inconstans](https://btdarters.com/product/brook-stickleback/). These are individual listings. Neither the 29 existing examples nor the 113 notes constitute comprehensive care sheets. Reconfirm specialized diet, water conditions, adult needs and compatibility before stocking. Group, habitat and disputed evidence must remain qualified.
+
+29 additional photographs match research-grade observations by exact scientific name and photo ID. Each unedited thumbnail has its own photographer, license, terms, photograph and observation link in the [credits](reference-library.md). An observation does not certify a trade variant. 436 profiles still lack an exact image. Native acceptance remains pending under the [device checklist](build-4-device-acceptance.md).
+
 ## Edition 8 · Milestone D · 28 December 2026
 
 [SeaLifeBase](https://sealifebase.org/Nomenclature/SynonymsList.php?genusname=Heterocentrotus&id=50330&lang=spanish&speciesname=mamillatus&syncode=198769) explicitly lists Heterocentrotus mammilatus as a synonym of [Heterocentrotus mamillatus](https://www.marinespecies.org/aphia.php?p=taxdetails&id=568045). Both spellings find the same original supplier entry. Of the initial 12 disputed labels, this synonym and the previously accepted sea star name have direct support. The ten other names in the previous review remain open. Eight have candidate names, one a doubtful target and one no established match. Do not promote a fuzzy result or an alternative combination without a direct source.

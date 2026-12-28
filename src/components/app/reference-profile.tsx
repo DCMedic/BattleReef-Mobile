@@ -70,7 +70,7 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
       <Text style={styles.small}>From {evidence.supplier}. Check the exact variety and conditions before changing your tank.</Text>
     </>}
     {context && <>
-      <Text accessibilityRole="header" style={styles.heading}>{context.scope === 'Water quality only' && evidence?.example ? 'Water quality' : context.scope}</Text>
+      <Text accessibilityRole="header" style={styles.heading}>{context.scope === 'Water quality only' && (evidence?.example || evidence?.note) ? 'Water quality' : context.scope}</Text>
       <Text style={styles.body}>{context.text}</Text>
       {context.diet && <Text style={styles.body}>Wild diet examples · {context.diet}. Confirm a captive diet separately.</Text>}
       {context.environment && <Text style={styles.small}>FishBase environment · {context.environment}{'\n'}Reported observations only. Do not use as tank settings.</Text>}
@@ -82,6 +82,10 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
       {evidence?.guideUrl && <Source url={evidence.guideUrl} label={evidence.guide + ' profile'} />}
       {item.category === 'livestock' && item.species === 'Heterocentrotus mammilatus' &&
         <Source url="https://sealifebase.org/Nomenclature/SynonymsList.php?genusname=Heterocentrotus&id=50330&lang=spanish&speciesname=mamillatus&syncode=198769" label="SeaLifeBase synonym" />}
+      {item.category === 'livestock' && item.species === 'Valencienna bella' &&
+        <Source url="https://www.marinespecies.org/aphia.php?p=taxdetails&id=277028" label="WoRMS spelling" />}
+      {item.category === 'livestock' && item.species === 'Astraea tecta' &&
+        <Source url="https://www.dutchcaribbeanspecies.org/linnaeus_ng/app/views/species/name.php?id=99437" label="Dutch Caribbean register" />}
       {context && <Source url={context.url} label={context.scope + ' guide'} />}
       {item.category === 'livestock' && item.species === 'Echinaster echinophorus' &&
         <Source url="https://www.gbif.org/species/2273630" label="GBIF identity" />}

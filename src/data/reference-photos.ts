@@ -11,6 +11,151 @@ type Credit = {
 
 // Existing Commons thumbnails. No modifications to the photographs.
 export const photos: Partial<Record<string, Credit>> = {
+  'Acanthemblemaria macrospilus': {
+    image: require('../../assets/reference/acanthemblemaria-macrospilus-e.jpg'), ratio: 500/493,
+    title: "https://www.inaturalist.org/photos/609451667", author: "Alberto Alcalá",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Acropora intermedia': {
+    image: require('../../assets/reference/acropora-intermedia-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/188584770", author: "Emanuele Santarelli",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Alpheus bellulus': {
+    image: require('../../assets/reference/alpheus-bellulus-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/73522249", author: "Dan Schofield",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Ammannia crassicaulis': {
+    image: require('../../assets/reference/ammannia-crassicaulis-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/60597716", author: "Carlos G Velazco-Macias",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Bacopa australis': {
+    image: require('../../assets/reference/bacopa-australis-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/704119756", author: "topeuna",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Carassius auratus': {
+    image: require('../../assets/reference/carassius-auratus-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/584165007", author: "zebedeugalinha",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Cerithium punctatum': {
+    image: require('../../assets/reference/cerithium-punctatum-e.jpg'), ratio: 500/474,
+    title: "https://www.inaturalist.org/photos/334286604", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Cerithium zebrum': {
+    image: require('../../assets/reference/cerithium-zebrum-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/598426795", author: "Cricket Raspet",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Chelmon rostratus': {
+    image: require('../../assets/reference/chelmon-rostratus-e.jpg'), ratio: 500/421,
+    title: "https://www.inaturalist.org/photos/400115584", author: "portioid",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Conomurex luhuanus': {
+    image: require('../../assets/reference/conomurex-luhuanus-e.jpg'), ratio: 500/453,
+    title: "https://www.inaturalist.org/photos/54770821", author: "Greg Tasney",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Echinodorus cordifolius': {
+    image: require('../../assets/reference/echinodorus-cordifolius-e.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/52613195", author: "Melanie Link-Perez",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Eleocharis vivipara': {
+    image: require('../../assets/reference/eleocharis-vivipara-e.jpg'), ratio: 500/333,
+    title: "https://www.inaturalist.org/photos/231967234", author: "Samuel A Schmid, PhD, PWS",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Haliotis discus': {
+    image: require('../../assets/reference/haliotis-discus-e.jpg'), ratio: 500/281,
+    title: "https://www.inaturalist.org/photos/30056756", author: "Kim, Hyun-tae",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Haliotis fulgens': {
+    image: require('../../assets/reference/haliotis-fulgens-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/33019502", author: "Michael Bear",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Hoplisoma paleatum': {
+    image: require('../../assets/reference/hoplisoma-paleatum-e.jpg'), ratio: 500/373,
+    title: "https://www.inaturalist.org/photos/454429281", author: "Valentín Alfano",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Hydrophlox chrosomus': {
+    image: require('../../assets/reference/hydrophlox-chrosomus-e.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/487219627", author: "will shepard",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Hygrophila angustifolia': {
+    image: require('../../assets/reference/hygrophila-angustifolia-e.jpg'), ratio: 370/500,
+    title: "https://www.inaturalist.org/photos/352280781", author: "Lachlan Copeland",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Limnobium laevigatum': {
+    image: require('../../assets/reference/limnobium-laevigatum-e.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/128126928", author: "Carlos Domínguez-Rodríguez",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Macrognathus tapirus': {
+    image: require('../../assets/reference/macrognathus-tapirus-e.jpg'), ratio: 500/201,
+    title: "https://www.inaturalist.org/photos/251818400", author: "Zakqary Roy",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Micranthemum callitrichoides': {
+    image: require('../../assets/reference/micranthemum-callitrichoides-e.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/628894758", author: "Dayron Breto",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Myriophyllum mattogrossense': {
+    image: require('../../assets/reference/myriophyllum-mattogrossense-e.jpg'), ratio: 500/282,
+    title: "https://www.inaturalist.org/photos/649645545", author: "Nicola Crockford",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Nemanthias carberryi': {
+    image: require('../../assets/reference/nemanthias-carberryi-e.jpg'), ratio: 500/334,
+    title: "https://www.inaturalist.org/photos/589257981", author: "Georgina Jones",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Nephtheis fascicularis': {
+    image: require('../../assets/reference/nephtheis-fascicularis-e.jpg'), ratio: 500/484,
+    title: "https://www.inaturalist.org/photos/243364786", author: "Jean-Paul Boerekamps",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Ostracion cubicum': {
+    image: require('../../assets/reference/ostracion-cubicum-e.jpg'), ratio: 500/333,
+    title: "https://www.inaturalist.org/photos/616407109", author: "Jan Ebr & Ivana Ebrová",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pomacanthus annularis': {
+    image: require('../../assets/reference/pomacanthus-annularis-e.jpg'), ratio: 500/328,
+    title: "https://www.inaturalist.org/photos/326869137", author: "portioid",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pseudanthias luzonensis': {
+    image: require('../../assets/reference/pseudanthias-luzonensis-e.jpg'), ratio: 500/293,
+    title: "https://www.inaturalist.org/photos/349632127", author: "portioid",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Rhodactis inchoata': {
+    image: require('../../assets/reference/rhodactis-inchoata-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/356560801", author: "Pauline Walsh Jacobson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Stenorhynchus debilis': {
+    image: require('../../assets/reference/stenorhynchus-debilis-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/775455088", author: "Tory Bush",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Turbo castanea': {
+    image: require('../../assets/reference/turbo-castanea-e.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/476760016", author: "Pauline Walsh Jacobson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
   'Amphiprion clarkii': {
     image: require('../../assets/reference/amphiprion-clarkii.jpg'), ratio: 500/375,
     title: 'Amphiprion_clarkii_Thailand.jpg', author: 'Silke Baron',

@@ -10,11 +10,11 @@ test('all bundled reference photos exist, have unique content, supported license
   const source = fs.readFileSync(path.join(root, 'src/data/reference-photos.ts'), 'utf8');
   const doc = fs.readFileSync(path.join(root, 'docs/reference-library.md'), 'utf8');
   const records = [...source.matchAll(/^  '([^']+)': \{\n\s+image: require\('\.\.\/\.\.\/([^']+)'\), ratio: (\d+)\/(\d+),\n\s+title: (.+), author: (.+),\n\s+license: '([^']+)', terms: '([^']+)',/gm)];
-  assert.equal(records.length, 1204);
+  assert.equal(records.length, 1233);
   const taxa = new Set(catalog.filter(p => p.category === 'livestock').map(p => p.species));
   const illustrated = new Set(records.map(row => row[1]));
-  assert.equal(illustrated.size, 981);
-  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,1029);
+  assert.equal(illustrated.size, 1010);
+  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,1064);
   const hashes = new Set(), files = new Set();
   for (const [, taxon, file, width, height, title, author, license, terms] of records) {
     assert.ok(taxa.has(taxon), taxon);

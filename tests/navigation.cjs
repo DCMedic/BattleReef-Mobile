@@ -242,6 +242,28 @@ const { chromium } = require('playwright');
     await p.getByText('SeaLifeBase synonym ↗',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
     await show('chart-library-synonym');
     await click('Hide profile');
+    await fish.fill('Valenciennea bella');
+    await wait('Bella Goby');
+    await click('View profile');
+    await wait('WoRMS spelling ↗');
+    await click('Hide profile');
+    await fish.fill('Acanthastrea brevis');
+    await click('View profile');
+    await wait('Tidal Gardens profile ↗');
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText(/^Group guidance · Watch for tentacle/).first().evaluate(el => el.scrollIntoView({block:'center'}));
+      await show('chart-library-care-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Hide profile');
+    await p.setViewportSize({width:390,height:844});
+    await fish.fill('Chelmon rostratus');
+    await click('View profile');
+    await wait('Species photo by portioid · iNaturalist');
+    await p.getByText('Species photo by portioid · iNaturalist',{exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-butterfly');
+    await click('Hide profile');
     await fish.fill('Panda Goby');
     await click('View profile');
     await p.getByText(/Confirm the species before relying/).first().waitFor();

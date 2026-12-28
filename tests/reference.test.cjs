@@ -126,8 +126,8 @@ test('2,000-row scale exercise uses three parameters and indexed category reads'
   t.diagnostic(`2,000-row catalog seed: ${seeded.toFixed(1)}ms; search max: ${Math.max(...times).toFixed(1)}ms on host (not device SLA)`);
 });
 
-test('edition 8 identifies measurements, source scope and synonyms without hiding exact names', () => {
-  assert.equal(edition,8);
+test('edition 9 identifies measurements, source scope and synonyms without hiding exact names', () => {
+  assert.equal(edition,9);
   const normalized = catalog.map(p => p.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,''));
   assert.equal(new Set(normalized).size,2000);
   const records = catalog.filter(p => p.care?.scope === 'FishBase species record');
@@ -145,7 +145,7 @@ test('edition 8 identifies measurements, source scope and synonyms without hidin
   assert.match(matches(catalog,'HI782')[0].manufacturerSource,/hannainst\.com/);
 });
 
-test('edition 8 taxonomy, manufacturer and supplier evidence stays scoped', () => {
+test('edition 9 taxonomy, manufacturer and supplier evidence stays scoped', () => {
   const { compatibilityFacts } = require('../src/data/compatibility.ts');
   const animals = catalog.filter(p => p.category === 'livestock');
   for (const [kind, count] of Object.entries({fish:700,coral:350,invertebrate:250,plant:200}))
@@ -153,7 +153,7 @@ test('edition 8 taxonomy, manufacturer and supplier evidence stays scoped', () =
   const taxa = animals.filter(p => p.care.scope === 'WoRMS identification');
   assert.equal(new Set(taxa.map(p => p.source)).size,263);
   assert.ok(taxa.every(p => !compatibilityFacts(p)));
-  assert.equal(animals.filter(p => p.care.text.includes('Possible registry match')).length,8);
+  assert.equal(animals.filter(p => p.care.text.includes('Possible registry match')).length,7);
   const hardware = catalog.filter(p => p.manufacturer === 'EHEIM');
   assert.equal(new Set(hardware.map(p => p.source)).size,126);
   assert.ok(hardware.every(p => p.source.startsWith('https://eheim.com/') && p.specification));
@@ -208,18 +208,34 @@ test('care evidence distinguishes group advice, environment, diet and registry i
   assert.match(stock.find(p => p.species === 'Linckia teres').care.text,/uncertain/);
 });
 
-test('edition 8 uses exact species links and keeps unconfirmed names out of positive advice', () => {
+test('edition 9 uses exact species links and keeps unconfirmed names out of positive advice', () => {
   const { speciesEvidence } = require('../src/data/species-evidence.ts');
   const { tankAdvisory } = require('../src/data/compatibility.ts');
   const stock = catalog.filter(p => p.category === 'livestock');
   const rows = stock.map(speciesEvidence).filter(Boolean);
-  assert.equal(rows.length,332);
+  assert.equal(rows.length,373);
   assert.equal(rows.filter(x => x.example).length,95);
-  assert.equal(rows.filter(x => x.guideUrl).length,324);
+  assert.equal(rows.filter(x => x.guideUrl).length,365);
   for (const row of rows) {
     if (row.example) assert.ok(['aquaticarts.com','www.liveaquaria.com'].includes(new URL(row.listingUrl).hostname));
-    if (row.guideUrl) assert.ok(['www.seriouslyfish.com','reefapp.net','animaldiversity.org','www.tfhmagazine.com'].includes(new URL(row.guideUrl).hostname));
+    if (row.guideUrl) assert.ok(["animaldiversity.org", "flipaquatics.com", "mosaicmacros.com", "reefapp.net", "regenplex.com", "static.coral.org", "tidalgardens.com", "www.aqua-imports.com", "www.aquariumglaser.de", "www.einrichtungsbeispiele.de", "www.fishkeeper.co.uk", "www.fishkeeping.co.uk", "www.foraquarist.com", "www.nativefish.asn.au", "www.practicalfishkeeping.co.uk", "www.reeflex.net", "www.saltcorner.com", "www.saltyunderground.com", "www.seriouslyfish.com", "www.tfhmagazine.com", "www.wildfishtanks.com"].includes(new URL(row.guideUrl).hostname));
   }
+  const { careContext } = require('../src/data/care-context.ts');
+  const baseline = stock.filter(p => careContext(p)?.scope === 'Water quality only');
+  assert.equal(baseline.length,142);
+  assert.equal(baseline.filter(p => speciesEvidence(p)?.example).length,29);
+  const notes = baseline.filter(p => !speciesEvidence(p)?.example);
+  assert.equal(notes.length,113);
+  for (const p of notes) {
+    const row = speciesEvidence(p);
+    assert.ok(row?.note?.trim() && row.guide && row.guideUrl.startsWith('https://'),p.species);
+  }
+  assert.match(speciesEvidence(notes.find(p => p.species === 'Acanthastrea brevis')).note,/Group guidance/);
+  assert.match(speciesEvidence(notes.find(p => p.species === 'Neogonodactylus oerstedii')).note,/Identity caution/);
+  const bella = matches(stock,'Valenciennea bella').find(p => p.name === 'Bella Goby');
+  assert.equal(bella.species,'Valencienna bella');
+  assert.match(bella.care.text,/WoRMS accepted name · Valenciennea bella/);
+  assert.match(tankAdvisory(bella,'reef',5).text,/below/);
   const violet = stock.find(p => p.species === 'Gobioides broussonnetii');
   assert.match(tankAdvisory(violet,'freshwater',75).text,/salinities/);
   assert.doesNotMatch(tankAdvisory(violet,'freshwater',75).text,/Verify the habitat/);
@@ -228,7 +244,7 @@ test('edition 8 uses exact species links and keeps unconfirmed names out of posi
   assert.match(urchin.care.text,/SeaLifeBase accepted name/);
   assert.match(tankAdvisory(urchin,'reef',75).text,/unsuitable/);
   const held = stock.filter(p => /Possible registry match|Name under review/.test(p.care.text));
-  assert.equal(held.length,10);
+  assert.equal(held.length,9);
   for (const item of held) {
     const a = tankAdvisory(item,'reef',5);
     assert.match(a.text,/Confirm the species/);

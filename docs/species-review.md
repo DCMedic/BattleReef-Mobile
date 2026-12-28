@@ -1,4 +1,126 @@
-# Milestone D | Species review queue
+# Edition 9 | Offline guidance review
+
+These 113 entries supplement the 29 supplier examples from edition 8. Each note is a limited husbandry consideration. Group advice and inferences from natural history require independent confirmation. The mantis shrimp listing has inconsistent identification. Do not use these notes for automatic settings or stocking approval.
+
+| Taxon | Basis | Source |
+| --- | --- | --- |
+| Acanthastrea brevis | Group | [Tidal Gardens](https://tidalgardens.com/corals/lps/acanthastrea-brain-corals-acanthastrea.html) |
+| Acanthastrea hemprichii | Group | [Tidal Gardens](https://tidalgardens.com/corals/lps/acanthastrea-brain-corals-acanthastrea.html) |
+| Acanthastrea minuta | Group | [Tidal Gardens](https://tidalgardens.com/corals/lps/acanthastrea-brain-corals-acanthastrea.html) |
+| Acanthastrea rotundoflora | Group | [Tidal Gardens](https://tidalgardens.com/corals/lps/acanthastrea-brain-corals-acanthastrea.html) |
+| Acanthastrea subechinata | Group | [Tidal Gardens](https://tidalgardens.com/corals/lps/acanthastrea-brain-corals-acanthastrea.html) |
+| Acanthemblemaria spinosa | Natural history | [Coral Reef Alliance](https://static.coral.org/uploads/2013/12/cc_autumn13_web.pdf#page=5) |
+| Atelomycterus marmoratus | Species | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsespecies.php?CritterID=1575&filter=0) |
+| Belonesox belizanus | Species | [TFH](https://www.tfhmagazine.com/articles/freshwater/freshwater-oddballs-from-around-the-world) |
+| Bothus lunatus | Species | [Animal Diversity Web](https://animaldiversity.org/accounts/Bothus_lunatus/) |
+| Cantherhines dumerilii | Species | [Reeflex](https://www.reeflex.net/tiere/3086_Cantherhines_dumerilii.htm) |
+| Congrogadus subducens | Species | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsespecies.php?CritterID=215) |
+| Culaea inconstans | Species | [Animal Diversity Web](https://animaldiversity.org/accounts/Culaea_inconstans/) |
+| Dunckerocampus pessuliferus | Species | [Fishkeeper](https://www.fishkeeper.co.uk/fish/marine/miscellaneous-fish/yellowbanded-pipefish-) |
+| Elassoma evergladei | Species | [Aquarium Glaser](https://www.aquariumglaser.de/en/25-perchlike-fishes/elassoma-evergladei-4/) |
+| Enneacanthus chaetodon | Species | [Practical Fishkeeping](https://www.practicalfishkeeping.co.uk/features/black-banded-sunfish-enneacanthus-chaetodon/) |
+| Etheostoma caeruleum | Natural history | [Animal Diversity Web](https://animaldiversity.org/accounts/Etheostoma_caeruleum/) |
+| Fundulus chrysotus | Species | [Wild Fish Tanks](https://www.wildfishtanks.com/product/golden-topminnow-fundulus-chrysotus-killifish-/34) |
+| Glossamia aprion | Species | [Native Fish Australia](https://www.nativefish.asn.au/home/page/Mouth-Almighty) |
+| Gnathocharax steindachneri | Species | [Aquarium Glaser](https://www.aquariumglaser.de/en/09-characoids-tetra-relationship/gnathocharax-steindachneri-4/) |
+| Gobioides broussonnetii | Species | [TFH](https://www.tfhmagazine.com/articles/saltwater/gobioides-broussonnetii) |
+| Haplochromis aeneocolor | Species | [Practical Fishkeeping](https://www.practicalfishkeeping.co.uk/features/haplochromis-aeneocolor/) |
+| Hemirhamphodon pogonognathus | Species | [Aquarium Glaser](https://www.aquariumglaser.de/en/fisharchive/hemirhamphodon-pogonognathus-2/) |
+| Hydrophlox chrosomus | Species | [Fishkeeper](https://www.fishkeeper.co.uk/fish/freshwater/cyprinids/rainbow-shiner) |
+| Laimosemion xiphidius | Species | [ForAquarist](https://www.foraquarist.com/en/news/359-laimosemion-xiphidius-mein-konig-unter-den-killifischen-und-die-geschichte-seiner-zucht) |
+| Lamprichthys tanganicanus | Species | [Aquarium Glaser](https://www.aquariumglaser.de/en/fisharchive/lamprichthys-tanganicanus-4/) |
+| Limia vittata | Species | [Flip Aquatics](https://flipaquatics.com/products/banded-limia-trio) |
+| Macrognathus tapirus | Species | [Aqua Imports](https://www.aqua-imports.com/product-category/freshwater/freshwater-fish/oddball-predators/eels/page/2/) |
+| Meuschenia hippocrepis | Species | [Reeflex](https://www.reeflex.net/tiere/7966_Meuschenia_hippocrepis.htm) |
+| Millepora complanata | Species | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsespecies.php?CritterID=2227) |
+| Mylossoma aureum | Species | [Aquarium Glaser](https://www.aquariumglaser.de/en/09-characoids-tetra-relationship/mylossoma-aureum-2/) |
+| Neogonodactylus oerstedii | Conflicting identification | [Mosaic Macros](https://mosaicmacros.com/products/mottled-mantis-shrimp-neogonodactylus-wennerae-var-mottled) |
+| Paretroplus menarambo | Species | [Practical Fishkeeping](https://www.practicalfishkeeping.co.uk/features/pinstripe-damba-paretroplus-menarambo/) |
+| Parupeneus multifasciatus | Species | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsespecies.php?CritterID=1029) |
+| Phallichthys tico | Species | [Einrichtungsbeispiele](https://www.einrichtungsbeispiele.de/zierfische/mittelamerika/phallichthys-tico-slnk.html) |
+| Phractolaemus ansorgii | Species | [Aqua Imports](https://www.aqua-imports.com/product/hingemouth-fish/) |
+| Pocillopora meandrina | Group | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsegroupspecies.php?GroupID=145) |
+| Pocillopora verrucosa | Group | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsegroupspecies.php?GroupID=145) |
+| Porites astreoides | Natural history | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsespecies.php?CritterID=2557) |
+| Sabellastarte magnifica | Species | [Salty Underground](https://www.saltyunderground.com/marine-invertebrates/feather-duster-tube-worm-sabellastarte-magnifica) |
+| Soleichthys heterorhinos | Natural history | [Saltcorner](https://www.saltcorner.com/AquariumLibrary/browsespecies.php?CritterID=871) |
+| Terapon jarbua | Species | [Aquarium Glaser](https://www.aquariumglaser.de/en/25-perchlike-fishes/terapon-jarbua-2/) |
+| Tinca tinca | Species | [Fishkeeping.co.uk](https://www.fishkeeping.co.uk/modules/caresheets/caresheet.php?caresheetID=5) |
+| Tubastraea faulkneri | Group | [Tidal Gardens](https://tidalgardens.com/articles/coral-care-articles/tubastraea-coral-care.html) |
+| Tubastraea micranthus | Group | [Tidal Gardens](https://tidalgardens.com/articles/coral-care-articles/tubastraea-coral-care.html) |
+| Urobatis pardalis | Species | [Regenplex](https://regenplex.com/wiki/leopard-round-stingray) |
+| Abramites hypselonotus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/abramites-hypselonotus/) |
+| Acestrorhynchus falcatus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/acestrorhynchus-falcatus/) |
+| Alfaro cultratus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/alfaro-cultratus/) |
+| Anableps anableps | Species | [Seriously Fish](https://www.seriouslyfish.com/species/anableps-anableps/) |
+| Anostomus anostomus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/anostomus-anostomus/) |
+| Apogon maculatus | Species | [Reef App](https://reefapp.net/en/encyclopedia/apogon-maculatus) |
+| Belontia signata | Species | [Seriously Fish](https://www.seriouslyfish.com/species/belontia-signata/) |
+| Betta albimarginata | Species | [Seriously Fish](https://www.seriouslyfish.com/species/betta-albimarginata/) |
+| Betta burdigala | Species | [Seriously Fish](https://www.seriouslyfish.com/species/betta-burdigala/) |
+| Betta coccina | Species | [Seriously Fish](https://www.seriouslyfish.com/species/betta-coccina/) |
+| Betta persephone | Species | [Seriously Fish](https://www.seriouslyfish.com/species/betta-persephone/) |
+| Betta smaragdina | Species | [Seriously Fish](https://www.seriouslyfish.com/species/betta-smaragdina/) |
+| Boulengerella maculata | Species | [Seriously Fish](https://www.seriouslyfish.com/species/boulengerella-maculata/) |
+| Calloplesiops altivelis | Species | [Reef App](https://reefapp.net/en/encyclopedia/calloplesiops-altivelis) |
+| Carinotetraodon irrubesco | Species | [Seriously Fish](https://www.seriouslyfish.com/species/carinotetraodon-irrubesco/) |
+| Carnegiella marthae | Species | [Seriously Fish](https://www.seriouslyfish.com/species/carnegiella-marthae/) |
+| Chaetodermis penicilligerus | Species | [Reef App](https://reefapp.net/en/encyclopedia/chaetodermis-penicilligerus) |
+| Chanda pulcinella | Species | [Seriously Fish](https://www.seriouslyfish.com/species/chanda-pulcinella/) |
+| Chanda ranga | Species | [Seriously Fish](https://www.seriouslyfish.com/species/chanda-ranga/) |
+| Channa aurantimaculata | Species | [Seriously Fish](https://www.seriouslyfish.com/species/channa-aurantimaculata/) |
+| Channa bleheri | Species | [Seriously Fish](https://www.seriouslyfish.com/species/channa-bleheri/) |
+| Channa gachua | Species | [Seriously Fish](https://www.seriouslyfish.com/species/channa-gachua/) |
+| Channa lucius | Species | [Seriously Fish](https://www.seriouslyfish.com/species/channa-lucius/) |
+| Channa micropeltes | Species | [Seriously Fish](https://www.seriouslyfish.com/species/channa-micropeltes/) |
+| Channa pleurophthalma | Species | [Seriously Fish](https://www.seriouslyfish.com/species/channa-pleurophthalma/) |
+| Chilodus punctatus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/chilodus-punctatus/) |
+| Chromidotilapia guntheri | Species | [Seriously Fish](https://www.seriouslyfish.com/species/chromidotilapia-guntheri/) |
+| Cirrhitichthys aprinus | Species | [TFH](https://www.tfhmagazine.com/articles/saltwater/cirrhitichthys-aprinus) |
+| Cirrhitichthys aureus | Species | [Reef App](https://reefapp.net/en/encyclopedia/cirrhitichthys-aureus) |
+| Cirrhitichthys oxycephalus | Species | [Reef App](https://reefapp.net/en/encyclopedia/cirrhitichthys-oxycephalus) |
+| Copella arnoldi | Species | [Seriously Fish](https://www.seriouslyfish.com/species/copella-arnoldi/) |
+| Ctenolucius hujeta | Species | [Seriously Fish](https://www.seriouslyfish.com/species/ctenolucius-hujeta/) |
+| Datnioides campbelli | Species | [Seriously Fish](https://www.seriouslyfish.com/species/datnioides-campbelli/) |
+| Datnioides polota | Species | [Seriously Fish](https://www.seriouslyfish.com/species/datnioides-polota/) |
+| Erythrinus erythrinus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/erythrinus-erythrinus/) |
+| Etroplus canarensis | Species | [Seriously Fish](https://www.seriouslyfish.com/species/etroplus-canarensis/) |
+| Gnathonemus petersii | Species | [Seriously Fish](https://www.seriouslyfish.com/species/gnathonemus-petersii/) |
+| Hepsetus odoe | Species | [Seriously Fish](https://www.seriouslyfish.com/species/hepsetus-odoe/) |
+| Heterandria formosa | Species | [Seriously Fish](https://www.seriouslyfish.com/species/heterandria-formosa/) |
+| Iguanodectes geisleri | Species | [Seriously Fish](https://www.seriouslyfish.com/species/iguanodectes-geisleri/) |
+| Kottelatia brittani | Species | [Seriously Fish](https://www.seriouslyfish.com/species/kottelatia-brittani/) |
+| Labracinus cyclophthalmus | Species | [Reef App](https://reefapp.net/en/encyclopedia/labracinus-cyclophthalmus) |
+| Ladigesia roloffi | Species | [Seriously Fish](https://www.seriouslyfish.com/species/ladigesia-roloffi/) |
+| Luciocephalus pulcher | Species | [Seriously Fish](https://www.seriouslyfish.com/species/luciocephalus-pulcher/) |
+| Malpulutta kretseri | Species | [Seriously Fish](https://www.seriouslyfish.com/species/malpulutta-kretseri/) |
+| Metynnis hypsauchen | Species | [Seriously Fish](https://www.seriouslyfish.com/species/metynnis-hypsauchen/) |
+| Metynnis lippincottianus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/metynnis-lippincottianus/) |
+| Microctenopoma ansorgii | Species | [Seriously Fish](https://www.seriouslyfish.com/species/microctenopoma-ansorgii/) |
+| Monocirrhus polyacanthus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/monocirrhus-polyacanthus/) |
+| Ostorhinchus nigrofasciatus | Species | [Reef App](https://reefapp.net/en/encyclopedia/ostorhinchus-nigrofasciatus) |
+| Oxymonacanthus longirostris | Species | [Reef App](https://reefapp.net/en/encyclopedia/oxymonacanthus-longirostris) |
+| Parachanna obscura | Species | [Seriously Fish](https://www.seriouslyfish.com/species/parachanna-obscura/) |
+| Paracirrhites forsteri | Species | [Reef App](https://reefapp.net/en/encyclopedia/paracirrhites-forsteri) |
+| Paraluteres prionurus | Species | [Reef App](https://reefapp.net/en/encyclopedia/paraluteres-prionurus) |
+| Parupeneus barberinus | Species | [Reef App](https://reefapp.net/en/encyclopedia/parupeneus-barberinus) |
+| Pelvicachromis taeniatus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/pelvicachromis-taeniatus/) |
+| Platax orbicularis | Species | [Reef App](https://reefapp.net/en/encyclopedia/platax-orbicularis) |
+| Plectorhinchus chaetodonoides | Species | [Reef App](https://reefapp.net/en/encyclopedia/plectorhinchus-chaetodonoides) |
+| Plectorhinchus lineatus | Species | [Reef App](https://reefapp.net/en/encyclopedia/plectorhinchus-lineatus) |
+| Polycentropsis abbreviata | Species | [Seriously Fish](https://www.seriouslyfish.com/species/polycentropsis-abbreviata/) |
+| Polypterus endlicherii | Species | [Seriously Fish](https://www.seriouslyfish.com/species/polypterus-endlicherii/) |
+| Sabellastarte spectabilis | Species | [Reef App](https://reefapp.net/en/encyclopedia/sabellastarte-spectabilis) |
+| Schistura balteata | Species | [Seriously Fish](https://www.seriouslyfish.com/species/schistura-balteata/) |
+| Serranus scriba | Species | [Reef App](https://reefapp.net/en/encyclopedia/serranus-scriba) |
+| Sphaeramia orbicularis | Species | [Reef App](https://reefapp.net/en/encyclopedia/sphaeramia-orbicularis) |
+| Toxotes chatareus | Species | [Seriously Fish](https://www.seriouslyfish.com/species/toxotes-chatareus/) |
+| Toxotes jaculatrix | Species | [Seriously Fish](https://www.seriouslyfish.com/species/toxotes-jaculatrix/) |
+| Xenomystus nigri | Species | [Seriously Fish](https://www.seriouslyfish.com/species/xenomystus-nigri/) |
+
+## Edition 8 baseline
+
+### Milestone D | Species review queue
 
 This table tracks the 142 profiles that began edition 7 with general water quality advice only. An external reading link does not establish husbandry. The 29 supplier examples still need independent corroboration. Prioritize missing care, then compare the particular variant, habitat, adult requirements and diet with independent evidence. Preserve disagreement and unknowns. Use the existing scientific record for identification.
 

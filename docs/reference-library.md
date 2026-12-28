@@ -2,6 +2,12 @@
 
 From Inventory, open Add livestock or Add equipment. Type in the name field to search offline. Choose a result to fill the form, then review it before saving. To start from a custom name, choose Use custom name. Clearing the name also clears unchanged suggestions. Quantity and notes are personal fields and stay in the draft.
 
+## Milestone E · Edition 9
+
+The 2,000 entries retain their original identifiers. Search either spelling of the Bella Goby. Each of the 113 outstanding profiles now includes an offline consideration. Read the [evidence scope](species-review.md) before relying on a note. Nine supplier names remain on hold.
+
+29 first photographs bring coverage to 1,064 of 1,500 livestock profiles across 1,010 labels. The remaining 436 entries have no matched photograph. Do not substitute lookalikes.
+
 ## Milestone D · Edition 8
 
 From Inventory, expand a livestock profile. Supplier examples describe an individual commercial listing. Check the variety, adult size, local conditions and source before acting. Separate reading links open only on request. They do not populate aquarium settings. An uncertain identity suppresses positive reef guidance while preserving cautions and volume warnings.
@@ -48,7 +54,7 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 
 ## Photo credits
 
-1,204 Wikimedia Commons and iNaturalist JPEG thumbnails are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
+1,233 Wikimedia Commons and iNaturalist JPEG thumbnails are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
 
 
 - [Amphiprion clarkii](https://commons.wikimedia.org/wiki/File:Amphiprion_clarkii_Thailand.jpg) by Silke Baron · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
@@ -1275,3 +1281,35 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 - Select an entry. Check the autofilled values and type. Change a field and save. Check Inventory after a restart and backup restore.
 - Select a second entry, replace its full name with a custom one and choose Use custom name. Verify unchanged suggestions clear and manual changes survive.
 - Check long names at maximum Dynamic Type, both orientations, keyboard taps and VoiceOver. Verify the active tank remains visible and a suggestion never saves on its own.
+
+## Edition 9 photograph credits
+
+- [Acanthemblemaria macrospilus](https://www.inaturalist.org/photos/609451667) by Alberto Alcalá · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/335478278)
+- [Acropora intermedia](https://www.inaturalist.org/photos/188584770) by Emanuele Santarelli · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Observation](https://www.inaturalist.org/observations/111698659)
+- [Alpheus bellulus](https://www.inaturalist.org/photos/73522249) by Dan Schofield · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/46355377)
+- [Ammannia crassicaulis](https://www.inaturalist.org/photos/60597716) by Carlos G Velazco-Macias · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [Observation](https://www.inaturalist.org/observations/38152877)
+- [Bacopa australis](https://www.inaturalist.org/photos/704119756) by topeuna · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/384645220)
+- [Carassius auratus](https://www.inaturalist.org/photos/584165007) by zebedeugalinha · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/322875061)
+- [Cerithium punctatum](https://www.inaturalist.org/photos/334286604) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/190664840)
+- [Cerithium zebrum](https://www.inaturalist.org/photos/598426795) by Cricket Raspet · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/330061679)
+- [Chelmon rostratus](https://www.inaturalist.org/photos/400115584) by portioid · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/225659077)
+- [Conomurex luhuanus](https://www.inaturalist.org/photos/54770821) by Greg Tasney · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Observation](https://www.inaturalist.org/observations/34774893)
+- [Echinodorus cordifolius](https://www.inaturalist.org/photos/52613195) by Melanie Link-Perez · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/33496483)
+- [Eleocharis vivipara](https://www.inaturalist.org/photos/231967234) by Samuel A Schmid, PhD, PWS · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/135958937)
+- [Haliotis discus](https://www.inaturalist.org/photos/30056756) by Kim, Hyun-tae · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/19530234)
+- [Haliotis fulgens](https://www.inaturalist.org/photos/33019502) by Michael Bear · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/21348962)
+- [Hoplisoma paleatum](https://www.inaturalist.org/photos/454429281) by Valentín Alfano · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/253762023)
+- [Hydrophlox chrosomus](https://www.inaturalist.org/photos/487219627) by will shepard · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/270889891)
+- [Hygrophila angustifolia](https://www.inaturalist.org/photos/352280781) by Lachlan Copeland · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Observation](https://www.inaturalist.org/observations/199733576)
+- [Limnobium laevigatum](https://www.inaturalist.org/photos/128126928) by Carlos Domínguez-Rodríguez · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/78303802)
+- [Macrognathus tapirus](https://www.inaturalist.org/photos/251818400) by Zakqary Roy · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/146465817)
+- [Micranthemum callitrichoides](https://www.inaturalist.org/photos/628894758) by Dayron Breto · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/345114316)
+- [Myriophyllum mattogrossense](https://www.inaturalist.org/photos/649645545) by Nicola Crockford · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/356244889)
+- [Nemanthias carberryi](https://www.inaturalist.org/photos/589257981) by Georgina Jones · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Observation](https://www.inaturalist.org/observations/325455221)
+- [Nephtheis fascicularis](https://www.inaturalist.org/photos/243364786) by Jean-Paul Boerekamps · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [Observation](https://www.inaturalist.org/observations/141991669)
+- [Ostracion cubicum](https://www.inaturalist.org/photos/616407109) by Jan Ebr & Ivana Ebrová · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/338908198)
+- [Pomacanthus annularis](https://www.inaturalist.org/photos/326869137) by portioid · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/186971824)
+- [Pseudanthias luzonensis](https://www.inaturalist.org/photos/349632127) by portioid · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/198376204)
+- [Rhodactis inchoata](https://www.inaturalist.org/photos/356560801) by Pauline Walsh Jacobson · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/201941084)
+- [Stenorhynchus debilis](https://www.inaturalist.org/photos/775455088) by Tory Bush · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/420658361)
+- [Turbo castanea](https://www.inaturalist.org/photos/476760016) by Pauline Walsh Jacobson · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/265427465)

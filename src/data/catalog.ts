@@ -8,7 +8,7 @@ import { retail } from './retail-edition';
 import { candidates, registry } from './registry-edition';
 import { cultivars, eheim } from './supplier-edition';
 
-export const edition = 8;
+export const edition = 9;
 export const reviewed = '2026-12-28';
 
 type Identity = { name: string; aliases: string; source: string };
@@ -78,6 +78,7 @@ const acceptedNames: Partial<Record<string, string>> = {
   "Acropora formosa": "Acropora muricata",
   "Acropora nobilis": "Acropora robusta",
   "Acropora plana": "Acropora tenuis",
+  "Valencienna bella": "Valenciennea bella",
   "Astraea phoebia": "Lithopoma phoebium",
   "Caulastrea curvata": "Astraeosmilia curvata",
   "Caulastrea echinulata": "Caulastraea echinulata",
@@ -260,7 +261,7 @@ export const catalog: readonly Profile[] = [
     } else if (species === 'Echinaster echinophorus') {
       care.text += '\nGBIF accepted name · Echinaster echinophorus';
     } else if (species === 'Astraea tecta') {
-      care.text += '\nName under review · GBIF links this label to a doubtful record. Verify the snail’s identity.';
+      care.text += '\nName under review · The GBIF target is doubtful. The Dutch Caribbean register links the name broadly to Lithopoma tectum. Verify identity.';
     } else if (species === 'Linckia teres') {
       care.text += '\nName under review · Species identity remains uncertain.';
     } else if (candidate) care.text += '\nPossible registry match · ' + candidate[0] + ' (unconfirmed)';

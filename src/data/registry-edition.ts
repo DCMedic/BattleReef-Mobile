@@ -296,8 +296,4 @@ export const candidates: Partial<Record<string, [string, number]>> = {
     "Turbo fluctuosus",
     413380
   ],
-  "Valencienna bella": [
-    "Valenciennea bella",
-    277028
-  ]
 };
