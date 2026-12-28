@@ -197,6 +197,20 @@ const { chromium } = require('playwright');
     await show('chart-library-fishbase');
     await p.getByText('Use this profile',{exact:true}).scrollIntoViewIfNeeded();
     await show('chart-library-fishbase-credit');
+    await p.getByText(/Wild diet examples/).first().waitFor();
+    await p.getByText(/Freshwater profile in a marine aquarium/).first().waitFor();
+    await click('Hide profile');
+    await fish.fill('Acropora anthocercis');
+    await click('View profile');
+    await wait('Group care');
+    await p.getByText('Group care',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-context');
+    await click('Hide profile');
+    await fish.fill('Red Thorny Sea Star');
+    await click('View profile');
+    await wait('GBIF identity ↗');
+    await p.getByText('GBIF identity ↗',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-identity');
     await click('Hide profile');
     await fish.fill('Ctenoides scaber');
     await wait('Flame Scallop');
@@ -227,7 +241,29 @@ const { chromium } = require('playwright');
     await click('View profile');
     await wait('Supplier guidance');
     await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500));
+    await p.getByText(/below the supplier minimum of 180 US gal/).first().waitFor();
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1024,768],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText('Check before adding',{exact:true}).evaluate(el => el.scrollIntoView({block:'start'}));
+      await show('chart-library-advisory-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.setViewportSize({width:390,height:844});
     await show('chart-library-achilles');
+    await p.setViewportSize({width:320,height:700});
+    const header = p.getByText('Check before adding',{exact:true});
+    await header.evaluate(el => {
+      for (const node of el.parentElement.children) {
+        node.style.fontSize = (2 * parseFloat(getComputedStyle(node).fontSize)) + 'px';
+      }
+      el.scrollIntoView({block:'start'});
+    });
+    await show('chart-library-advisory-enlarged');
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await header.evaluate(el => {
+      for (const node of el.parentElement.children) node.style.removeProperty('font-size');
+    });
+    await p.setViewportSize({width:390,height:844});
     await click('Hide profile');
     await fish.fill('Clark');
     await click('View profile');

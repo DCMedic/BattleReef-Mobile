@@ -8,8 +8,8 @@ import { retail } from './retail-edition';
 import { candidates, registry } from './registry-edition';
 import { cultivars, eheim } from './supplier-edition';
 
-export const edition = 6;
-export const reviewed = '2026-12-27';
+export const edition = 7;
+export const reviewed = '2026-12-28';
 
 type Identity = { name: string; aliases: string; source: string };
 export type Animal = Identity & {
@@ -254,7 +254,13 @@ export const catalog: readonly Profile[] = [
     const accepted = acceptedNames[species];
     const care = marineCare(species, kind, text, url);
     const candidate = candidates[species];
-    if (candidate) care.text += '\nPossible registry match · ' + candidate[0] + ' (unconfirmed)';
+    if (species === 'Echinaster echinophorus') {
+      care.text += '\nGBIF accepted name · Echinaster echinophorus';
+    } else if (species === 'Astraea tecta') {
+      care.text += '\nName under review · GBIF links this label to a doubtful record. Verify the snail’s identity.';
+    } else if (species === 'Linckia teres') {
+      care.text += '\nName under review · Species identity remains uncertain.';
+    } else if (candidate) care.text += '\nPossible registry match · ' + candidate[0] + ' (unconfirmed)';
     if (accepted) care.text += '\nWoRMS accepted name · ' + accepted;
     return stock(name, species, accepted ?? '', 'Marine', kind, url, care);
   }),
@@ -263,7 +269,7 @@ export const catalog: readonly Profile[] = [
     return stock(species, species, family + ' ' + order, 'Marine', kind, url, {
       scope: 'WoRMS identification', url,
       text: 'Family · ' + family + '\nOrder · ' + order + '\nAphiaID · ' + id +
-        '\nIdentification only. Captive care and compatibility have not been assessed.',
+        '\nSpecies-specific care and compatibility remain unverified.',
     });
   }),
   ...cultivars.map(([name, label, url, text]) => stock(name, label, '', 'Freshwater', 'plant', url,

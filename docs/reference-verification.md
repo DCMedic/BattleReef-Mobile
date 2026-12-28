@@ -1,5 +1,34 @@
 # Reference Library verification register
 
+## Edition 7 · 28 December 2026 · Milestone C
+
+The [care lookup](../src/data/care-context.ts) supplements the 403 FishBase and 263 WoRMS identification records. It uses 42 group guides and two system guides. Group notes apply to 524 entries. The other 142 receive water quality information only. Neither category establishes species-level husbandry. Check exact diet, salinity, temperature, adult size, social requirements and acquisition suitability before stocking. Environment ranges on 351 fish and diet examples on 106 come from the linked FishBase summaries. The values are reported observations, never tank targets or feeding schedules. These counts overlap.
+
+[Advisories](../src/data/compatibility.ts) use the selected aquarium type and entered volume. No resident inventory, pairing algorithm, remote lookup or device control is involved. No missing value produces a positive finding. Marine and freshwater are broad catalog classifications. Confirm specific salinity or life stage requirements independently.
+
+### Reconciliation of 12 supplier names
+
+GBIF backbone matching used the full supplier binomial and Animalia. Exact matches were checked against their individual taxon records. Fuzzy and genus-only matches cannot establish identity. Original inventory fields and image keys remain unchanged.
+
+| Label | Evidence | Decision |
+| --- | --- | --- |
+| Paracentropyge colini | [genus match](https://www.gbif.org/species/2396476) | Genus only. Hold. |
+| Paragobius lacunicolus | [genus match](https://www.gbif.org/species/4840524) | Genus only. Hold. |
+| Protoreaster linckii | [fuzzy match](https://www.gbif.org/species/5187275) | Possible Protoreaster lincki. Hold for a direct cross-reference. |
+| Astraea tecta | [exact match](https://www.gbif.org/species/5190355) | Exact synonym, but the [target record](https://www.gbif.org/species/11385509) is doubtful. Hold for review. |
+| Turbo fluctuosa | [fuzzy match](https://www.gbif.org/species/2293202) | Possible Turbo fluctuosus. Hold for a direct cross-reference. |
+| Echinaster echinophorus | [exact match](https://www.gbif.org/species/2273630) | Exact accepted species. Retain this binomial. WoRMS includes subgenus Othilia. |
+| Heterocentrotus mammilatus | [fuzzy match](https://www.gbif.org/species/5842749) | Possible Heterocentrotus mamillatus. Hold for a direct cross-reference. |
+| Valencienna bella | [fuzzy match](https://www.gbif.org/species/2377359) | Possible Valenciennea bella. Hold for a direct cross-reference. |
+| Euphyllia parancora | [fuzzy match](https://www.gbif.org/species/4339371) | Possible Fimbriaphyllia paraancora. Hold for a direct cross-reference. |
+| Pavona decussatus | [fuzzy match](https://www.gbif.org/species/2260543) | Possible Pavona decussata. Hold for a direct cross-reference. |
+| Ophiolepsis superba | [fuzzy match](https://www.gbif.org/species/2275576) | Possible Ophiolepis superba. Hold for a direct cross-reference. |
+| Linckia teres | [genus match](https://www.gbif.org/species/5187090) | Genus only. Hold. |
+
+One label is confirmed at the name level. Eleven remain open, including nine possible alternative labels. The FishBase synonym lists for [Colin’s angelfish](https://www.fishbase.se/Nomenclature/SynonymsList.php?ID=8773&SynCode=32986&GenusName=Centropyge&SpeciesName=colini), [Bella goby](https://www.fishbase.se/Nomenclature/SynonymsList.php?ID=12607&SynCode=35271&GenusName=Valenciennea&SpeciesName=bella) and [the proposed goby](https://www.fishbase.se/Nomenclature/SynonymsList.php?ID=22476&SynCode=62307&GenusName=Paragobiodon&SpeciesName=lacunicola) do not confirm the exact supplier spellings. Obtain a supplier correction or authoritative synonym before adding a search alias. A name match alone does not authenticate a photographed specimen.
+
+## Historical evidence
+
 Edition 6 | Milestone B | Beta 0.9.2 build 4
 
 The new [registry records](../src/data/registry-edition.ts) contain 123 Scleractinia and 140 other marine invertebrates. Each entry retains the accepted marine species, family, order and WoRMS AphiaID. The supplier [plant and equipment records](../src/data/supplier-edition.ts) include source URLs per listing. Ratings come from EHEIM en_GB and require regional review. FishBase lengths retain SL, FL or TL.

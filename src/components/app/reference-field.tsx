@@ -13,13 +13,14 @@ import type { AquariumType } from '@/domain/models';
 type Props = {
   category: Profile['category'];
   tank?: AquariumType;
+  volumeGallons?: number;
   value: string;
   onChange: (text: string) => void;
   onCustom: () => void;
   onPick: (item: Profile) => void;
 };
 
-export function ReferenceField({ category, tank, value, onChange, onCustom, onPick }: Props) {
+export function ReferenceField({ category, tank, volumeGallons, value, onChange, onCustom, onPick }: Props) {
   const db = useSQLiteContext();
   const [items, setItems] = useState(() => catalog.filter(p => p.category === category));
   const [open, setOpen] = useState(false);
@@ -71,7 +72,7 @@ export function ReferenceField({ category, tank, value, onChange, onCustom, onPi
             <Text style={styles.action}>{active ? 'Hide profile' : 'View profile'}</Text>
           </Pressable>
           {active && <>
-            <ReferenceProfile item={item} />
+            <ReferenceProfile item={item} tank={tank} volumeGallons={volumeGallons} />
             <Pressable accessibilityRole="button" style={styles.choose} onPress={useItem}>
               <Text style={styles.chooseText}>Use this profile</Text>
             </Pressable>

@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Brand } from '@/constants/theme';
+import { tankAdvisory } from '@/data/compatibility';
+import { careContext } from '@/data/care-context';
+import type { AquariumType } from '@/domain/models';
 import { reviewed, type Profile } from '@/data/catalog';
 import { viewsFor } from '@/data/reference-photos';
 
@@ -13,11 +16,15 @@ function Source({ url, label }: { url: string; label: string }) {
   </Pressable>;
 }
 
-export function ReferenceProfile({ item }: { item: Profile }) {
-  return <ProfileDetails key={item.name} item={item} />;
+type Props = { item: Profile; tank?: AquariumType; volumeGallons?: number };
+
+export function ReferenceProfile(props: Props) {
+  return <ProfileDetails key={props.item.name} {...props} />;
 }
 
-function ProfileDetails({ item }: { item: Profile }) {
+function ProfileDetails({ item, tank, volumeGallons }: Props) {
+  const advisory = item.category === 'livestock' ? tankAdvisory(item, tank, volumeGallons) : null;
+  const context = item.category === 'livestock' ? careContext(item) : null;
   const [view, setView] = useState(0);
   const care = item.category === 'livestock' ? item.care : undefined;
   const views = item.category === 'livestock' ? viewsFor(item.species) : [];
@@ -26,6 +33,11 @@ function ProfileDetails({ item }: { item: Profile }) {
     ? 'Retailer specifications' : 'Manufacturer specifications';
   const domain = item.source.split('/')[2].replace(/^www\./, '');
   return <View style={styles.card}>
+    {advisory && <View style={styles.advisory}>
+      <Text accessibilityRole="header" style={styles.heading}>{advisory.heading}</Text>
+      <Text style={styles.body}>{advisory.text}</Text>
+      <Text style={styles.small}>Check adult size and tankmates separately. No stocking approval is implied.</Text>
+    </View>}
     {photo && <>
       {views.length > 1 && <Pressable accessibilityRole="button" style={styles.link}
         onPress={() => setView(index => (index + 1) % views.length)}>
@@ -48,9 +60,18 @@ function ProfileDetails({ item }: { item: Profile }) {
       <Text style={styles.body}>{item.habitat} · {item.kind}</Text>
       <Text style={styles.body}>{care?.text ?? 'Care guidance is not yet available for this entry.'}</Text>
     </>}
+    {context && <>
+      <Text accessibilityRole="header" style={styles.heading}>{context.scope}</Text>
+      <Text style={styles.body}>{context.text}</Text>
+      {context.diet && <Text style={styles.body}>Wild diet examples · {context.diet}. Confirm a captive diet separately.</Text>}
+      {context.environment && <Text style={styles.small}>FishBase environment · {context.environment}{'\n'}Reported observations only. Do not use as tank settings.</Text>}
+    </>}
     <Text style={styles.small}>Sources · {reviewed} · Links require internet</Text>
     <View style={styles.links}>
       <Source url={item.source} label={domain} />
+      {context && <Source url={context.url} label={context.scope + ' guide'} />}
+      {item.category === 'livestock' && item.species === 'Echinaster echinophorus' &&
+        <Source url="https://www.gbif.org/species/2273630" label="GBIF identity" />}
       {care && care.url !== item.source && <Source url={care.url} label="Care / safety source" />}
       {item.category === 'equipment' && item.manufacturerSource && <Source url={item.manufacturerSource} label="Manufacturer source" />}
       {photo && <>
@@ -62,6 +83,7 @@ function ProfileDetails({ item }: { item: Profile }) {
 }
 
 const styles = StyleSheet.create({
+  advisory: { gap: 8, borderLeftWidth: 3, borderLeftColor: Brand.cyan, paddingLeft: 12, marginBottom: 8 },
   card: { gap: 8, paddingBottom: 8 },
   heading: { color: Brand.text, fontSize: 17, fontWeight: '800', marginTop: 4 },
   body: { color: Brand.text, fontSize: 16 },

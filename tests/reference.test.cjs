@@ -126,8 +126,8 @@ test('2,000-row scale exercise uses three parameters and indexed category reads'
   t.diagnostic(`2,000-row catalog seed: ${seeded.toFixed(1)}ms; search max: ${Math.max(...times).toFixed(1)}ms on host (not device SLA)`);
 });
 
-test('edition 6 identifies measurements, source scope and synonyms without hiding exact names', () => {
-  assert.equal(edition,6);
+test('edition 7 identifies measurements, source scope and synonyms without hiding exact names', () => {
+  assert.equal(edition,7);
   const normalized = catalog.map(p => p.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,''));
   assert.equal(new Set(normalized).size,2000);
   const records = catalog.filter(p => p.care?.scope === 'FishBase species record');
@@ -145,7 +145,7 @@ test('edition 6 identifies measurements, source scope and synonyms without hidin
   assert.match(matches(catalog,'HI782')[0].manufacturerSource,/hannainst\.com/);
 });
 
-test('edition 6 taxonomy, manufacturer and supplier evidence stays scoped', () => {
+test('edition 7 taxonomy, manufacturer and supplier evidence stays scoped', () => {
   const { compatibilityFacts } = require('../src/data/compatibility.ts');
   const animals = catalog.filter(p => p.category === 'livestock');
   for (const [kind, count] of Object.entries({fish:700,coral:350,invertebrate:250,plant:200}))
@@ -153,7 +153,7 @@ test('edition 6 taxonomy, manufacturer and supplier evidence stays scoped', () =
   const taxa = animals.filter(p => p.care.scope === 'WoRMS identification');
   assert.equal(new Set(taxa.map(p => p.source)).size,263);
   assert.ok(taxa.every(p => !compatibilityFacts(p)));
-  assert.equal(animals.filter(p => p.care.text.includes('Possible registry match')).length,10);
+  assert.equal(animals.filter(p => p.care.text.includes('Possible registry match')).length,9);
   const hardware = catalog.filter(p => p.manufacturer === 'EHEIM');
   assert.equal(new Set(hardware.map(p => p.source)).size,126);
   assert.ok(hardware.every(p => p.source.startsWith('https://eheim.com/') && p.specification));
@@ -167,4 +167,43 @@ test('edition 6 taxonomy, manufacturer and supplier evidence stays scoped', () =
   const tang = animals.find(p => p.name === 'Achilles Tang');
   assert.equal(compatibilityFacts(tang).minimumUSGallons,180);
   assert.equal(compatibilityFacts({...tang,species:'Other'}),null);
+});
+
+test('tank advisories preserve uncertainty, stage, boundaries and aquarium context', () => {
+  const { tankAdvisory } = require('../src/data/compatibility.ts');
+  const tang = catalog.find(p => p.name === 'Achilles Tang');
+  const original = JSON.stringify(tang);
+  assert.match(tankAdvisory(tang,'reef',75).text,/75 US gal, below .*180 US gal/);
+  for (const v of [180,181]) assert.doesNotMatch(tankAdvisory(tang,'reef',v).text,/below/);
+  for (const v of [0,-1,Infinity,NaN,undefined]) assert.match(tankAdvisory(tang,'reef',v).text,/Verify tank volume/);
+  for (const t of ['planted','pond','freshwater']) {
+    const a = tankAdvisory(tang,t,75);
+    assert.match(a.text,/Verify the habitat/);
+    assert.doesNotMatch(a.text,/reef compatible/);
+  }
+  for (const t of ['custom','quarantine','aquaculture',undefined])
+    assert.match(tankAdvisory(tang,t,200).text,/does not specify salinity/);
+  assert.match(tankAdvisory(catalog.find(p => p.name === 'Neon Tetra'),'saltwater',75).text,/Freshwater profile/);
+  const reef = catalog.filter(p => p.category === 'livestock').map(p => tankAdvisory(p,'reef',75)?.text ?? '');
+  assert.equal(reef.filter(t => t.includes('advises caution')).length,91);
+  assert.equal(reef.filter(t => t.includes('unsuitable for reefs')).length,38);
+  assert.equal(reef.filter(t => t.includes('adults as unsuitable')).length,1);
+  assert.ok(reef.some(t => t.includes('unverified')));
+  assert.equal(JSON.stringify(tang),original);
+});
+
+test('care evidence distinguishes group advice, environment, diet and registry identity', () => {
+  const { careContext } = require('../src/data/care-context.ts');
+  const stock = catalog.filter(p => p.category === 'livestock');
+  const guidance = stock.map(careContext).filter(Boolean);
+  assert.equal(guidance.length,666);
+  assert.equal(guidance.filter(p => p.scope === 'Group care').length,524);
+  assert.equal(guidance.filter(p => p.environment).length,351);
+  assert.equal(guidance.filter(p => p.diet).length,106);
+  assert.ok(guidance.every(p => p.text && new URL(p.url).protocol === 'https:'));
+  assert.match(careContext(stock.find(p => p.species === 'Abramites hypselonotus')).environment,/23–27 °C/);
+  assert.match(careContext(stock.find(p => p.species === 'Acropora anthocercis')).url,/acropora-coral-care/);
+  assert.match(stock.find(p => p.species === 'Echinaster echinophorus').care.text,/GBIF accepted name/);
+  assert.match(stock.find(p => p.species === 'Astraea tecta').care.text,/doubtful/);
+  assert.match(stock.find(p => p.species === 'Linckia teres').care.text,/uncertain/);
 });

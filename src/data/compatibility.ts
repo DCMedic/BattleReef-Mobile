@@ -1,3 +1,4 @@
+import type { AquariumType } from '../domain/models';
 import type { Animal } from './catalog';
 
 // Snapshot keyed by the exact supplier listing. No cross-variety or genus fallback.
@@ -581,4 +582,36 @@ export function compatibilityFacts(item: Animal) {
   const [, reef, minimumUSGallons, care, temperament, diet, lighting, flow] = row;
   return { source: item.source, habitat: item.habitat, reef, minimumUSGallons, care, temperament,
     diet, lighting, flow, advisoryOnly: true } as const;
+}
+
+export function tankAdvisory(item: Animal, tank?: AquariumType, volumeGallons?: number) {
+  const facts = compatibilityFacts(item);
+  const marine = tank === 'reef' || tank === 'saltwater';
+  const fresh = tank === 'freshwater' || tank === 'planted' || tank === 'pond';
+  const warnings: string[] = [];
+  const notes: string[] = [];
+  const mismatch = (marine && item.habitat === 'Freshwater') || (fresh && item.habitat === 'Marine');
+  if (mismatch) {
+    warnings.push(item.habitat + ' profile in a ' + (marine ? 'marine' : 'freshwater') + ' aquarium. Verify the habitat.');
+  } else {
+    if (!marine && !fresh) notes.push('Check water type. This aquarium category does not specify salinity.');
+    if (tank === 'reef' && item.kind !== 'plant') {
+      switch (facts?.reef) {
+        case 'No': warnings.push('The supplier lists this animal as unsuitable for reefs.'); break;
+        case 'With Caution': warnings.push('The supplier advises caution in reefs. Check the corals and invertebrates at risk.'); break;
+        case 'Juvenile: Yes; Adult: No': warnings.push('The supplier lists juveniles as reef compatible and adults as unsuitable.'); break;
+        case 'Yes': notes.push('The supplier lists this animal as reef compatible.'); break;
+        default: notes.push('Reef suitability is unverified for this profile.');
+      }
+    }
+    const minimum = facts?.minimumUSGallons;
+    if (minimum && volumeGallons && Number.isFinite(volumeGallons) && volumeGallons > 0) {
+      if (volumeGallons < minimum) warnings.push('This tank holds ' + volumeGallons + ' US gal, below the supplier minimum of ' + minimum + ' US gal.');
+      else notes.push('Tank volume · ' + volumeGallons + ' US gal. Supplier minimum · ' + minimum + ' US gal.');
+    } else if (minimum) notes.push('Verify tank volume against the supplier minimum of ' + minimum + ' US gal.');
+    else if (item.kind === 'fish') notes.push('No minimum volume has been verified.');
+  }
+  if (!warnings.length && !notes.length) return null;
+  return { heading: warnings.length ? 'Check before adding' : 'Tank considerations',
+    text: [...warnings, ...notes].join('\n') };
 }

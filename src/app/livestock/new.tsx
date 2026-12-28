@@ -29,7 +29,7 @@ export default function NewLivestockScreen() {
     } catch (error) { Alert.alert('Unable to add livestock', error instanceof Error ? error.message : 'Try again.'); }
   }
   return <Screen subtitle={selectedAquarium?.name} title="New livestock">
-    <ReferenceField category="livestock" tank={selectedAquarium?.type} value={name}
+    <ReferenceField category="livestock" tank={selectedAquarium?.type} volumeGallons={selectedAquarium?.volumeGallons} value={name}
       onChange={text => {
         if (!text.trim()) resetProfile();
         setName(text);

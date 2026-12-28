@@ -268,10 +268,6 @@ export const registry: RecordRow[] = [
 
 // Similar spellings are review leads. Never resolve inventory identities from these.
 export const candidates: Partial<Record<string, [string, number]>> = {
-  "Echinaster echinophorus": [
-    "Echinaster (Othilia) echinophorus",
-    178748
-  ],
   "Euphyllia parancora": [
     "Fimbriaphyllia paraancora",
     1048076
