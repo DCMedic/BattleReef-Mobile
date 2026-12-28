@@ -60,6 +60,7 @@ export const taskRecurrences = ['none', 'daily', 'weekly', 'monthly'] as const;
 export type TaskRecurrence = (typeof taskRecurrences)[number];
 
 export type MaintenanceTask = {
+  sound?: boolean;
   id: string;
   aquariumId: string;
   title: string;
@@ -73,7 +74,7 @@ export type MaintenanceTask = {
 
 export type NewAquarium = Pick<Aquarium, 'name' | 'type' | 'volumeGallons'>;
 export type NewReading = Pick<ParameterReading, 'parameter' | 'value' | 'note'> & { recordedAt?: string };
-export type NewTask = Pick<MaintenanceTask, 'title' | 'dueAt' | 'recurrence'>;
+export type NewTask = Pick<MaintenanceTask, 'title' | 'dueAt' | 'recurrence' | 'sound'>;
 
 
 export const husbandryEventKinds = ['water_change', 'feeding', 'dosing', 'observation'] as const;

@@ -1,6 +1,8 @@
+import { useState } from 'react';
+import { Choices, TimelineCharts } from '@/components/app/timeline-charts';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, Text, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
 import { EmptyState, IconButton, LoadingState, PrimaryButton } from '@/components/app/ui';
@@ -29,6 +31,9 @@ type TimelineItem =
   | { kind: 'photo'; at: string; id: string; photo: ReturnType<typeof useAppData>['photos'][number] };
 
 export default function LogbookScreen() {
+  const { fontScale, width } = useWindowDimensions();
+  const stack = fontScale > 1.3 || width / fontScale < 330;
+  const [mode, setMode] = useState('History');
   const router = useRouter();
   const { equipment, husbandryEvents, inventoryEvents, livestock, loading, photos, readings, selectedAquarium, targetOverrides, tasks } = useAppData();
 
@@ -48,7 +53,7 @@ export default function LogbookScreen() {
   return (
     <Screen
       action={selectedAquarium ? <IconButton icon="add" label="Log reading" onPress={() => router.push('/reading/new')} /> : undefined}
-      subtitle={selectedAquarium ? `${selectedAquarium.name} · newest first` : 'Measurements and care activity'}
+      subtitle={selectedAquarium ? selectedAquarium.name : 'Measurements and care activity'}
       title="Timeline">
       {loading ? <LoadingState /> : null}
       {!loading && !selectedAquarium ? (
@@ -59,7 +64,9 @@ export default function LogbookScreen() {
           title="No aquarium selected"
         />
       ) : null}
-      {selectedAquarium && timeline.length === 0 ? (
+      {selectedAquarium && !loading && <Choices label="Timeline view" options={['History', 'Charts', 'Insights']} value={mode} select={setMode} />}
+      {selectedAquarium && !loading && mode !== 'History' && <TimelineCharts key={selectedAquarium.id} aquarium={selectedAquarium} insights={mode === 'Insights'} />}
+      {selectedAquarium && mode === 'History' && timeline.length === 0 ? (
         <EmptyState
           action={<PrimaryButton icon="add" label="Log first reading" onPress={() => router.push('/reading/new')} />}
           body="Measurements and maintenance activity will build a chronological history here."
@@ -68,7 +75,7 @@ export default function LogbookScreen() {
         />
       ) : null}
 
-      {selectedAquarium ? timeline.map((item) => {
+      {selectedAquarium && mode === 'History' ? timeline.map((item) => {
         if (item.kind === 'reading') {
           const reading = item.reading;
           const target = getEffectiveTargetRange(selectedAquarium.id, selectedAquarium.type, reading.parameter, targetOverrides);
@@ -78,17 +85,17 @@ export default function LogbookScreen() {
             status === 'unconfigured' ? Brand.textFaint :
             Brand.amber;
           return (
-            <View key={item.id} style={styles.row}>
+            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={parameterCatalog[reading.parameter].icon} size={20} />
               </View>
-              <View style={styles.details}>
+              <View style={[styles.details, stack && { flex: 0 }]}>
                 <View style={styles.labelRow}>
                   <Text style={styles.label}>{parameterCatalog[reading.parameter].label}</Text>
                   <View style={styles.sourceBadge}>
                     <Text style={styles.sourceText}>{sourceLabels[reading.source]}</Text>
                   </View>
-                  <View style={[styles.statusDot, { backgroundColor: statusColor }]} />
+                  <Text style={{ color: statusColor, fontSize: 12 }}>{status === 'unconfigured' ? 'No target' : status === 'in_range' ? 'In range' : status === 'low' ? 'Below target' : 'Above target'}</Text>
                 </View>
                 <Text style={styles.time}>{formatWhen(reading.recordedAt)}{reading.note ? ` · ${reading.note}` : ''}</Text>
               </View>
@@ -111,11 +118,11 @@ export default function LogbookScreen() {
             event.note,
           ].filter(Boolean).join(' · ');
           return (
-            <View key={item.id} style={styles.row}>
+            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={config.icon} size={20} />
               </View>
-              <View style={styles.details}>
+              <View style={[styles.details, stack && { flex: 0 }]}>
                 <Text style={styles.label}>{config.label}</Text>
                 <Text style={styles.time}>{formatWhen(event.occurredAt)}{details ? ` · ${details}` : ''}</Text>
               </View>
@@ -126,11 +133,11 @@ export default function LogbookScreen() {
         if (item.kind === 'photo') {
           const linked = livestock.find((entry) => entry.id === item.photo.linkedLivestockId);
           return (
-            <View key={item.id} style={styles.row}>
+            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name="image-outline" size={20} />
               </View>
-              <View style={styles.details}>
+              <View style={[styles.details, stack && { flex: 0 }]}>
                 <Text style={styles.label}>Photo added</Text>
                 <Text style={styles.time}>{formatWhen(item.at)}{linked ? ` · ${linked.name}` : ''}{item.photo.caption ? ` · ${item.photo.caption}` : ''}</Text>
               </View>
@@ -152,11 +159,11 @@ export default function LogbookScreen() {
             ? `${entity?.name ?? 'Inventory item'} · ${event.fromStatus ?? 'unknown'} → ${event.toStatus ?? 'unknown'}`
             : `${entity?.name ?? 'Inventory item'}${event.note ? ` · ${event.note}` : ''}`;
           return (
-            <View key={item.id} style={styles.row}>
+            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={event.kind === 'service' ? 'construct-outline' : 'swap-horizontal-outline'} size={20} />
               </View>
-              <View style={styles.details}>
+              <View style={[styles.details, stack && { flex: 0 }]}>
                 <Text style={styles.label}>{title}</Text>
                 <Text style={styles.time}>{formatWhen(item.at)} · {detail}</Text>
               </View>
@@ -167,11 +174,11 @@ export default function LogbookScreen() {
         if (item.kind === 'livestock' || item.kind === 'equipment') {
           const livestockItem = item.kind === 'livestock';
           return (
-            <View key={item.id} style={styles.row}>
+            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={livestockItem ? 'fish-outline' : 'hardware-chip-outline'} size={20} />
               </View>
-              <View style={styles.details}>
+              <View style={[styles.details, stack && { flex: 0 }]}>
                 <Text style={styles.label}>{livestockItem ? 'Livestock added' : 'Equipment installed'}</Text>
                 <Text style={styles.time}>{formatWhen(item.at)} · {item.item.name}</Text>
               </View>
@@ -181,11 +188,11 @@ export default function LogbookScreen() {
 
         const completed = item.kind === 'task-completed';
         return (
-          <View key={item.id} style={styles.row}>
+          <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
             <View style={[styles.icon, completed && styles.completedIcon]}>
               <Ionicons color={completed ? Brand.green : Brand.cyan} name={completed ? 'checkmark-circle' : 'calendar-outline'} size={20} />
             </View>
-            <View style={styles.details}>
+            <View style={[styles.details, stack && { flex: 0 }]}>
               <Text style={styles.label}>{completed ? 'Maintenance completed' : 'Maintenance scheduled'}</Text>
               <Text style={styles.time}>{formatWhen(item.at)} · {item.title}</Text>
             </View>

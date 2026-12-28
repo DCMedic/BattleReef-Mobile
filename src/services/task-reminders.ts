@@ -12,12 +12,12 @@ import { Platform } from 'react-native';
 
 import type { MaintenanceTask, TaskRecurrence } from '@/domain/models';
 
-const CHANNEL_ID = 'battlereef-reminders';
+const CHANNEL_ID = 'battlereef-reminders-v2';
 
 if (Platform.OS !== 'web') {
   setNotificationHandler({
-    handleNotification: async () => ({
-      shouldPlaySound: false,
+    handleNotification: async (notification) => ({
+      shouldPlaySound: notification.request.content.data?.audible === true,
       shouldSetBadge: false,
       shouldShowBanner: true,
       shouldShowList: true,
@@ -25,12 +25,13 @@ if (Platform.OS !== 'web') {
   });
 }
 
-async function ensurePermission() {
+async function ensurePermission(audible: boolean) {
   if (Platform.OS === 'web') return false;
 
   if (Platform.OS === 'android') {
-    await setNotificationChannelAsync(CHANNEL_ID, {
-      name: 'Aquarium care reminders',
+    await setNotificationChannelAsync(audible ? CHANNEL_ID : CHANNEL_ID + '-quiet', {
+      name: audible ? 'Aquarium care reminders' : 'Silent aquarium reminders',
+      sound: audible ? 'default' : null,
       importance: AndroidImportance.HIGH,
       vibrationPattern: [0, 180, 120, 180],
     });
@@ -48,18 +49,20 @@ export async function scheduleTaskReminder(task: MaintenanceTask) {
 
   const due = new Date(task.dueAt);
   if (Number.isNaN(due.getTime()) || due.getTime() <= Date.now()) return null;
-  if (!(await ensurePermission())) return null;
+  const audible = task.sound === true;
+  if (!(await ensurePermission(audible))) return null;
 
   return scheduleNotificationAsync({
     content: {
       title: 'BattleReef care reminder',
       body: task.title,
-      data: { route: '/tasks', taskId: task.id, aquariumId: task.aquariumId },
+      sound: audible ? 'default' : false,
+      data: { audible, route: '/tasks', taskId: task.id, aquariumId: task.aquariumId },
     },
     trigger: {
       type: SchedulableTriggerInputTypes.DATE,
       date: due,
-      channelId: Platform.OS === 'android' ? CHANNEL_ID : undefined,
+      channelId: Platform.OS === 'android' ? (audible ? CHANNEL_ID : CHANNEL_ID + '-quiet') : undefined,
     },
   });
 }

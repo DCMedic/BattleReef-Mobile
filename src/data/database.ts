@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-const DATABASE_VERSION = 10;
+const DATABASE_VERSION = 11;
 
 async function hasColumn(db: SQLiteDatabase, table: string, column: string) {
   const rows = await db.getAllAsync<{ name: string }>(`PRAGMA table_info(${table})`);
@@ -195,6 +195,11 @@ async function applyMigrations(db: SQLiteDatabase, currentVersion: number) {
     await addColumnIfMissing(db, 'maintenance_tasks', 'notification_id', 'TEXT');
     await addColumnIfMissing(db, 'maintenance_tasks', 'parent_task_id', 'TEXT');
     await db.execAsync('CREATE INDEX IF NOT EXISTS idx_tasks_parent ON maintenance_tasks(parent_task_id, created_at DESC);');
+  }
+
+  if (currentVersion < 11) {
+    await addColumnIfMissing(db, 'maintenance_tasks', 'sound', 'INTEGER NOT NULL DEFAULT 0 CHECK (sound IN (0, 1))');
+    await db.execAsync('CREATE INDEX IF NOT EXISTS idx_chart_history ON parameter_readings(aquarium_id, parameter, recorded_at)');
   }
 
   const foreignKeyViolations = await db.getAllAsync('PRAGMA foreign_key_check');

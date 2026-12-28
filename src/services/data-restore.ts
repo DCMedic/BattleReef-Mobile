@@ -84,6 +84,7 @@ export function parseAndValidateBackup(raw: string): BattleReefBackup {
         !Number.isFinite(row.min) || !Number.isFinite(row.max) || row.min > row.max)) throw new Error('Invalid target range.');
       if (key === 'tasks') {
         if (value.schemaVersion === 1 && row.recurrence === undefined) row.recurrence = 'none';
+        if (row.sound !== undefined && typeof row.sound !== 'boolean') throw new Error('Invalid reminder sound.');
         if (!taskRecurrences.some((item) => item === row.recurrence) ||
           (row.dueAt === null ? row.recurrence !== 'none' : !isString(row.dueAt) || Number.isNaN(Date.parse(row.dueAt)))) {
           throw new Error('Invalid task schedule.');
@@ -219,10 +220,10 @@ export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup
     for (const task of source.tasks) {
       await db.runAsync(
         `INSERT INTO maintenance_tasks
-          (id, aquarium_id, title, due_at, completed_at, created_at, recurrence, notification_id, parent_task_id)
-          VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?)`,
+          (id, aquarium_id, title, due_at, completed_at, created_at, recurrence, notification_id, parent_task_id, sound)
+          VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
         taskIds.get(task.id)!, aquariumId, task.title, task.dueAt, task.completedAt, task.createdAt, task.recurrence,
-        task.parentTaskId ? taskIds.get(task.parentTaskId) ?? null : null,
+        task.parentTaskId ? taskIds.get(task.parentTaskId) ?? null : null, task.sound ? 1 : 0,
       );
     }
 

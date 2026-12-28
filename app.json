@@ -10,14 +10,17 @@
     },
     "version": "0.9.1",
     "orientation": "default",
-    "icon": "./assets/brand/app-icon.png",
+    "icon": "./assets/brand/tile-light.png",
     "scheme": "battlereef",
     "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/brand/app-icon.png",
+      "icon": {
+        "light": "./assets/brand/tile-light.png",
+        "dark": "./assets/brand/tile-dark.png"
+      },
       "bundleIdentifier": "com.battlereef.mobile",
       "supportsTablet": true,
-      "buildNumber": "2",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -30,13 +33,12 @@
     "android": {
       "package": "com.battlereef.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#061522",
+        "backgroundColor": "#EFFAFF",
         "foregroundImage": "./assets/brand/adaptive-foreground.png",
-        "backgroundImage": "./assets/brand/adaptive-background.png",
         "monochromeImage": "./assets/brand/adaptive-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 2,
+      "versionCode": 3,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -46,7 +48,7 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/brand/app-icon.png"
+      "favicon": "./assets/brand/tile-light.png"
     },
     "plugins": [
       "expo-router",

@@ -35,7 +35,7 @@ import { validateAquarium, validateReading } from '@/domain/validation';
 
 type AquariumRow = { id: string; name: string; type: string; volume_gallons: number; created_at: string };
 type ReadingRow = { id: string; aquarium_id: string; parameter: string; value: number; unit: string; recorded_at: string; note: string | null; source: string; confidence: number | null; confirmed_at: string | null };
-type TaskRow = { id: string; aquarium_id: string; title: string; due_at: string | null; completed_at: string | null; created_at: string; recurrence: string; notification_id: string | null; parent_task_id: string | null };
+type TaskRow = { sound: number; id: string; aquarium_id: string; title: string; due_at: string | null; completed_at: string | null; created_at: string; recurrence: string; notification_id: string | null; parent_task_id: string | null };
 type TargetRow = { aquarium_id: string; parameter: string; min_value: number; max_value: number; updated_at: string };
 type HusbandryRow = { id: string; aquarium_id: string; kind: string; occurred_at: string; amount: number | null; unit: string | null; subject: string | null; note: string | null; created_at: string };
 type LivestockRow = { id: string; aquarium_id: string; name: string; species: string | null; kind: string; quantity: number; status: string; acquired_at: string | null; note: string | null; created_at: string };
@@ -76,6 +76,7 @@ function mapTask(row: TaskRow): MaintenanceTask {
     createdAt: row.created_at,
     recurrence: row.recurrence as TaskRecurrence,
     notificationId: row.notification_id,
+    sound: row.sound === 1,
     parentTaskId: row.parent_task_id,
   };
 }
@@ -170,15 +171,16 @@ export async function createTask(db: SQLiteDatabase, aquariumId: string, input: 
     completedAt: null,
     createdAt: new Date().toISOString(),
     recurrence: input.recurrence,
+    sound: input.sound === true,
     notificationId: null,
     parentTaskId: null,
   };
   await db.runAsync(
     `INSERT INTO maintenance_tasks
-      (id, aquarium_id, title, due_at, completed_at, created_at, recurrence, notification_id, parent_task_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      (id, aquarium_id, title, due_at, completed_at, created_at, recurrence, notification_id, parent_task_id, sound)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     task.id, task.aquariumId, task.title, task.dueAt, task.completedAt, task.createdAt,
-    task.recurrence, task.notificationId, task.parentTaskId,
+    task.recurrence, task.notificationId, task.parentTaskId, task.sound ? 1 : 0,
   );
   return task;
 }
@@ -208,15 +210,16 @@ export async function completeTask(db: SQLiteDatabase, task: MaintenanceTask, ne
         completedAt: null,
         createdAt: completedAt,
         recurrence: task.recurrence,
+        sound: task.sound === true,
         notificationId: null,
         parentTaskId: task.parentTaskId ?? task.id,
       };
       await db.runAsync(
         `INSERT INTO maintenance_tasks
-          (id, aquarium_id, title, due_at, completed_at, created_at, recurrence, notification_id, parent_task_id)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          (id, aquarium_id, title, due_at, completed_at, created_at, recurrence, notification_id, parent_task_id, sound)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         nextTask.id, nextTask.aquariumId, nextTask.title, nextTask.dueAt, nextTask.completedAt,
-        nextTask.createdAt, nextTask.recurrence, nextTask.notificationId, nextTask.parentTaskId,
+        nextTask.createdAt, nextTask.recurrence, nextTask.notificationId, nextTask.parentTaskId, nextTask.sound ? 1 : 0,
       );
     }
   });
@@ -571,4 +574,18 @@ export async function updatePhotoMediaState(
   mediaState: PhotoRecord['mediaState'],
 ) {
   await db.runAsync('UPDATE photo_records SET media_state = ? WHERE id = ?', mediaState, photoId);
+}
+
+export async function chartReadings(db: SQLiteDatabase, id: string, metric: ParameterKey | 'stability', start: number, end: number) {
+  // Stability needs the last known values before the selected window.
+  const rows = metric === 'stability'
+    ? await db.getAllAsync<ReadingRow>(
+        'SELECT * FROM parameter_readings WHERE aquarium_id = ? AND julianday(recorded_at) < julianday(?) ORDER BY julianday(recorded_at), id',
+        id, new Date(end).toISOString())
+    : await db.getAllAsync<ReadingRow>(
+        `SELECT * FROM parameter_readings WHERE aquarium_id = ? AND parameter = ?
+         AND julianday(recorded_at) >= julianday(?) AND julianday(recorded_at) < julianday(?)
+         ORDER BY julianday(recorded_at), id`,
+        id, metric, new Date(start).toISOString(), new Date(end).toISOString());
+  return rows.map(mapReading);
 }

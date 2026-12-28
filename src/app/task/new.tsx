@@ -17,19 +17,23 @@ export default function NewTaskScreen() {
   const [recurrence, setRecurrence] = useState<TaskRecurrence>('none');
   const [error, setError] = useState('');
 
-  const parsedDue = dueDate.trim() ? new Date(`${dueDate.trim()}T12:00:00`) : null;
+  const [time, setTime] = useState('12:00');
+  const [sound, setSound] = useState(false);
+  const timeValid = /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+  const parsedDue = dueDate.trim() ? new Date(`${dueDate.trim()}T${timeValid ? time : '12:00'}:00`) : null;
   const dueValid = !parsedDue || (
     /^\d{4}-\d{2}-\d{2}$/.test(dueDate.trim()) &&
+    parsedDue.getMonth() + 1 === Number(dueDate.trim().slice(5, 7)) &&
     parsedDue.getDate() === Number(dueDate.trim().slice(-2))
   );
-  const valid = Boolean(selectedAquarium) && title.trim().length >= 2 && dueValid && (recurrence === 'none' || Boolean(parsedDue));
+  const valid = Boolean(selectedAquarium) && title.trim().length >= 2 && dueValid && (!parsedDue || timeValid) && (recurrence === 'none' || Boolean(parsedDue));
 
   async function save() {
     if (!valid || saving) return;
     setSaving(true);
     setError('');
     try {
-      await addTask({ title, dueAt: parsedDue?.toISOString() ?? null, recurrence });
+      await addTask({ title, dueAt: parsedDue?.toISOString() ?? null, recurrence, sound: Boolean(parsedDue) && sound });
       router.back();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not save the task.');
@@ -59,6 +63,19 @@ export default function NewTaskScreen() {
       />
       {!dueValid ? <Text accessibilityRole="alert" style={styles.error}>Enter a valid date in YYYY-MM-DD format.</Text> : null}
 
+      {parsedDue && dueValid ? (
+        <>
+          <Field label="Reminder time" hint="Local time, 24-hour format (HH:MM)" value={time}
+            maxLength={5} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
+          {!timeValid ? <Text accessibilityRole="alert" style={styles.error}>Enter a time from 00:00 to 23:59.</Text> :
+            parsedDue.getTime() <= Date.now() ? <Text style={styles.hint}>This time has passed. No reminder will fire.</Text> : null}
+          <Pressable accessibilityRole="switch" accessibilityState={{ checked: sound }}
+            style={[styles.chip, { minHeight: 48, justifyContent: 'center' }, sound && styles.active]}
+            onPress={() => setSound(!sound)}>
+            <Text style={styles.label}>Reminder sound · {sound ? 'Default' : 'Silent'}</Text>
+          </Pressable>
+        </>
+      ) : null}
       <Text style={styles.label}>Repeat</Text>
       <View style={styles.chips}>
         {taskRecurrences.map((item) => (

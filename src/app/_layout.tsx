@@ -68,8 +68,8 @@ export default function RootLayout() {
         <ThemeProvider value={battleReefTheme}>
           <StatusBar style="light" />
           <NotificationNavigation />
-          <Stack screenOptions={{ contentStyle: { backgroundColor: '#061522' }, headerStyle: { backgroundColor: '#0B2234' }, headerTintColor: '#F3FAFD', headerShadowVisible: false }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack screenOptions={{ contentStyle: { backgroundColor: '#061522' }, headerStyle: { backgroundColor: '#0B2234' }, headerTintColor: '#F3FAFD', headerShadowVisible: false, headerBackButtonDisplayMode: 'minimal' }}>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Back' }} />
             <Stack.Screen name="aquarium/new" options={{ title: 'Add aquarium', presentation: 'modal' }} />
             <Stack.Screen name="reading/new" options={{ title: 'Log water test', presentation: 'modal' }} />
             <Stack.Screen name="task/new" options={{ title: 'Add task', presentation: 'modal' }} />
