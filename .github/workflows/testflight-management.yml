@@ -1,0 +1,39 @@
+name: TestFlight internal access
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Check membership or restore the designated tester to BattleReef Internal
+        type: choice
+        options: [inspect, restore]
+        required: true
+        default: inspect
+permissions:
+  contents: read
+concurrency:
+  group: testflight-management
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'DCMedic/BattleReef-Mobile' && github.ref == 'refs/heads/main' && github.actor == 'DCMedic' && github.triggering_actor == 'DCMedic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: testflight-management
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/testflight
+      - run: node --test .github/testflight/access.test.cjs
+      - name: Verify current main and check TestFlight
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ inputs.operation }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_TESTER_EMAIL: ${{ secrets.ASC_TESTER_EMAIL }}
+        run: |
+          set -eu
+          test "$(gh api repos/DCMedic/BattleReef-Mobile/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          node .github/testflight/access.cjs
