@@ -35,6 +35,7 @@ import {
   recordEquipmentService as persistEquipmentService,
 } from '@/data/repository';
 import { cancelTaskReminder, nextRecurringDue, scheduleTaskReminder } from '@/services/task-reminders';
+import { deleteAquariumRecords } from '@/data/delete-aquarium';
 import { restoreBackup } from '@/services/data-restore';
 import type { AquariumExportData, BattleReefBackup } from '@/services/data-export';
 import type {
@@ -72,6 +73,7 @@ type AppDataValue = {
   inventoryEvents: InventoryEvent[];
   targetOverrides: TargetOverride[];
   photos: PhotoRecord[];
+  deleteAquarium: (id: string) => Promise<void>;
   selectAquarium: (aquariumId: string) => Promise<void>;
   addAquarium: (input: NewAquarium) => Promise<void>;
   addReading: (input: NewReading) => Promise<void>;
@@ -169,6 +171,25 @@ export function AppDataProvider({ children }: PropsWithChildren) {
 
     await loadDetails(aquariumId, true);
   }, [aquariums, loadDetails, selectedAquariumId]);
+
+  const deleteAquarium = useCallback(async (id: string) => {
+    if (loading || id !== selectedAquariumId) throw new Error('Selection changed.');
+    setLoading(true);
+    try {
+      const { deleteAquariumImage } = await import('@/services/media-storage');
+      const { reminders, images } = await deleteAquariumRecords(db, id);
+      setSelectedAquariumId(null);
+      setAquariums([]);
+      await loadDetails(null);
+      await Promise.allSettled([
+        ...reminders.map(row => cancelTaskReminder(row.notification_id)),
+        ...images.map(row => deleteAquariumImage(row.uri, row.storage_key)),
+      ]);
+      await bootstrap();
+    } finally {
+      setLoading(false);
+    }
+  }, [bootstrap, db, loadDetails, loading, selectedAquariumId]);
 
   const addAquarium = useCallback(async (input: NewAquarium) => {
     const aquarium = await insertAquarium(db, input);
@@ -339,10 +360,10 @@ export function AppDataProvider({ children }: PropsWithChildren) {
 
   const value = useMemo<AppDataValue>(() => ({
     loading, dataError, aquariums, selectedAquarium, readings, tasks, husbandryEvents, livestock, equipment, inventoryEvents, targetOverrides, photos,
-    selectAquarium, addAquarium, addReading, addTask, addHusbandryEvent, addLivestock, addEquipment, setLivestockStatus, setEquipmentStatus, addEquipmentService, addPhoto, markPhotoMissing, toggleTask, saveTargetOverride, resetTargetOverride, restoreBackupArchive, getSelectedAquariumExportData,
+    selectAquarium, deleteAquarium, addAquarium, addReading, addTask, addHusbandryEvent, addLivestock, addEquipment, setLivestockStatus, setEquipmentStatus, addEquipmentService, addPhoto, markPhotoMissing, toggleTask, saveTargetOverride, resetTargetOverride, restoreBackupArchive, getSelectedAquariumExportData,
   }), [
     loading, dataError, aquariums, selectedAquarium, readings, tasks, husbandryEvents, livestock, equipment, inventoryEvents, targetOverrides, photos,
-    selectAquarium, addAquarium, addReading, addTask, addHusbandryEvent, addLivestock, addEquipment, setLivestockStatus, setEquipmentStatus, addEquipmentService, addPhoto, markPhotoMissing, toggleTask, saveTargetOverride, resetTargetOverride, restoreBackupArchive, getSelectedAquariumExportData,
+    selectAquarium, deleteAquarium, addAquarium, addReading, addTask, addHusbandryEvent, addLivestock, addEquipment, setLivestockStatus, setEquipmentStatus, addEquipmentService, addPhoto, markPhotoMissing, toggleTask, saveTargetOverride, resetTargetOverride, restoreBackupArchive, getSelectedAquariumExportData,
   ]);
 
   return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;
