@@ -1,0 +1,10 @@
+name: BattleReef 0.9.1 (3) internal TestFlight
+jobs:
+  internal_testflight:
+    type: testflight
+    params:
+      build_id: aac9e750-4cf2-482b-94e0-2f0471014cbd
+      profile: internalBuild3
+      internal_groups:
+        - BattleReef Internal
+      submit_beta_review: false
