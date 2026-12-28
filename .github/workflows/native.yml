@@ -35,6 +35,8 @@ jobs:
         with:
           node-version: 24.x
           cache: npm
+      - name: Require clean dependency audits
+        run: npm run security:audit
       - uses: actions/setup-java@v4
         if: runner.os == 'Linux'
         with:

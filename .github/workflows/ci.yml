@@ -1,20 +1,38 @@
 name: CI
 
 on:
+  schedule:
+    - cron: '23 12 * * 1'
+  workflow_dispatch:
   pull_request:
   push:
     branches:
       - main
+      - 'beta/0.9.2-build-4-internal'
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - run: npm run security:audit
+
   mobile-quality:
+    if: github.event_name != 'schedule'
     name: Mobile quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -22,6 +40,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -49,7 +69,7 @@ jobs:
 
       - name: Check dependencies and SQLite regression suite
         run: |
-          npm audit --audit-level=high
+          npm audit --audit-level=info --include=dev
           npm test
 
       - name: Test navigation, offline use, exports and restore
@@ -80,7 +100,7 @@ jobs:
           npm run tv:prepare
           cd .tv-build
           npm ci
-          npm audit --audit-level=high
+          npm audit --audit-level=info --include=dev
           npx expo prebuild --no-install --clean
           grep -q 'SDKROOT = appletvos' ios/*.xcodeproj/project.pbxproj
           grep -q LEANBACK_LAUNCHER android/app/src/main/AndroidManifest.xml
