@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Brand } from '@/constants/theme';
 import { reviewed, type Profile } from '@/data/catalog';
-import { photos } from '@/data/reference-photos';
+import { viewsFor } from '@/data/reference-photos';
 
 function Source({ url, label }: { url: string; label: string }) {
   return <Pressable accessibilityRole="link" accessibilityHint="Opens an external website"
@@ -13,18 +14,28 @@ function Source({ url, label }: { url: string; label: string }) {
 }
 
 export function ReferenceProfile({ item }: { item: Profile }) {
+  return <ProfileDetails key={item.name} item={item} />;
+}
+
+function ProfileDetails({ item }: { item: Profile }) {
+  const [view, setView] = useState(0);
   const care = item.category === 'livestock' ? item.care : undefined;
-  const photo = item.category === 'livestock' ? photos[item.species] : undefined;
+  const views = item.category === 'livestock' ? viewsFor(item.species) : [];
+  const photo = views[view];
   const equipmentLabel = item.source.startsWith('https://www.bulkreefsupply.com/')
     ? 'Retailer specifications' : 'Manufacturer specifications';
   const domain = item.source.split('/')[2].replace(/^www\./, '');
   return <View style={styles.card}>
     {photo && <>
+      {views.length > 1 && <Pressable accessibilityRole="button" style={styles.link}
+        onPress={() => setView(index => (index + 1) % views.length)}>
+        <Text style={styles.anchor}>Next photo · {view + 1} of {views.length}</Text>
+      </Pressable>}
       <View style={{ width: '100%', aspectRatio: photo.ratio }}>
         <Image source={photo.image} accessible accessibilityLabel={(item.category === 'livestock' ? item.species : item.name) + ' reference photograph'}
         resizeMode="contain" style={{ width: '100%', height: '100%', borderRadius: 12 }} />
       </View>
-      <Text style={styles.small}>Species photo by {photo.author} · Wikimedia Commons</Text>
+      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · Wikimedia Commons</Text>
     </>}
     <Text accessibilityRole="header" style={styles.heading}>
       {item.category === 'equipment' ? equipmentLabel : care?.scope ?? 'Identification'}

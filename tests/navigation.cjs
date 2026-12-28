@@ -204,6 +204,24 @@ const { chromium } = require('playwright');
     await p.getByText(/WoRMS accepted name · Ctenoides scaber/).first().waitFor();
     await show('chart-library-worms');
     await click('Hide profile');
+    await fish.fill('Amphiprion frenatus');
+    await wait('Tomato Clownfish');
+    await click('View profile');
+    await wait('Species photo by Lonnie Huffman · Wikimedia Commons');
+    await click('Next photo · 1 of 2');
+    await wait('Species photo by Brian Gratwicke · Wikimedia Commons');
+    await wait('CC BY 2.0 ↗');
+    await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500 && img.naturalHeight === 356));
+    for (const [width, height] of [[320,568],[390,844],[768,1024],[844,390],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText('Next photo · 2 of 2',{exact:true}).evaluate(el => el.scrollIntoView({block:'start'}));
+      await show('chart-library-gallery-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.setViewportSize({width:390,height:844});
+    await click('Next photo · 2 of 2');
+    await wait('Species photo by Lonnie Huffman · Wikimedia Commons');
+    await click('Hide profile');
     await fish.fill('Achilles Tang');
     await wait('Achilles Tang');
     await click('View profile');

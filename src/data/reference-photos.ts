@@ -2511,4 +2511,2515 @@ export const photos: Partial<Record<string, Credit>> = {
     title: "Xiphophorus_montezumae_-_AquaPorteDoree_07.JPG", author: "Cedricguppy - Loury Cédric",
     license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
   },
+  'Blyxa japonica': {
+    image: require('../../assets/reference/blyxa-japonica-view-1.jpg'), ratio: 500/375,
+    title: "Blyxa_japonica_212748649.jpg", author: "何小花",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Asterophysus batrachus': {
+    image: require('../../assets/reference/asterophysus-batrachus-view-1.jpg'), ratio: 500/375,
+    title: "バトラクスキャット_Asterophysus_batrachus.jpg", author: "Jony Cooper",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Calcinus laevimanus': {
+    image: require('../../assets/reference/calcinus-laevimanus-view-1.jpg'), ratio: 500/333,
+    title: "2_Calcinus_laevimanus.jpg", author: "User:Haplochromis",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Channallabes apus': {
+    image: require('../../assets/reference/channallabes-apus-view-1.jpg'), ratio: 500/223,
+    title: "Channallabes_apus.jpg", author: "Frank M. Greco",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Hippocampus zosterae': {
+    image: require('../../assets/reference/hippocampus-zosterae-view-1.jpg'), ratio: 500/465,
+    title: "Hippocampus_zosterae_1.jpg", author: "Will Thomas",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Neolamprologus brichardi': {
+    image: require('../../assets/reference/neolamprologus-brichardi-view-1.jpg'), ratio: 500/305,
+    title: "Neolamprologus_brichardi_young.jpg", author: "Przemysław Malkowski",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthochromis polyacanthus': {
+    image: require('../../assets/reference/acanthochromis-polyacanthus-view-1.jpg'), ratio: 500/333,
+    title: "Acanthochromis_polyacanthus.jpg", author: "Nikita",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Amblyeleotris aurora': {
+    image: require('../../assets/reference/amblyeleotris-aurora-view-1.jpg'), ratio: 500/371,
+    title: "Amblyeleotris_aurora_Maldives.JPG", author: "Julien Bidet for MDC Seamarc",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Actinia fragacea': {
+    image: require('../../assets/reference/actinia-fragacea-view-1.jpg'), ratio: 500/333,
+    title: "Actinia_fragacea_(Strawberry_Anemone).JPG", author: "MichaelMaggs",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hypselodoris reidi': {
+    image: require('../../assets/reference/hypselodoris-reidi-view-1.jpg'), ratio: 500/375,
+    title: "Hypselodoris_reidi.jpg", author: "Chad Ordelheide",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Ancylomenes venustus': {
+    image: require('../../assets/reference/ancylomenes-venustus-view-1.jpg'), ratio: 500/300,
+    title: "Partner_Shrimp_(Ancylomenes_venustus)_(6087837593).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Aplysia argus': {
+    image: require('../../assets/reference/aplysia-argus-view-1.jpg'), ratio: 500/357,
+    title: "Aplysia_argus_Réunion_2.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Aplysia juanina': {
+    image: require('../../assets/reference/aplysia-juanina-view-1.jpg'), ratio: 500/364,
+    title: "Aplysia_juanina_001.jpg", author: "Natural History Museum of Denmark",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Aplysia sowerbyi': {
+    image: require('../../assets/reference/aplysia-sowerbyi-view-1.jpg'), ratio: 500/360,
+    title: "Aplysia_sowerbyi_001.jpg", author: "Atlas of Living Australia",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Aurelia aurita': {
+    image: require('../../assets/reference/aurelia-aurita-view-1.jpg'), ratio: 500/333,
+    title: "Aurelia_aurita_(Cnidaria)_Luc_Viatour.jpg", author: "Luc Viatour",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Auchenoglanis occidentalis': {
+    image: require('../../assets/reference/auchenoglanis-occidentalis-view-1.jpg'), ratio: 500/375,
+    title: "Auchenoglanis_occidentalis_01_by_Line1.JPG", author: "Liné1",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Bothus lunatus': {
+    image: require('../../assets/reference/bothus-lunatus-view-1.jpg'), ratio: 500/375,
+    title: "Bothus_lunatus-StCroix.jpg", author: "Jaro Nemčok",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Apistogramma agassizii': {
+    image: require('../../assets/reference/apistogramma-agassizii-view-1.jpg'), ratio: 500/375,
+    title: "Apistogramma_agassizii_in_aquarium.jpg", author: "Cisamarc",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Chaetodon capistratus': {
+    image: require('../../assets/reference/chaetodon-capistratus-view-1.jpg'), ratio: 500/375,
+    title: "Chaetodon_capistratus_319310803.jpg", author: "Dan Schofield",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Channa gachua': {
+    image: require('../../assets/reference/channa-gachua-view-1.jpg'), ratio: 500/346,
+    title: "Channa_gachua_TH203_-_W004.jpg", author: "Acapella",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Centropyge aurantonotus': {
+    image: require('../../assets/reference/centropyge-aurantonotus-view-1.jpg'), ratio: 500/335,
+    title: "Centropyge_aurantonotus.jpg", author: "© Citron",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Centropyge loricula': {
+    image: require('../../assets/reference/centropyge-loricula-view-1.jpg'), ratio: 500/333,
+    title: "Flame_angelfish_(Centropyge_loricula).jpg", author: "Andreas März from Darmstadt, Germany",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chaetodon paucifasciatus': {
+    image: require('../../assets/reference/chaetodon-paucifasciatus-view-1.jpg'), ratio: 500/375,
+    title: "Bep_chaetodon_paucifasciatus.jpg", author: "Bernard E. Picton BernardP",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chaetodon ephippium': {
+    image: require('../../assets/reference/chaetodon-ephippium-view-1.jpg'), ratio: 500/378,
+    title: "Chaetodon_ephippium_PLW_edit.jpg", author: "Leonard Low from Australia",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chaetodon rafflesii': {
+    image: require('../../assets/reference/chaetodon-rafflesii-view-1.jpg'), ratio: 500/375,
+    title: "Bep_chaetodon_rafflesii.jpg", author: "Bernard E. Picton BernardP",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cephalopholis argus': {
+    image: require('../../assets/reference/cephalopholis-argus-view-1.jpg'), ratio: 500/375,
+    title: "Cephalopholis_argus,_Maldives.jpg", author: "Mmancq",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Centropyge heraldi': {
+    image: require('../../assets/reference/centropyge-heraldi-view-1.jpg'), ratio: 500/334,
+    title: "Centropyge_heraldi_Philippines.jpg", author: "seastung",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cantherhines dumerilii': {
+    image: require('../../assets/reference/cantherhines-dumerilii-view-1.jpg'), ratio: 500/375,
+    title: "Barred_Filefish_‘ō’ili_Cantherhines_dumerilii_2.jpg", author: "HockeyholicAZ",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chaetodontoplus melanosoma': {
+    image: require('../../assets/reference/chaetodontoplus-melanosoma-view-1.jpg'), ratio: 500/438,
+    title: "Chaetodontoplus_melanosoma,_Kobe.jpg", author: "opencage",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Chaetodontoplus septentrionalis': {
+    image: require('../../assets/reference/chaetodontoplus-septentrionalis-view-1.jpg'), ratio: 500/281,
+    title: "Bluestriped_angelfish_Chaetodontoplus_septentrionalis_Side_1883px.jpg", author: "Photo by and (C)2007 Derek Ramsey ( Ram-Man )",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Acropora verweyi': {
+    image: require('../../assets/reference/acropora-verweyi-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_verweyi,_coralitos_2.JPG", author: "Paul Muir",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Chromis retrofasciata': {
+    image: require('../../assets/reference/chromis-retrofasciata-view-1.jpg'), ratio: 500/375,
+    title: "Blackbar_chromis_(Chromis_retrofasciata).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chrysiptera galba': {
+    image: require('../../assets/reference/chrysiptera-galba-view-1.jpg'), ratio: 500/375,
+    title: "Chrysiptera_galba_-_Geoff_Shuetrim_-_13222422.jpeg", author: "Geoff Shuetrim",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Chrysiptera rex': {
+    image: require('../../assets/reference/chrysiptera-rex-view-1.jpg'), ratio: 500/375,
+    title: "King_demoiselle_(Chrysiptera_rex)_(36830120810).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Cheilinus lunulatus': {
+    image: require('../../assets/reference/cheilinus-lunulatus-view-1.jpg'), ratio: 500/302,
+    title: "Перистохвостый_хейлин._Cheilinus_lunulatus.Broomtail_Wrasse_DSCF8237WI.jpg", author: "Kora27",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cyphotilapia frontosa': {
+    image: require('../../assets/reference/cyphotilapia-frontosa-view-1.jpg'), ratio: 500/351,
+    title: "Cyphotilapia_frontosa_-_Tanganjika-Beulenkopf.jpg", author: "5snake5",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Dascyllus aruanus': {
+    image: require('../../assets/reference/dascyllus-aruanus-view-1.jpg'), ratio: 500/375,
+    title: "Humbug_dascyllus_(Dascyllus_aruanus)_(48652156722).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Crinum thaianum': {
+    image: require('../../assets/reference/crinum-thaianum-view-1.jpg'), ratio: 500/333,
+    title: "Crinum_thaianum_in_Thailand.jpg", author: "Ito Y, Barfod A",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cryptocoryne wendtii': {
+    image: require('../../assets/reference/cryptocoryne-wendtii-view-1.jpg'), ratio: 500/332,
+    title: "Cryptocoryne_wendtii.JPG", author: "Haplochromis",
+    license: 'CC BY 2.5', terms: 'https://creativecommons.org/licenses/by/2.5',
+  },
+  'Dascyllus albisella': {
+    image: require('../../assets/reference/dascyllus-albisella-view-1.jpg'), ratio: 500/500,
+    title: "Dascyllus_albisella_2.jpg", author: "Danbirchall at English Wikipedia",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Dascyllus reticulatus': {
+    image: require('../../assets/reference/dascyllus-reticulatus-view-1.jpg'), ratio: 500/375,
+    title: "Dascyllus_reticulatus_(Reticulated_dascyllus).jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Dascyllus flavicaudus': {
+    image: require('../../assets/reference/dascyllus-flavicaudus-view-1.jpg'), ratio: 500/376,
+    title: "Pomacentridae_-_Dascyllus_flavicaudus.JPG", author: "Hectonichus",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Coryphopterus glaucofraenum': {
+    image: require('../../assets/reference/coryphopterus-glaucofraenum-view-1.jpg'), ratio: 500/745,
+    title: "Coryphopterus_glaucofraenum.jpg", author: "LASZLO ILYES (laszlo-photo) from Cleveland, Ohio, USA",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Ctenolucius hujeta': {
+    image: require('../../assets/reference/ctenolucius-hujeta-view-1.jpg'), ratio: 500/250,
+    title: "Amerikanischer_Hechtsalmler_Ctenolucius_hujeta_Tierpark_Hellabrunn-1.jpg", author: "Rufus46",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Cerithium rostratum': {
+    image: require('../../assets/reference/cerithium-rostratum-view-1.jpg'), ratio: 500/368,
+    title: "Cerithium_rostratum_(de_nuit).jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Etheostoma caeruleum': {
+    image: require('../../assets/reference/etheostoma-caeruleum-view-1.jpg'), ratio: 500/311,
+    title: "Rainbow_Darter-Etheostoma_caeruleum,_Grannis_Creek_WMA,_IA.jpg", author: "Dhester88",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Egeria densa': {
+    image: require('../../assets/reference/egeria-densa-view-1.jpg'), ratio: 500/333,
+    title: "Egeria_densa_iceland.JPG", author: "Lara Gudmundsdottir",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Eleocharis acicularis': {
+    image: require('../../assets/reference/eleocharis-acicularis-view-1.jpg'), ratio: 500/375,
+    title: "Eleocharis_acicularis.jpeg", author: "Kristian Peters -- Fabelfroh 07:18, 1 July 2007 (UTC)",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Elacatinus puncticulatus': {
+    image: require('../../assets/reference/elacatinus-puncticulatus-view-1.jpg'), ratio: 500/281,
+    title: "Elacatinus_puncticulatus.JPG", author: "Cjarvis42",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Epicystis crucifer': {
+    image: require('../../assets/reference/epicystis-crucifer-view-1.jpg'), ratio: 500/375,
+    title: "Epicystis_crucifer_(Beaded_anemone).jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Ekemblemaria myersi': {
+    image: require('../../assets/reference/ekemblemaria-myersi-view-1.jpg'), ratio: 500/667,
+    title: "Ekemblemaria_myersi.jpg", author: "Uma Mezzanotte",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Euphyllia ancora': {
+    image: require('../../assets/reference/euphyllia-ancora-view-1.jpg'), ratio: 500/750,
+    title: "Coral_(Euphyllia_ancora),_Anilao,_Filipinas,_2023-08-22,_DD_292.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Eigenmannia virescens': {
+    image: require('../../assets/reference/eigenmannia-virescens-view-1.jpg'), ratio: 500/314,
+    title: "Eigenmannia_virescens_000.jpg", author: "Luis Ruiz Berti",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Dunckerocampus pessuliferus': {
+    image: require('../../assets/reference/dunckerocampus-pessuliferus-view-1.jpg'), ratio: 500/667,
+    title: "Dunckerocampus_pessuliferus.jpg", author: "Elias Levy",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Fissidens fontanus': {
+    image: require('../../assets/reference/fissidens-fontanus-view-1.jpg'), ratio: 500/375,
+    title: "Fissidens_fontanus_-_Turner_Brockman_-_423230342.jpeg", author: "Turner Brockman",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Heteractis magnifica': {
+    image: require('../../assets/reference/heteractis-magnifica-view-1.jpg'), ratio: 500/667,
+    title: "Amphiprion_perideraion_(Pink_anemonefish)_in_Heteractis_magnifica_(Magnificent_sea_anemone).jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Heteractis crispa': {
+    image: require('../../assets/reference/heteractis-crispa-view-1.jpg'), ratio: 500/500,
+    title: "Anémona_de_mar_(Heteractis_crispa),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-29,_DD_43.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Heliopora coerulea': {
+    image: require('../../assets/reference/heliopora-coerulea-view-1.jpg'), ratio: 500/375,
+    title: "Heliopora_coerulea_Maldives.jpg", author: "Frédéric Ducarme",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Gobioides broussonnetii': {
+    image: require('../../assets/reference/gobioides-broussonnetii-view-1.jpg'), ratio: 500/282,
+    title: "Gobioides_broussonnetii_-_Gobie_violet_-_Aqua_Porte_Dorée_13.JPG", author: "Cedricguppy - Loury Cédric",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Fromia monilis': {
+    image: require('../../assets/reference/fromia-monilis-view-1.jpg'), ratio: 500/375,
+    title: "Goniasteridae_-_Fromia_monilis.jpg", author: "Hectonichus",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Fromia milleporella': {
+    image: require('../../assets/reference/fromia-milleporella-view-1.jpg'), ratio: 500/376,
+    title: "Fromia_milleporella_Madhirivaadhoo.JPG", author: "Ahmed Abdul Rahman",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Helanthium tenellum': {
+    image: require('../../assets/reference/helanthium-tenellum-view-1.jpg'), ratio: 500/667,
+    title: "Helanthium_tenellum_iNat-438373304.jpg", author: "Fabrício Mil Homens Riella",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Fromia ghardaqana': {
+    image: require('../../assets/reference/fromia-ghardaqana-view-1.jpg'), ratio: 500/375,
+    title: "Fromia_ghardaqana2.jpg", author: "Fernando Herranz Martín",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Aplysia brasiliana': {
+    image: require('../../assets/reference/aplysia-brasiliana-view-1.jpg'), ratio: 500/245,
+    title: "Aplysia_brasiliana_(mottled_sea_hare)_(Sanibel_Island,_Florida,_USA)_3_(24530149092).jpg", author: "James St. John",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Actinia mediterranea': {
+    image: require('../../assets/reference/actinia-mediterranea-view-1.jpg'), ratio: 500/375,
+    title: "Actinia_mediterranea.jpg", author: "Frédéric Ducarme",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Labeo chrysophekadion': {
+    image: require('../../assets/reference/labeo-chrysophekadion-view-1.jpg'), ratio: 500/343,
+    title: "Black_Sharkminnow_(Labeo_chrysophekadion)_(8683050709).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Hypsoblennius exstochilus': {
+    image: require('../../assets/reference/hypsoblennius-exstochilus-view-1.jpg'), ratio: 500/375,
+    title: "Hypsoblennius_exstochilus.jpg", author: "Sue",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hydrocynus goliath': {
+    image: require('../../assets/reference/hydrocynus-goliath-view-1.jpg'), ratio: 500/282,
+    title: "Hydrocynus_goliath_-_Poisson-chien_-_Aqua_porte_Dorée_06.JPG", author: "Cedricguppy - Loury Cédric",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Lima scabra': {
+    image: require('../../assets/reference/lima-scabra-view-1.jpg'), ratio: 500/667,
+    title: "Lima_scabra.jpg", author: "Matthew Hoelscher",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Laetacara curviceps': {
+    image: require('../../assets/reference/laetacara-curviceps-view-1.jpg'), ratio: 500/333,
+    title: "Laetacara_Curviceps.jpg", author: "Dnoerholm",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Lythrypnus dalli': {
+    image: require('../../assets/reference/lythrypnus-dalli-view-1.jpg'), ratio: 500/291,
+    title: "Lythrypnus_dalli_pair.jpg", author: "Stan Shebs",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Ludwigia glandulosa': {
+    image: require('../../assets/reference/ludwigia-glandulosa-view-1.jpg'), ratio: 500/271,
+    title: "Ludwigia_glandulosa_(4830440340).jpg", author: "Andreea Filip",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Marsilea hirsuta': {
+    image: require('../../assets/reference/marsilea-hirsuta-view-1.jpg'), ratio: 500/357,
+    title: "Marsilea_hirsuta_kz01.jpg", author: "Krzysztof Ziarnek, Kenraiz",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Mycteroperca rosacea': {
+    image: require('../../assets/reference/mycteroperca-rosacea-view-1.jpg'), ratio: 500/333,
+    title: "Cabrilla_sardinera_(Mycteroperca_rosacea),_Cabo_Pulmo,_Baja_California,_México,_2024-12-19,_DD_39.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Meuschenia hippocrepis': {
+    image: require('../../assets/reference/meuschenia-hippocrepis-view-1.jpg'), ratio: 500/375,
+    title: "Meuschenia_hippocrepis_P1020936.JPG", author: "Peter Southwood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Mylossoma aureum': {
+    image: require('../../assets/reference/mylossoma-aureum-view-1.jpg'), ratio: 500/333,
+    title: "Mylossoma_aureum.jpg", author: "Clinton & Charles Robertson",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Nannostomus unifasciatus': {
+    image: require('../../assets/reference/nannostomus-unifasciatus-view-1.jpg'), ratio: 330/440,
+    title: "Nannostomus_unifasciatus.jpg", author: "Lochrian",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Marsilea minuta': {
+    image: require('../../assets/reference/marsilea-minuta-view-1.jpg'), ratio: 500/332,
+    title: "Marsilea_minuta_9090.jpg", author: "Vengolis",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Murdannia keisak': {
+    image: require('../../assets/reference/murdannia-keisak-view-1.jpg'), ratio: 500/889,
+    title: "Murdannia_keisak_155377473.jpg", author: "Erin Lalime",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Melanotaenia trifasciata': {
+    image: require('../../assets/reference/melanotaenia-trifasciata-view-1.jpg'), ratio: 500/295,
+    title: "Melanotaenia_trifasciata_2zz2.jpg", author: "LucasWhiteford6958",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Mayaca fluviatilis': {
+    image: require('../../assets/reference/mayaca-fluviatilis-view-1.jpg'), ratio: 500/375,
+    title: "Mayaca_fluviatilis_-_Turner_Brockman_-_768737200.jpeg", author: "Turner Brockman",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Micranthemum glomeratum': {
+    image: require('../../assets/reference/micranthemum-glomeratum-view-1.jpg'), ratio: 500/375,
+    title: "Micranthemum_glomeratum_-_Kevin_Faccenda_-_288104580.jpeg", author: "Kevin Faccenda",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Acropora subglabra': {
+    image: require('../../assets/reference/acropora-subglabra-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_subglabra_-_luluchouette_-_189819711.jpeg", author: "luluchouette",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Calcinus morgani': {
+    image: require('../../assets/reference/calcinus-morgani-view-1.jpg'), ratio: 500/384,
+    title: "Calcinus_morgani.JPG", author: "Philippe Boujon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Chromodoris mandapamensis': {
+    image: require('../../assets/reference/chromodoris-mandapamensis-view-1.jpg'), ratio: 500/300,
+    title: "Chromodoris_mandapamensis.jpg", author: "Chaloklum Diving",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Hypselodoris roo': {
+    image: require('../../assets/reference/hypselodoris-roo-view-1.jpg'), ratio: 500/334,
+    title: "B177490_Hypselodoris_roo.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Neolamprologus similis': {
+    image: require('../../assets/reference/neolamprologus-similis-view-1.jpg'), ratio: 500/545,
+    title: "Neolamprologus_similis.jpg", author: "Berzentei, Yvonne ( Turkans )",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Ostorhinchus nigrofasciatus': {
+    image: require('../../assets/reference/ostorhinchus-nigrofasciatus-view-1.jpg'), ratio: 500/333,
+    title: "Apogónido_(Ostorhinchus_nigrofasciatus),_Mauricio,_2025-09-23,_DD_59.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ophiocoma scolopendrina': {
+    image: require('../../assets/reference/ophiocoma-scolopendrina-view-1.jpg'), ratio: 500/374,
+    title: "Ophiocomidae_-_Ophiocoma_scolopendrina.jpg", author: "Hectonichus",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora polystoma': {
+    image: require('../../assets/reference/acropora-polystoma-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_polystoma_Maldives.JPG", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Aplysia oculifera': {
+    image: require('../../assets/reference/aplysia-oculifera-view-1.jpg'), ratio: 500/357,
+    title: "Aplysia_oculifera,_de_nuit.jpg", author: "Isabelle Preud'homme",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Platax orbicularis': {
+    image: require('../../assets/reference/platax-orbicularis-view-1.jpg'), ratio: 500/362,
+    title: "Pez_murciélago_orbicular_(Platax_orbicularis),_mar_Rojo,_Egipto,_2023-04-19,_DD_01.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pomacanthus imperator': {
+    image: require('../../assets/reference/pomacanthus-imperator-view-1.jpg'), ratio: 500/332,
+    title: "Emperor_Angelfish,_Western_form_-_Pomacanthus_imperator_1.jpg", author: "Francois Libert",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Paraluteres prionurus': {
+    image: require('../../assets/reference/paraluteres-prionurus-view-1.jpg'), ratio: 500/375,
+    title: "False_puffer_adult_male_(Paraluteres_prionurus)_(36899131702).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Pictichromis paccagnellae': {
+    image: require('../../assets/reference/pictichromis-paccagnellae-view-1.jpg'), ratio: 500/403,
+    title: "Pictichromis_paccagnellae.jpg", author: "Jenny (JennyHuang) from Taipei",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Platax pinnatus': {
+    image: require('../../assets/reference/platax-pinnatus-view-1.jpg'), ratio: 500/375,
+    title: "Platax_pinnatus03.jpg", author: "Liné1",
+    license: 'CC BY 2.5', terms: 'https://creativecommons.org/licenses/by/2.5',
+  },
+  'Parupeneus multifasciatus': {
+    image: require('../../assets/reference/parupeneus-multifasciatus-view-1.jpg'), ratio: 500/375,
+    title: "Manybar_goatfish_(Parupeneus_multifasciatus)_(42009792022).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Paracirrhites forsteri': {
+    image: require('../../assets/reference/paracirrhites-forsteri-view-1.jpg'), ratio: 500/300,
+    title: "Blackside_Hawkfish_(Paracirrhites_forsteri)_(6056321818).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Pomacentrus caeruleus': {
+    image: require('../../assets/reference/pomacentrus-caeruleus-view-1.jpg'), ratio: 500/384,
+    title: "Pomacentrus_caeruleus_Réunion_2.JPG", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Periclimenes brevicarpalis': {
+    image: require('../../assets/reference/periclimenes-brevicarpalis-view-1.jpg'), ratio: 500/333,
+    title: "Camarón_de_anémona_de_vidrio_(Periclimenes_brevicarpalis)_en_una_anémona_alfombra_de_Mertens_(Stichodactyla_mertensii),_Anilao,_Filipinas,_2023-08-22,_DD_228.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Phyllanthus fluitans': {
+    image: require('../../assets/reference/phyllanthus-fluitans-view-1.jpg'), ratio: 500/375,
+    title: "Phyllanthus_fluitans_2010-06-20_01.jpg", author: "Agnieszka Kwiecień, Nova",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pterois miles': {
+    image: require('../../assets/reference/pterois-miles-view-1.jpg'), ratio: 500/331,
+    title: "Pterois_miles_at_Alexandria_Aquarium_by_Hatem_Moushir_1.JPG", author: "Hatem Moushir",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pseudoplatystoma tigrinum': {
+    image: require('../../assets/reference/pseudoplatystoma-tigrinum-view-1.jpg'), ratio: 500/283,
+    title: "Pseudoplatystoma_tigrinum.jpg", author: "floato from Manchester",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Rasboroides vaterifloris': {
+    image: require('../../assets/reference/rasboroides-vaterifloris-view-1.jpg'), ratio: 500/337,
+    title: "Rasboroides_vaterifloris.jpg", author: "Rupert A. Collins",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Pseudochromis springeri': {
+    image: require('../../assets/reference/pseudochromis-springeri-view-1.jpg'), ratio: 500/333,
+    title: "Pseudochromis_springeri.JPG", author: "PilarMeca",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Pseudochromis flavivertex': {
+    image: require('../../assets/reference/pseudochromis-flavivertex-view-1.jpg'), ratio: 500/385,
+    title: "Pseudochromis_flavivertex.jpg", author: "Rob",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Pseudochromis cyanotaenia': {
+    image: require('../../assets/reference/pseudochromis-cyanotaenia-view-1.jpg'), ratio: 500/320,
+    title: "Pseudochromis_cyanotaenia_juvenile.jpg", author: "Rainer Kretzberg",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Ranunculus inundatus': {
+    image: require('../../assets/reference/ranunculus-inundatus-view-1.jpg'), ratio: 500/375,
+    title: "Ranunculus_inundatus_habit2_(17981491212).jpg", author: "Harry Rose from South West Rocks, Australia",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Ptereleotris heteroptera': {
+    image: require('../../assets/reference/ptereleotris-heteroptera-view-1.jpg'), ratio: 500/319,
+    title: "Blacktail_goby_Ptereleotris_heteroptera_(Bleeker,_1855).jpg", author: "User:OpenCage",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Rotala rotundifolia': {
+    image: require('../../assets/reference/rotala-rotundifolia-view-1.jpg'), ratio: 500/595,
+    title: "Rotala_rotundifolia.jpg", author: "Vinayaraj",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Stichodactyla haddoni': {
+    image: require('../../assets/reference/stichodactyla-haddoni-view-1.jpg'), ratio: 500/375,
+    title: "Stichodactyla_haddoni_01_by_Line1.JPG", author: "Liné1",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Stichodactyla gigantea': {
+    image: require('../../assets/reference/stichodactyla-gigantea-view-1.jpg'), ratio: 500/375,
+    title: "Stichodactyla_gigantea,_Amphiprion_percula.jpeg", author: "Anne Hoggett",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Riccardia chamedryfolia': {
+    image: require('../../assets/reference/riccardia-chamedryfolia-view-1.jpg'), ratio: 500/375,
+    title: "Riccardia_chamedryfolia.jpeg", author: "Kristian Peters ( Fabelfroh )",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Sphaeramia orbicularis': {
+    image: require('../../assets/reference/sphaeramia-orbicularis-view-1.jpg'), ratio: 500/333,
+    title: "Sphaeramia_orbicularis-Orbic_Cardinal.jpg", author: "Sushi Girl1995",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Stonogobiops yasha': {
+    image: require('../../assets/reference/stonogobiops-yasha-view-1.jpg'), ratio: 500/410,
+    title: "Stonogobiops_yasha-Yasha_Goby.jpg", author: "Sushi Girl1995",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Soleichthys heterorhinos': {
+    image: require('../../assets/reference/soleichthys-heterorhinos-view-1.jpg'), ratio: 500/372,
+    title: "Blue_Edged_Sole_-_Soleichthys_heterorhinos.jpg", author: "Bernd",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Stichopus chloronotus': {
+    image: require('../../assets/reference/stichopus-chloronotus-view-1.jpg'), ratio: 500/375,
+    title: "Stichopus_chloronotus_Réunion.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Salvinia minima': {
+    image: require('../../assets/reference/salvinia-minima-view-1.jpg'), ratio: 500/357,
+    title: "Salvinia_minima_kz04.jpg", author: "Krzysztof Ziarnek, Kenraiz",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Sagittaria subulata': {
+    image: require('../../assets/reference/sagittaria-subulata-view-1.jpg'), ratio: 500/333,
+    title: "Sagittaria_subulata_kz01.jpg", author: "Krzysztof Ziarnek, Kenraiz",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Stenopus pyrsonotus': {
+    image: require('../../assets/reference/stenopus-pyrsonotus-view-1.jpg'), ratio: 500/375,
+    title: "Stenopus_pyrsonotus_(MNHN-IU-2013-6919)_2.jpeg", author: "CORBARI & POUPIN",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Sphaerichthys vaillanti': {
+    image: require('../../assets/reference/sphaerichthys-vaillanti-view-1.jpg'), ratio: 500/375,
+    title: "Sphaerichthys_vaillanti_above_Java_moss.jpg", author: "Gouramii",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Amblyeleotris steinitzi': {
+    image: require('../../assets/reference/amblyeleotris-steinitzi-view-1.jpg'), ratio: 500/374,
+    title: "Amblyeleotris_steinitzi_(Steinitz's_Shrimpgoby).jpg", author: "Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Amphiprion polymnus': {
+    image: require('../../assets/reference/amphiprion-polymnus-view-1.jpg'), ratio: 500/327,
+    title: "Amphiprion_polymnus_in_Ko_Tao,_Thailand_1798.jpg", author: "Amada44",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Amblyeleotris randalli': {
+    image: require('../../assets/reference/amblyeleotris-randalli-view-1.jpg'), ratio: 500/375,
+    title: "Amblyeleotris_randalli.jpg", author: "Chika Watanabe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Acropora nana': {
+    image: require('../../assets/reference/acropora-nana-view-1.jpg'), ratio: 500/460,
+    title: "Acropora_nana,_Mer.JPG", author: "Kerryn Johns",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Atractosteus spatula': {
+    image: require('../../assets/reference/atractosteus-spatula-view-1.jpg'), ratio: 500/284,
+    title: "Atractosteus_spatula_(Alligatorhecht).jpg", author: "Cymothoa exigua",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Chaetodermis penicilligerus': {
+    image: require('../../assets/reference/chaetodermis-penicilligerus-view-1.jpg'), ratio: 500/375,
+    title: "Chaetodermis_penicilligerus.402_-_Aquarium_Finisterrae.jpg", author: "Fernando Losada Rodríguez",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cheilodipterus quinquelineatus': {
+    image: require('../../assets/reference/cheilodipterus-quinquelineatus-view-1.jpg'), ratio: 500/333,
+    title: "Apogónido_(Cheilodipterus_quinquelineatus),_mar_Rojo,_Egipto,_2023-04-17,_DD_150.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pomacentrus pavo': {
+    image: require('../../assets/reference/pomacentrus-pavo-view-1.jpg'), ratio: 500/375,
+    title: "Pomacentrus_pavo_-_Blue_damsel_fish_(11006847895).jpg", author: "dr.scott.mills",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Hypselodoris peasei': {
+    image: require('../../assets/reference/hypselodoris-peasei-view-1.jpg'), ratio: 500/334,
+    title: "Hypselodoris_peasei_459594820.jpg", author: "Robin White",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Hypselodoris skyleri': {
+    image: require('../../assets/reference/hypselodoris-skyleri-view-1.jpg'), ratio: 500/334,
+    title: "Hypselodoris_skyleri_333318304.jpg", author: "Georgina Jones",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Balistes vetula': {
+    image: require('../../assets/reference/balistes-vetula-view-1.jpg'), ratio: 500/333,
+    title: "Atlantic_coral_reef_exhibit_Baltimore_Aquarium_Balistes_vetula.jpg", author: "PlanespotterA320",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora vaughani': {
+    image: require('../../assets/reference/acropora-vaughani-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_vaughani,_Poruma_2.JPG", author: "Paul Muir",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Lysmata californica': {
+    image: require('../../assets/reference/lysmata-californica-view-1.jpg'), ratio: 500/587,
+    title: "Lysmata_californica_California_ScienCenter_9.jpg", author: "DarkNight0917",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Phyllidia ovata': {
+    image: require('../../assets/reference/phyllidia-ovata-view-1.jpg'), ratio: 500/820,
+    title: "Phyllidia_ovata_(Dorsal_view).jpg", author: "Heike Wägele, Lina Marie Raubold, Adelfia Papu, Nani Undap, Nathalie Yonow",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Galaxea fascicularis': {
+    image: require('../../assets/reference/galaxea-fascicularis-view-1.jpg'), ratio: 500/333,
+    title: "Coral_(Galaxea_fascicularis),_mar_Rojo,_Egipto,_2023-04-18,_DD_128.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora digitifera': {
+    image: require('../../assets/reference/acropora-digitifera-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_digitifera_Maldives_2.jpg", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora listeri': {
+    image: require('../../assets/reference/acropora-listeri-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_listeri_Maldives.JPG", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Phyllidia rueppelii': {
+    image: require('../../assets/reference/phyllidia-rueppelii-view-1.jpg'), ratio: 500/375,
+    title: "Phyllidia_rueppelii_Egypt.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Haliotis brazieri': {
+    image: require('../../assets/reference/haliotis-brazieri-view-1.jpg'), ratio: 500/375,
+    title: "Haliotis_brazieri.jpg", author: "Thomas Mesaglio",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Montipora aequituberculata': {
+    image: require('../../assets/reference/montipora-aequituberculata-view-1.jpg'), ratio: 500/375,
+    title: "Montipora_aequituberculata,_margen_colonia.jpeg", author: "Anne Hoggett",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Pocillopora meandrina': {
+    image: require('../../assets/reference/pocillopora-meandrina-view-1.jpg'), ratio: 500/375,
+    title: "Pocillopora_meandrina_with_a_resident_fish.jpg", author: "Brocken Inaglory",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hypselodoris kaname': {
+    image: require('../../assets/reference/hypselodoris-kaname-view-1.jpg'), ratio: 500/434,
+    title: "Hypselodoris_kaname,_Bali.jpg", author: "Steve Chils",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Hypselodoris iacula': {
+    image: require('../../assets/reference/hypselodoris-iacula-view-1.jpg'), ratio: 500/222,
+    title: "Hypselodoris_iacula.jpg", author: "Steve Childs",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Calcinus tubularis': {
+    image: require('../../assets/reference/calcinus-tubularis-view-1.jpg'), ratio: 500/375,
+    title: "Calcinus_tubularis_1.jpg", author: "Federico Stefanelli (nelli federico)",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Anemonia alicemartinae': {
+    image: require('../../assets/reference/anemonia-alicemartinae-view-1.jpg'), ratio: 500/375,
+    title: "Anemonia_alicemartinae.jpg", author: "Erasmo Macaya",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Aplysia rudmani': {
+    image: require('../../assets/reference/aplysia-rudmani-view-1.jpg'), ratio: 500/352,
+    title: "Aplysia_rudmani_001.jpg", author: "Shaunak Modi",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Chromodoris colemani': {
+    image: require('../../assets/reference/chromodoris-colemani-view-1.jpg'), ratio: 500/375,
+    title: "Chromodoris_colemani_(27799593395).jpg", author: "Rickard Zerpe",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Acropora cerealis': {
+    image: require('../../assets/reference/acropora-cerealis-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_cerealis.jpg", author: "Kate Osborne",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Trapezia flavopunctata': {
+    image: require('../../assets/reference/trapezia-flavopunctata-view-1.jpg'), ratio: 500/396,
+    title: "Trapezia_flavopunctata,_caché_dans_un_Pocillopora_eydouxi.JPG", author: "Philippe Boujon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hypselodoris bullockii': {
+    image: require('../../assets/reference/hypselodoris-bullockii-view-1.jpg'), ratio: 500/375,
+    title: "Hypselodoris_bullockii.JPG", author: "Alexander Vasenin",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Stenopus scutellatus': {
+    image: require('../../assets/reference/stenopus-scutellatus-view-1.jpg'), ratio: 500/332,
+    title: "Stenopus_scutellatus_(MNHN-IU-2013-2440).jpeg", author: "Corbari L.",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Lysmata boggessi': {
+    image: require('../../assets/reference/lysmata-boggessi-view-1.jpg'), ratio: 500/332,
+    title: "Lysmata_boggessi.jpg", author: "chprieur",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chromis chromis': {
+    image: require('../../assets/reference/chromis-chromis-view-1.jpg'), ratio: 500/431,
+    title: "Chromis_chromis_(Linnaeus,_1758)_-_juvénile.jpg", author: "Parent Géry",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hypselodoris bennetti': {
+    image: require('../../assets/reference/hypselodoris-bennetti-view-1.jpg'), ratio: 500/359,
+    title: "Hypselodoris_bennetti.jpg", author: "Richard Ling",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Rhynchocinetes uritai': {
+    image: require('../../assets/reference/rhynchocinetes-uritai-view-1.jpg'), ratio: 500/332,
+    title: "Rhynchocinetes_uritai(Shimoda,Shizuoka,Japan,2007).jpg", author: "Seotaro",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora gemmifera': {
+    image: require('../../assets/reference/acropora-gemmifera-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_gemmifera_Maldives.JPG", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Holothuria whitmaei': {
+    image: require('../../assets/reference/holothuria-whitmaei-view-1.jpg'), ratio: 500/293,
+    title: "Holothuria_whitmaei_(19260385).jpg", author: "Don Loarie",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Calcinus pictus': {
+    image: require('../../assets/reference/calcinus-pictus-view-1.jpg'), ratio: 500/375,
+    title: "Calcinus_pictus-Hawaiian_Snakehead_Cowrie.jpg", author: "peterwchen",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Hypselodoris kanga': {
+    image: require('../../assets/reference/hypselodoris-kanga-view-1.jpg'), ratio: 500/317,
+    title: "Hypselodoris_kanga.jpg", author: "Steve Childs",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Fromia hemiopla': {
+    image: require('../../assets/reference/fromia-hemiopla-view-1.jpg'), ratio: 500/333,
+    title: "Armoured_sea_star,_Fromia_hemiopla.jpg", author: "Vardhan Patankar",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hypselodoris decorata': {
+    image: require('../../assets/reference/hypselodoris-decorata-view-1.jpg'), ratio: 500/334,
+    title: "20150914-B150043-Hypselodoris_decorata.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Lysmata wurdemanni': {
+    image: require('../../assets/reference/lysmata-wurdemanni-view-1.jpg'), ratio: 500/213,
+    title: "Lysmata_wurdemanni_(I0560)_(15872417089).jpg", author: "Smithsonian Environmental Research Center",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chromodoris striatella': {
+    image: require('../../assets/reference/chromodoris-striatella-view-1.jpg'), ratio: 500/338,
+    title: "Chromodoris_striatella-4.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Condylactis gigantea': {
+    image: require('../../assets/reference/condylactis-gigantea-view-1.jpg'), ratio: 500/375,
+    title: "Condylactis_gigantea_(Giant_Anemone)_red_base.jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthastrea rotundoflora': {
+    image: require('../../assets/reference/acanthastrea-rotundoflora-view-1.jpg'), ratio: 500/448,
+    title: "Acanthastrea_rotundoflora_-_Debra_Baker_-_395117496.jpeg", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Fromia polypora': {
+    image: require('../../assets/reference/fromia-polypora-view-1.jpg'), ratio: 500/375,
+    title: "Fromia_polypora.jpg", author: "Richard Ling from NSW, Australia",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Paguristes ulreyi': {
+    image: require('../../assets/reference/paguristes-ulreyi-view-1.jpg'), ratio: 500/667,
+    title: "Paguristes_ulreyi_-_Lesley_Kresie_-_253243564.jpeg", author: "Lesley Kresie",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Phyllidia tula': {
+    image: require('../../assets/reference/phyllidia-tula-view-1.jpg'), ratio: 500/376,
+    title: "Phyllidia_tula.jpg", author: "Steve Childs from Lancaster, UK",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Hypselodoris juniperae': {
+    image: require('../../assets/reference/hypselodoris-juniperae-view-1.jpg'), ratio: 500/334,
+    title: "20141220-B140752_Hypselodoris_juniperae.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hypselodoris infucata': {
+    image: require('../../assets/reference/hypselodoris-infucata-view-1.jpg'), ratio: 500/334,
+    title: "20170121-B177382-Hypselodoris_infucata.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hypselodoris violabranchia': {
+    image: require('../../assets/reference/hypselodoris-violabranchia-view-1.jpg'), ratio: 500/375,
+    title: "Hypselodoris_violabranchia.jpg", author: "Chad Ordelheide",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Holothuria forskali': {
+    image: require('../../assets/reference/holothuria-forskali-view-1.jpg'), ratio: 500/375,
+    title: "Holothuria_forskali_Rab2011_h_3798.JPG", author: "Rpillon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora pharaonis': {
+    image: require('../../assets/reference/acropora-pharaonis-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_pharaonis_-_Juraj_Ahel_-_245342645.jpeg", author: "Juraj Ahel",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Galaxea acrhelia': {
+    image: require('../../assets/reference/galaxea-acrhelia-view-1.jpg'), ratio: 500/454,
+    title: "Galaxea_acrhelia.jpg", author: "Michelle Jonker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Phyllidia elegans': {
+    image: require('../../assets/reference/phyllidia-elegans-view-1.jpg'), ratio: 500/333,
+    title: "Babosa_de_mar_(Phyllidia_elegans),_Anilao,_Filipinas,_2023-08-22,_DD_154.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Sabellastarte spectabilis': {
+    image: require('../../assets/reference/sabellastarte-spectabilis-view-1.jpg'), ratio: 500/500,
+    title: "Gusano_plumero_tropical_(Sabellastarte_spectabilis),_Anilao,_Filipinas,_2023-08-22,_DD_191.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora monticulosa': {
+    image: require('../../assets/reference/acropora-monticulosa-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_monticulosa_Maldives.JPG", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora samoensis': {
+    image: require('../../assets/reference/acropora-samoensis-view-1.jpg'), ratio: 500/383,
+    title: "Acropora_samoensis,_Mer.JPG", author: "Kerryn Johns",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Hypselodoris lacuna': {
+    image: require('../../assets/reference/hypselodoris-lacuna-view-1.jpg'), ratio: 500/334,
+    title: "B179136_Hypselodoris_lacuna.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chromodoris willani': {
+    image: require('../../assets/reference/chromodoris-willani-view-1.jpg'), ratio: 500/333,
+    title: "Babosa_de_mar_(Chromodoris_willani),_Anilao,_Filipinas,_2023-08-24,_DD_34.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Phyllidia koehleri': {
+    image: require('../../assets/reference/phyllidia-koehleri-view-1.jpg'), ratio: 500/357,
+    title: "Phyllidia_koehleri.jpg", author: "J Hinterkircher / N Yonow",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Calcinus guamensis': {
+    image: require('../../assets/reference/calcinus-guamensis-view-1.jpg'), ratio: 500/500,
+    title: "Calcinus_guamensis_-_Thomas_Irvine_-_453894550.jpeg", author: "Thomas Irvine",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Hygrophila difformis': {
+    image: require('../../assets/reference/hygrophila-difformis-view-1.jpg'), ratio: 500/570,
+    title: "Hygrophila_difformis_also_known_as_water_wisteria_Submerged_and_Emmersed_growth.jpg", author: "Kephalian",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hygrophila corymbosa': {
+    image: require('../../assets/reference/hygrophila-corymbosa-view-1.jpg'), ratio: 500/375,
+    title: "Hygrophila_corymbosa.JPG", author: "Solidpicture",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Hydnophora exesa': {
+    image: require('../../assets/reference/hydnophora-exesa-view-1.jpg'), ratio: 500/375,
+    title: "Hydnophora_exesa,_Lizard.jpeg", author: "Ryan McMinds",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Cerithium nesioticum': {
+    image: require('../../assets/reference/cerithium-nesioticum-view-1.jpg'), ratio: 500/381,
+    title: "Cerithium_nesioticum.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hypselodoris zebrina': {
+    image: require('../../assets/reference/hypselodoris-zebrina-view-1.jpg'), ratio: 500/334,
+    title: "Hypselodoris_zebrina_98083971.jpg", author: "Shaunak Modi",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Trochus intextus': {
+    image: require('../../assets/reference/trochus-intextus-view-1.jpg'), ratio: 500/500,
+    title: "Caracol_marino_(Trochus_intextus),_mar_Rojo,_Egipto,_2023-04-16,_DD_56.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora anthocercis': {
+    image: require('../../assets/reference/acropora-anthocercis-view-1.jpg'), ratio: 500/310,
+    title: "Acropora_anthocercis.jpg", author: "Michelle Jonker",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Tubastraea faulkneri': {
+    image: require('../../assets/reference/tubastraea-faulkneri-view-1.jpg'), ratio: 500/375,
+    title: "Tubastraea_faulkneri_(Cup_coral).jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Lobelia cardinalis': {
+    image: require('../../assets/reference/lobelia-cardinalis-view-1.jpg'), ratio: 500/804,
+    title: "Lobelia_cardinalis_habit.jpg", author: "Hardyplants",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Goniopora columna': {
+    image: require('../../assets/reference/goniopora-columna-view-1.jpg'), ratio: 500/376,
+    title: "Poritidae_-_Goniopora_columna-002.jpg", author: "Hectonichus",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chromodoris annae': {
+    image: require('../../assets/reference/chromodoris-annae-view-1.jpg'), ratio: 500/337,
+    title: "Chromodoris_annae.jpg", author: "Steve Childs from Lancaster, UK",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chromodoris hamiltoni': {
+    image: require('../../assets/reference/chromodoris-hamiltoni-view-1.jpg'), ratio: 500/353,
+    title: "Chromodoris_hamiltoni-1.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora globiceps': {
+    image: require('../../assets/reference/acropora-globiceps-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_globiceps_Maldives.jpg", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Tubastraea micranthus': {
+    image: require('../../assets/reference/tubastraea-micranthus-view-1.jpg'), ratio: 500/500,
+    title: "Coral_(Tubastraea_micranthus),_mar_Rojo,_Egipto,_2023-04-16,_DD_31.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Vallisneria spiralis': {
+    image: require('../../assets/reference/vallisneria-spiralis-view-1.jpg'), ratio: 500/750,
+    title: "Vallisneria_spiralis.jpg", author: "Lara Gudmundsdottir",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Terapon jarbua': {
+    image: require('../../assets/reference/terapon-jarbua-view-1.jpg'), ratio: 500/375,
+    title: "Terapon_jarbua.jpg", author: "Sahat Ratmuangkhwang",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Thalassoma newtoni': {
+    image: require('../../assets/reference/thalassoma-newtoni-view-1.jpg'), ratio: 500/374,
+    title: "Newton's_Wrasse,_Thalassoma_newtoni,_2,_Principe,_São_Tomé.jpg", author: "(c) Thibaud Aronson, some rights reserved (CC BY-SA)",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Fungia repanda': {
+    image: require('../../assets/reference/fungia-repanda-view-1.jpg'), ratio: 500/351,
+    title: "Mushroom_Coral_(Fungia_repanda)_-_GRB.JPG", author: "George Berninger",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora nasuta': {
+    image: require('../../assets/reference/acropora-nasuta-view-1.jpg'), ratio: 500/331,
+    title: "Acropora_nasuta_by_Ewa_Barska_-_no_watermark.jpg", author: "Ewa Barska",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Condylactis aurantiaca': {
+    image: require('../../assets/reference/condylactis-aurantiaca-view-1.jpg'), ratio: 500/500,
+    title: "Anémona_de_mar_(Condylactis_aurantiaca),_Pistol_Bay,_Pafos,_Chipre,_2021-12-12,_DD_12.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Meiacanthus atrodorsalis': {
+    image: require('../../assets/reference/meiacanthus-atrodorsalis-view-1.jpg'), ratio: 500/375,
+    title: "Yellowtail_fangblenny_(Meiacanthus_atrodorsalis)_(41734731570).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Hypselodoris pulchella': {
+    image: require('../../assets/reference/hypselodoris-pulchella-view-1.jpg'), ratio: 500/266,
+    title: "Babosas_de_mar_(Hypselodoris_pulchella),_islas_Ad_Dimaniyat,_Omán,_2024-08-14,_DD_73.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Millepora complanata': {
+    image: require('../../assets/reference/millepora-complanata-view-1.jpg'), ratio: 500/362,
+    title: "Millepora_complanata_y_Chromis_multilineata.jpg", author: "Paul Asman y Jill Lenoble",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Paguristes eremita': {
+    image: require('../../assets/reference/paguristes-eremita-view-1.jpg'), ratio: 500/375,
+    title: "Paguristes_eremita_-_Julien_Renoult_-_4907959.jpeg", author: "Julien Renoult",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Aplysia punctata': {
+    image: require('../../assets/reference/aplysia-punctata-view-1.jpg'), ratio: 500/311,
+    title: "Aplysia_punctata,_Hierro_(cropped).jpg", author: "Philippe Guillaume",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Paracheirodon axelrodi': {
+    image: require('../../assets/reference/paracheirodon-axelrodi-view-1.jpg'), ratio: 500/395,
+    title: "Cardinal_Paracheirodon_axelrodi_(3).jpg", author: "CHUCAO",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Nymphaea lotus': {
+    image: require('../../assets/reference/nymphaea-lotus-view-1.jpg'), ratio: 500/391,
+    title: "Nymphaea_lotus1XMATT.jpg", author: "xmatt",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Phyllidia willani': {
+    image: require('../../assets/reference/phyllidia-willani-view-1.jpg'), ratio: 500/349,
+    title: "Phyllidia_willani_Nudibranch_by_Nick_Hobgood.jpg", author: "Nhobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Calcinus laurentae': {
+    image: require('../../assets/reference/calcinus-laurentae-view-1.jpg'), ratio: 500/500,
+    title: "Calcinus_laurentae.jpg", author: "Randall Spangler",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Calcinus revi': {
+    image: require('../../assets/reference/calcinus-revi-view-1.jpg'), ratio: 500/375,
+    title: "Calcinus_revi_-_Cricket_Raspet_-_180892017.jpeg", author: "Cricket Raspet",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Sabellastarte magnifica': {
+    image: require('../../assets/reference/sabellastarte-magnifica-view-1.jpg'), ratio: 500/380,
+    title: "Sabellastarte_magnifica,_Photo_604165278.jpg", author: "cjziems",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Chromodoris quadricolor': {
+    image: require('../../assets/reference/chromodoris-quadricolor-view-1.jpg'), ratio: 500/667,
+    title: "Chromodoris_quadricolor2.JPG", author: "I, Photo2222",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Porites astreoides': {
+    image: require('../../assets/reference/porites-astreoides-view-1.jpg'), ratio: 500/510,
+    title: "Musrard_hill_coral_(Porites_astreoides).jpg", author: "Ronavni",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Proserpinaca palustris': {
+    image: require('../../assets/reference/proserpinaca-palustris-view-1.jpg'), ratio: 500/375,
+    title: "Proserpinaca_palustris_005.jpg", author: "Rudi77",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Stenorhynchus seticornis': {
+    image: require('../../assets/reference/stenorhynchus-seticornis-view-1.jpg'), ratio: 500/500,
+    title: "Cangrejo_araña_(Stenorhynchus_seticornis),_franja_marina_Teno-Rasca,_Tenerife,_España,_2022-01-05,_DD_95.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Scartella cristata': {
+    image: require('../../assets/reference/scartella-cristata-view-1.jpg'), ratio: 500/667,
+    title: "Scartella_cristata_388642812.jpg", author: "Pauline Walsh Jacobson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Chromodoris michaeli': {
+    image: require('../../assets/reference/chromodoris-michaeli-view-1.jpg'), ratio: 500/374,
+    title: "Chromodorididae_-_Chromodoris_michaeli.jpg", author: "Hectonichus",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hypselodoris maritima': {
+    image: require('../../assets/reference/hypselodoris-maritima-view-1.jpg'), ratio: 500/333,
+    title: "Hypselodoris_maritima_(Chromodoris_maritima).jpg", author: "Eugene Lim",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Actinia bermudensis': {
+    image: require('../../assets/reference/actinia-bermudensis-view-1.jpg'), ratio: 500/386,
+    title: "Actinia_bermudensis_244275448.jpeg", author: "Thomas Irvine",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cerithium crassilabrum': {
+    image: require('../../assets/reference/cerithium-crassilabrum-view-1.jpg'), ratio: 500/375,
+    title: "Cerithium_crassilabrum_-_Andrew_Deacon_-_15611267.jpeg", author: "Andrew Deacon",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Fromia nodosa': {
+    image: require('../../assets/reference/fromia-nodosa-view-1.jpg'), ratio: 500/376,
+    title: "Fromia_nodosa.JPG", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Zebrasoma gemmatum': {
+    image: require('../../assets/reference/zebrasoma-gemmatum-view-1.jpg'), ratio: 500/276,
+    title: "Zebrasoma_gemmatum.jpg", author: "zsispeo",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Valenciennea puellaris': {
+    image: require('../../assets/reference/valenciennea-puellaris-view-1.jpg'), ratio: 500/300,
+    title: "Maiden_Goby_(Valenciennea_puellaris)_(8458457380).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Hypselodoris emma': {
+    image: require('../../assets/reference/hypselodoris-emma-view-1.jpg'), ratio: 500/500,
+    title: "Babosa_de_mar_(Hypselodoris_emma),_Anilao,_Filipinas,_2023-08-23,_DD_77-78_FS.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Actinia tenebrosa': {
+    image: require('../../assets/reference/actinia-tenebrosa-view-1.jpg'), ratio: 500/375,
+    title: "Actinia_tenebrosa_(Waratah_anemone).jpg", author: "John Turnbull",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Euphyllia yaeyamaensis': {
+    image: require('../../assets/reference/euphyllia-yaeyamaensis-view-1.jpg'), ratio: 500/667,
+    title: "Euphyllia_yaeyamaensis.jpg", author: "Laszlo",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Heniochus diphreutes': {
+    image: require('../../assets/reference/heniochus-diphreutes-view-1.jpg'), ratio: 500/375,
+    title: "Heniochus_diphreutes_Maldives.JPG", author: "Ahmed Abdul Rahman",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hippocampus erectus': {
+    image: require('../../assets/reference/hippocampus-erectus-view-1.jpg'), ratio: 500/344,
+    title: "Hippocampus_erectus,_juvenil.jpg", author: "MattSullivan",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Forcipiger flavissimus': {
+    image: require('../../assets/reference/forcipiger-flavissimus-view-1.jpg'), ratio: 500/374,
+    title: "Forcipiger_flavissimus_Maldives.JPG", author: "Ahmed Abdul Rahman for MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hottonia palustris': {
+    image: require('../../assets/reference/hottonia-palustris-view-1.jpg'), ratio: 500/375,
+    title: "Hottonia_palustris_MS_2484.JPG", author: "Marco Schmidt",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Macropharyngodon bipartitus': {
+    image: require('../../assets/reference/macropharyngodon-bipartitus-view-1.jpg'), ratio: 500/404,
+    title: "Macropharyngodon_bipartitus.jpg", author: "jon hanson from london, UK",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Lamprologus ocellatus': {
+    image: require('../../assets/reference/lamprologus-ocellatus-view-1.jpg'), ratio: 500/282,
+    title: "Neolamprologus_ocellatus_gold_-_Aqua_Porte_doree_01.JPG", author: "Cedricguppy - Loury Cédric",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Nimbochromis venustus': {
+    image: require('../../assets/reference/nimbochromis-venustus-view-1.jpg'), ratio: 500/333,
+    title: "Nimbochromis_venustus_-_Zoo_Frankfurt_1.jpg", author: "Jutta234",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Phractocephalus hemioliopterus': {
+    image: require('../../assets/reference/phractocephalus-hemioliopterus-view-1.jpg'), ratio: 500/243,
+    title: "Phractocephalus_hemioliopterus_2012_G1.jpg", author: "George Chernilevsky",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Tubipora musica': {
+    image: require('../../assets/reference/tubipora-musica-view-1.jpg'), ratio: 500/375,
+    title: "Tubipora_musica_Mayotte.jpg", author: "Frédéric Ducarme",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora retusa': {
+    image: require('../../assets/reference/acropora-retusa-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_retusa_Maldives.JPG", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Echinothrix calamaris': {
+    image: require('../../assets/reference/echinothrix-calamaris-view-1.jpg'), ratio: 500/332,
+    title: "Echinothrix_calamaris.JPG", author: "François Michonneau",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Astropecten polyacanthus': {
+    image: require('../../assets/reference/astropecten-polyacanthus-view-1.jpg'), ratio: 500/333,
+    title: "Astropecten_polyacanthus_-_daan_hoffmann_-_60688183.jpeg", author: "daan_hoffmann",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Lambis scorpius': {
+    image: require('../../assets/reference/lambis-scorpius-view-1.jpg'), ratio: 500/375,
+    title: "Lambis_scorpius.jpg", author: "Frédéric Ducarme",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Haliotis australis': {
+    image: require('../../assets/reference/haliotis-australis-view-1.jpg'), ratio: 500/375,
+    title: "Haliotis_australis.jpg", author: "Luca Davenport-Thomas",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Aplysia fasciata': {
+    image: require('../../assets/reference/aplysia-fasciata-view-1.jpg'), ratio: 500/667,
+    title: "Aplysia_fasciata,_nadando.jpg", author: "Dimitris Siskopoulos",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Echinometra lucunter': {
+    image: require('../../assets/reference/echinometra-lucunter-view-1.jpg'), ratio: 500/375,
+    title: "Echinometra_lucunter.jpg", author: "© Hans Hillewaert",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Calcinus seurati': {
+    image: require('../../assets/reference/calcinus-seurati-view-1.jpg'), ratio: 500/375,
+    title: "Calcinus_seurati-crawling.jpg", author: "Peterwchen",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ancylomenes magnificus': {
+    image: require('../../assets/reference/ancylomenes-magnificus-view-1.jpg'), ratio: 500/300,
+    title: "Magnificent_Partner_Shrimp_(Ancylomenes_magnificus)_(8466073814).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Chromodoris lineolata': {
+    image: require('../../assets/reference/chromodoris-lineolata-view-1.jpg'), ratio: 500/337,
+    title: "Chromodoris_lineolata-3.jpg", author: "Bernard Picton",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pocillopora verrucosa': {
+    image: require('../../assets/reference/pocillopora-verrucosa-view-1.jpg'), ratio: 500/333,
+    title: "Coral_(Pocillopora_verrucosa),_mar_Rojo,_Egipto,_2023-04-15,_DD_103.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Holothuria cinerascens': {
+    image: require('../../assets/reference/holothuria-cinerascens-view-1.jpg'), ratio: 500/380,
+    title: "Holothuria_cinerascens_Réunion.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Chromodoris aspersa': {
+    image: require('../../assets/reference/chromodoris-aspersa-view-1.jpg'), ratio: 500/375,
+    title: "Nudibranch_-_Chromodoris_aspersa_6.jpg", author: "Chad Ordelheide",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora hoeksemai': {
+    image: require('../../assets/reference/acropora-hoeksemai-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_hoeksemai_-_Debra_Baker_-_620019727.jpeg", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Hypselodoris carnea': {
+    image: require('../../assets/reference/hypselodoris-carnea-view-1.jpg'), ratio: 500/334,
+    title: "Hypselodoris_carnea_99168735.jpg", author: "Georgina Jones",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Holothuria scabra': {
+    image: require('../../assets/reference/holothuria-scabra-view-1.jpg'), ratio: 500/368,
+    title: "Garlic_bread_sea_cucumber_(Holothuria_scabra).jpg", author: "Ria Tan from singapore",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Acropora aspera': {
+    image: require('../../assets/reference/acropora-aspera-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_aspera.JPG", author: "Michelle Jonker",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Aplysia sydneyensis': {
+    image: require('../../assets/reference/aplysia-sydneyensis-view-1.jpg'), ratio: 500/328,
+    title: "Aplysia_sydneyensis_001.jpg", author: "Niki Hubbard",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Neogonodactylus oerstedii': {
+    image: require('../../assets/reference/neogonodactylus-oerstedii-view-1.jpg'), ratio: 500/375,
+    title: "Neogonodactylus_oerstedii_-_Turner_Brockman_-_560164149.jpeg", author: "Turner Brockman",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Aplysia depilans': {
+    image: require('../../assets/reference/aplysia-depilans-view-1.jpg'), ratio: 500/376,
+    title: "Aplysia_depilans02.jpg", author: "Jeffdelonge",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora palmerae': {
+    image: require('../../assets/reference/acropora-palmerae-view-1.jpg'), ratio: 500/375,
+    title: "Acropora_palmerae.JPG", author: "Michelle Jonker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Acropora hemprichii': {
+    image: require('../../assets/reference/acropora-hemprichii-view-1.jpg'), ratio: 500/500,
+    title: "Coral_(Acropora_hemprichii),_Ras_Katy,_Sharm_el-Sheij,_Egipto,_2022-03-26,_DD_87.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chindongo demasoni': {
+    image: require('../../assets/reference/chindongo-demasoni-view-1.jpg'), ratio: 500/489,
+    title: "Pseudotropheus_demasoni.jpg", author: "lee Nachtigal",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Labidochromis joanjohnsonae': {
+    image: require('../../assets/reference/labidochromis-joanjohnsonae-view-1.jpg'), ratio: 500/419,
+    title: "Melanochromis_joanjohnsonae.jpg", author: "Riftreef at English Wikipedia",
+    license: 'CC BY 2.5', terms: 'https://creativecommons.org/licenses/by/2.5',
+  },
+  'Megalamphodus bentosi': {
+    image: require('../../assets/reference/megalamphodus-bentosi-view-1.jpg'), ratio: 500/328,
+    title: "Schmucksalmler_Hyphessobrycon_bentosi.jpg", author: "Holger Krisp",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Brochis haraldschultzi': {
+    image: require('../../assets/reference/brochis-haraldschultzi-view-1.jpg'), ratio: 500/303,
+    title: "Corydoras_haraldschultzi_aquarium.jpg", author: "Mummymonkey at English Wikipedia",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Bryconalestes longipinnis': {
+    image: require('../../assets/reference/bryconalestes-longipinnis-view-1.jpg'), ratio: 500/313,
+    title: "Langflossensalmler_Brycinus_longipinnis_Tierpark_Hellabrunn-2.jpg", author: "Rufus46",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Brochis agassizii': {
+    image: require('../../assets/reference/brochis-agassizii-view-1.jpg'), ratio: 500/375,
+    title: "Callichthyidae_Corydoras_agassizii_1.jpg", author: "NasserHalaweh",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chanda ranga': {
+    image: require('../../assets/reference/chanda-ranga-view-1.jpg'), ratio: 500/500,
+    title: "Parambassis_ranga_2.jpg", author: "opencage",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Chanda pulcinella': {
+    image: require('../../assets/reference/chanda-pulcinella-view-1.jpg'), ratio: 500/375,
+    title: "Parambassis_pulcinella_(01).jpg", author: "Puchatech K.",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Chromis cyaneus': {
+    image: require('../../assets/reference/chromis-cyaneus-view-1.jpg'), ratio: 500/333,
+    title: "Pomacéntrido_(Azurina_cyanea),_San_Pedro,_Belice,_2025-12-17,_DD_30.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Equetus acuminatus': {
+    image: require('../../assets/reference/equetus-acuminatus-view-1.jpg'), ratio: 500/295,
+    title: "Pareques_acuminatus.jpg", author: "© Citron",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hoplisoma atropersonatum': {
+    image: require('../../assets/reference/hoplisoma-atropersonatum-view-1.jpg'), ratio: 500/375,
+    title: "Corydoras_Atropersonatus.jpg", author: "MaurizioCorydoras",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hoplisoma julii': {
+    image: require('../../assets/reference/hoplisoma-julii-view-1.jpg'), ratio: 500/343,
+    title: "Juliipanzerwels_(Corydoras_Julii)_im_Aquarium.jpg", author: "Merlin Senger",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Neopetrolisthes ohshimai': {
+    image: require('../../assets/reference/neopetrolisthes-ohshimai-view-1.jpg'), ratio: 500/333,
+    title: "Cangrejo_porcelana_(Neopetrolisthes_maculatus),_Anilao,_Filipinas,_2023-08-22,_DD_217-218_FS.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Osteogaster eques': {
+    image: require('../../assets/reference/osteogaster-eques-view-1.jpg'), ratio: 500/346,
+    title: "Corydoras_eques.jpg", author: "Memelukas",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pictichromis diadema': {
+    image: require('../../assets/reference/pictichromis-diadema-view-1.jpg'), ratio: 500/375,
+    title: "Pseudochromis_Diadema_Larry.JPG", author: "Mrbrefast",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Paraglyphidodon oxyodon': {
+    image: require('../../assets/reference/paraglyphidodon-oxyodon-view-1.jpg'), ratio: 500/375,
+    title: "Neoglyphidodon_oxyodon.001_-_Aquarium_Finisterrae.jpg", author: "Drow male",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Favia speciosa': {
+    image: require('../../assets/reference/favia-speciosa-view-1.jpg'), ratio: 500/375,
+    title: "Dipsastraea_speciosa_à_confirmer.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
 };
+
+const additionalViews: Partial<Record<string, Credit>>[] = [
+  {
+  'Aplocheilus panchax': {
+    image: require('../../assets/reference/aplocheilus-panchax-view-2.jpg'), ratio: 500/375,
+    title: "Aplocheilus_panchax.jpg", author: "Sahat Ratmuangkhwang",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Amphiprion frenatus': {
+    image: require('../../assets/reference/amphiprion-frenatus-view-2.jpg'), ratio: 500/356,
+    title: "Tomato_clownfish,_Amphiprion_frenatus.jpg", author: "Brian Gratwicke",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Astyanax mexicanus': {
+    image: require('../../assets/reference/astyanax-mexicanus-view-2.jpg'), ratio: 500/333,
+    title: "Mexican_Tetra_(Astyanax_mexicanus)_(2687270083).jpg", author: "Clinton & Charles Robertson from RAF Lakenheath, UK & San Marcos, TX, USA & UK",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Belonesox belizanus': {
+    image: require('../../assets/reference/belonesox-belizanus-view-2.jpg'), ratio: 500/281,
+    title: "Belonesox_belizanus_Aquarium_tropical_du_Palais_de_la_Porte_Dorée_10_04_2016_2.jpg", author: "Vassil",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Centropyge bicolor': {
+    image: require('../../assets/reference/centropyge-bicolor-view-2.jpg'), ratio: 500/300,
+    title: "Bicolor_angelfish_(Centropyge_bicolor)_(40856469565)_(cropped).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chaetodon semilarvatus': {
+    image: require('../../assets/reference/chaetodon-semilarvatus-view-2.jpg'), ratio: 500/333,
+    title: "Pez_mariposa_del_mar_Rojo_(Chaetodon_semilarvatus),_Yeda,_Arabia_Saudita,_2025-05-20,_DD_61.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cirrhitichthys aprinus': {
+    image: require('../../assets/reference/cirrhitichthys-aprinus-view-2.jpg'), ratio: 500/398,
+    title: "Cirrhitichthys_aprinus_348212606.jpg", author: "portioid",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Chitala ornata': {
+    image: require('../../assets/reference/chitala-ornata-view-2.jpg'), ratio: 500/280,
+    title: "Chitala_Ornata.jpg", author: "Parkourprincess",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ecsenius midas': {
+    image: require('../../assets/reference/ecsenius-midas-view-2.jpg'), ratio: 500/333,
+    title: "Ecsenius_midas_(Starck,_1969).jpg", author: "BEDO (Thailand)",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Gymnocorymbus ternetzi': {
+    image: require('../../assets/reference/gymnocorymbus-ternetzi-view-2.jpg'), ratio: 500/333,
+    title: "Gymnocorymbus_ternetzi.JPG", author: "emptyvi",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Geophagus brasiliensis': {
+    image: require('../../assets/reference/geophagus-brasiliensis-view-2.jpg'), ratio: 500/287,
+    title: "Geophagus_brasiliensis_c01.jpg", author: "Cezary Porycki",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Fundulus chrysotus': {
+    image: require('../../assets/reference/fundulus-chrysotus-view-2.jpg'), ratio: 500/316,
+    title: "Fundulus_chrysotus_UMFS_2.jpg", author: "Fredlyfish4",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Fromia milleporella': {
+    image: require('../../assets/reference/fromia-milleporella-view-2.jpg'), ratio: 500/374,
+    title: "Hymenocera_picta_en_train_de_retourner_Fromia_milleporella.JPG", author: "Nathalie Rodrigues",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hyphessobrycon amandae': {
+    image: require('../../assets/reference/hyphessobrycon-amandae-view-2.jpg'), ratio: 500/334,
+    title: "Hyphessobrycon_amandae_A.jpg", author: "Klaus Rudloff",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Neoceratodus forsteri': {
+    image: require('../../assets/reference/neoceratodus-forsteri-view-2.jpg'), ratio: 500/375,
+    title: "Neoceratodus_forsteri,_2014-09-19.JPG", author: "Mitch Ames",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Nannacara anomala': {
+    image: require('../../assets/reference/nannacara-anomala-view-2.jpg'), ratio: 500/375,
+    title: "Nannacara_anomala_female1.jpg", author: "Borkowski.robert",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Monocirrhus polyacanthus': {
+    image: require('../../assets/reference/monocirrhus-polyacanthus-view-2.jpg'), ratio: 500/667,
+    title: "Monocirrhus_polyacanthus_03.jpg", author: "I, KENPEI",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Poecilia latipinna': {
+    image: require('../../assets/reference/poecilia-latipinna-view-2.jpg'), ratio: 500/268,
+    title: "Poecilia_latipinna,_I-75_N,_Fort_Lauderdale,_FL,_US_imported_from_iNaturalist_photo_360070481_(cropped).jpg", author: "(c) Nick Tobler (Cowturtle), some rights reserved (CC BY)",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Protoreaster linckii': {
+    image: require('../../assets/reference/protoreaster-linckii-view-2.jpg'), ratio: 500/333,
+    title: "Estrella_de_mar_de_espinas_rojas_(Protoreaster_linckii),_Zanzíbar,_Tanzania,_2024-06-01,_DD_143.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Scleropages leichardti': {
+    image: require('../../assets/reference/scleropages-leichardti-view-2.jpg'), ratio: 500/338,
+    title: "Scleropages_leichardti_01.JPG", author: "Bjoertvedt",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Pterapogon kauderni': {
+    image: require('../../assets/reference/pterapogon-kauderni-view-2.jpg'), ratio: 500/375,
+    title: "Banggai_cardinalfish_(Pterapogon_kauderni)_(43875107345).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Pygoplites diacanthus': {
+    image: require('../../assets/reference/pygoplites-diacanthus-view-2.jpg'), ratio: 500/333,
+    title: "Pez_ángel_real_(Pygoplites_diacanthus),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-26,_DD_155.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Serranus scriba': {
+    image: require('../../assets/reference/serranus-scriba-view-2.jpg'), ratio: 500/375,
+    title: "Serranidae_-_Serranus_scriba.JPG", author: "Hectonichus",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Cheilinus lunulatus': {
+    image: require('../../assets/reference/cheilinus-lunulatus-view-2.jpg'), ratio: 500/375,
+    title: "Broomtail_wrasse_cheilinus_lunulatus.JPG", author: "I, Photo2222",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Paracirrhites forsteri': {
+    image: require('../../assets/reference/paracirrhites-forsteri-view-2.jpg'), ratio: 500/333,
+    title: "Pez_halcón_de_cabeza_moteada_(Paracirrhites_forsteri),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-28,_DD_107.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Calcinus laevimanus': {
+    image: require('../../assets/reference/calcinus-laevimanus-view-2.jpg'), ratio: 500/333,
+    title: "Calcinus_laevimanus_2.JPG", author: "User:Haplochromis",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Pomacentrus pavo': {
+    image: require('../../assets/reference/pomacentrus-pavo-view-2.jpg'), ratio: 500/334,
+    title: "Antler_coral_(Pocillopora_grandis)_with_blue_damselfish_(Pomacentrus_pavo)_Moorea.jpg", author: "Charles J. Sharp",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Balistes vetula': {
+    image: require('../../assets/reference/balistes-vetula-view-2.jpg'), ratio: 500/400,
+    title: "Balistes_vetula_(queen_triggerfish)_(San_Salvador_Island,_Bahamas)_4.jpg", author: "James St. John",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Apistogramma agassizii': {
+    image: require('../../assets/reference/apistogramma-agassizii-view-2.jpg'), ratio: 500/375,
+    title: "Apistogramma_agassizii-02.jpg", author: "Sychriscar",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Cephalopholis argus': {
+    image: require('../../assets/reference/cephalopholis-argus-view-2.jpg'), ratio: 500/333,
+    title: "Mero_azul_moteado_(Cephalopholis_argus),_Ambalihabe,_Madagascar,_2025-09-16,_DD_32.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cantherhines dumerilii': {
+    image: require('../../assets/reference/cantherhines-dumerilii-view-2.jpg'), ratio: 500/375,
+    title: "Cantherhines_dumerilii_592752156.jpg", author: "Cricket Raspet",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cyphotilapia frontosa': {
+    image: require('../../assets/reference/cyphotilapia-frontosa-view-2.jpg'), ratio: 500/375,
+    title: "Cyphotilapia_frontosa_(Wroclaw_zoo)-2.JPG", author: "Guérin Nicolas ( messages )",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Dascyllus albisella': {
+    image: require('../../assets/reference/dascyllus-albisella-view-2.jpg'), ratio: 500/355,
+    title: "Dascyllus_albisella.jpg", author: "Jen Wakefield-Dillier from USA",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Dascyllus reticulatus': {
+    image: require('../../assets/reference/dascyllus-reticulatus-view-2.jpg'), ratio: 500/445,
+    title: "Dascyllus_reticulatus_349632235.jpg", author: "portioid",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ctenolucius hujeta': {
+    image: require('../../assets/reference/ctenolucius-hujeta-view-2.jpg'), ratio: 500/331,
+    title: "Ctenolucius_hujeta_3.jpg", author: "Tino Strauss",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Eleocharis acicularis': {
+    image: require('../../assets/reference/eleocharis-acicularis-view-2.jpg'), ratio: 500/417,
+    title: "Eleocharis_acicularis.jpg", author: "Bernd Sauerwein",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Dunckerocampus pessuliferus': {
+    image: require('../../assets/reference/dunckerocampus-pessuliferus-view-2.jpg'), ratio: 500/375,
+    title: "Dunckerocampus_pessuliferus_(30421955480).jpg", author: "Christian Gloor from Wakatobi Dive Resort, Indonesia",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Mycteroperca rosacea': {
+    image: require('../../assets/reference/mycteroperca-rosacea-view-2.jpg'), ratio: 500/375,
+    title: "Mycteroperca_rosacea_622573599.jpg", author: "Justin Philbois",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Mayaca fluviatilis': {
+    image: require('../../assets/reference/mayaca-fluviatilis-view-2.jpg'), ratio: 500/375,
+    title: "Mayaca_fluviatilis_261166088.jpg", author: "Alex Abair",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Neolamprologus similis': {
+    image: require('../../assets/reference/neolamprologus-similis-view-2.jpg'), ratio: 500/332,
+    title: "Neolamprologus_similis2.jpg", author: "berzentei, Yvonne Turkans",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Platax pinnatus': {
+    image: require('../../assets/reference/platax-pinnatus-view-2.jpg'), ratio: 500/332,
+    title: "Platax_pinnatus_Captivity.jpg", author: "© Citron",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Pterois miles': {
+    image: require('../../assets/reference/pterois-miles-view-2.jpg'), ratio: 500/500,
+    title: "Pez_fuego_diablo_(Pterois_miles),_Temple,_Sharm_el-Sheij,_Egipto,_2022-03-26,_DD,_DD_20.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Stichodactyla gigantea': {
+    image: require('../../assets/reference/stichodactyla-gigantea-view-2.jpg'), ratio: 500/375,
+    title: "Stichodactyla_gigantea,_Koh_Phangan.jpg", author: "Chalokum Diving",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Sphaerichthys vaillanti': {
+    image: require('../../assets/reference/sphaerichthys-vaillanti-view-2.jpg'), ratio: 500/667,
+    title: "Sphaerichthys_vaillanti_behind_Java_moss.jpg", author: "Gouramii",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Tridacna gigas': {
+    image: require('../../assets/reference/tridacna-gigas-view-2.jpg'), ratio: 500/406,
+    title: "Giant_clam_(Tridacna_gigas)_Michaelmas_Cay.jpg", author: "Charles J. Sharp",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Trichopsis vittata': {
+    image: require('../../assets/reference/trichopsis-vittata-view-2.jpg'), ratio: 500/333,
+    title: "Trichopsis_vittata.jpg", author: "BEDO (Thailand)",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Tridacna maxima': {
+    image: require('../../assets/reference/tridacna-maxima-view-2.jpg'), ratio: 500/333,
+    title: "Almeja_gigante_(Tridacna_maxima),_Temple,_Sharm_el-Sheij,_Egipto,_2022-03-26,_DD_33.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Toxotes jaculatrix': {
+    image: require('../../assets/reference/toxotes-jaculatrix-view-2.jpg'), ratio: 500/357,
+    title: "Toxotes_jaculatrix.jpg", author: "Chrumps",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Vallisneria spiralis': {
+    image: require('../../assets/reference/vallisneria-spiralis-view-2.jpg'), ratio: 500/326,
+    title: "Vallisnérie_Vallisneria_spiralis_Brantôme-Dronne_2014_4.JPG", author: "Lamiot",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Terapon jarbua': {
+    image: require('../../assets/reference/terapon-jarbua-view-2.jpg'), ratio: 500/333,
+    title: "Terapon_jarbua_-_Fiji.jpg", author: "Paul Asman and Jill Lenoble",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Cheilodipterus quinquelineatus': {
+    image: require('../../assets/reference/cheilodipterus-quinquelineatus-view-2.jpg'), ratio: 500/300,
+    title: "Five-lined_Cardinalfish_(Cheilodipterus_quinquelineatus)_(6096754473).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Heteractis magnifica': {
+    image: require('../../assets/reference/heteractis-magnifica-view-2.jpg'), ratio: 500/300,
+    title: "Magnificent_Sea_Anemone_(Heteractis_magnifica)_with_Western_Clown_Anemonefishes_(Amphiprion_ocellaris)_(8454170152).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Platax orbicularis': {
+    image: require('../../assets/reference/platax-orbicularis-view-2.jpg'), ratio: 500/457,
+    title: "Platax_orbicularis_juvenil_2.jpg", author: "Chaloklum Diving",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Acropora millepora': {
+    image: require('../../assets/reference/acropora-millepora-view-2.jpg'), ratio: 500/375,
+    title: "Acropora_millepora,_Poruma.JPG", author: "Michelle Jonker",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Pangasius sanitwongsei': {
+    image: require('../../assets/reference/pangasius-sanitwongsei-view-2.jpg'), ratio: 500/332,
+    title: "Pangasius_sanitwongsei_Aquarium_tropical_du_Palais_de_la_Porte_Dorée_10_04_2016.jpg", author: "Vassil",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Variabilichromis moorii': {
+    image: require('../../assets/reference/variabilichromis-moorii-view-2.jpg'), ratio: 500/332,
+    title: "Variabilichromis_moorii_juvénile..jpg", author: "JBenoit",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Tropheus duboisi': {
+    image: require('../../assets/reference/tropheus-duboisi-view-2.jpg'), ratio: 500/409,
+    title: "Tropheus_duboisi_Schoenbrunn2008.jpg", author: "Manfred Werner / Tsui",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Tropheus polli': {
+    image: require('../../assets/reference/tropheus-polli-view-2.jpg'), ratio: 500/341,
+    title: "Tropheus_polli1.jpg", author: "Originally uploaded by MidgleyDJ (Transferred by Cloudbound )",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Cynarina lacrymalis': {
+    image: require('../../assets/reference/cynarina-lacrymalis-view-2.jpg'), ratio: 500/375,
+    title: "Cynarina_lacrymalis_at_Bima_bay.JPG", author: "Alexander Vasenin",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthurus achilles': {
+    image: require('../../assets/reference/acanthurus-achilles-view-2.jpg'), ratio: 500/376,
+    title: "Acanthuridae_-_Acanthurus_achilles.JPG", author: "Hectonichus",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthurus leucosternon': {
+    image: require('../../assets/reference/acanthurus-leucosternon-view-2.jpg'), ratio: 500/334,
+    title: "Acanthurus_leucosternon_260264062.jpg", author: "Georgina Jones",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acanthurus coeruleus': {
+    image: require('../../assets/reference/acanthurus-coeruleus-view-2.jpg'), ratio: 500/334,
+    title: "Atlantic_blue_tang_surgeonfish_(\"Acanthurus_coeruleus\")_-13092009a.jpg", author: "Sylfred1977",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthurus olivaceus': {
+    image: require('../../assets/reference/acanthurus-olivaceus-view-2.jpg'), ratio: 500/441,
+    title: "Acanthurus_olivaceus_586577592.jpg", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Acanthurus pyroferus': {
+    image: require('../../assets/reference/acanthurus-pyroferus-view-2.jpg'), ratio: 500/313,
+    title: "Chocolate_tang_-_Acanthurus_pyroferus.jpg", author: "Brian Gratwicke",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Acanthurus lineatus': {
+    image: require('../../assets/reference/acanthurus-lineatus-view-2.jpg'), ratio: 500/289,
+    title: "Acanthurus_lineatus_2_-_no_watermark.jpg", author: "Ewa Barska",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Acanthurus japonicus': {
+    image: require('../../assets/reference/acanthurus-japonicus-view-2.jpg'), ratio: 500/375,
+    title: "Acanthuridae_Acanthurus_japonicus_1.jpg", author: "NasserHalaweh",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acanthurus nigrofuscus': {
+    image: require('../../assets/reference/acanthurus-nigrofuscus-view-2.jpg'), ratio: 500/334,
+    title: "Acanthurus_nigrofuscus_444456511.jpg", author: "Georgina Jones",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hygrophila difformis': {
+    image: require('../../assets/reference/hygrophila-difformis-view-2.jpg'), ratio: 500/667,
+    title: "Hygrophila_difformis_also_known_as_water_wisteria_Submerged_and_Emmersed_growth_2.jpg", author: "Kephalian",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Odontodactylus scyllarus': {
+    image: require('../../assets/reference/odontodactylus-scyllarus-view-2.jpg'), ratio: 500/333,
+    title: "Odontodactylus_scyllarus_Réunion.jpg", author: "Cédric Péneau",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Proserpinaca palustris': {
+    image: require('../../assets/reference/proserpinaca-palustris-view-2.jpg'), ratio: 500/375,
+    title: "Proserpinaca_palustris_Ocean_County,_New_Jersey.jpg", author: "Michael Ellis",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Scartella cristata': {
+    image: require('../../assets/reference/scartella-cristata-view-2.jpg'), ratio: 500/375,
+    title: "Scartella_cristata_389465652.jpg", author: "Pauline Walsh Jacobson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Egeria densa': {
+    image: require('../../assets/reference/egeria-densa-view-2.jpg'), ratio: 500/308,
+    title: "Egeria_densa_étang_de_Saint-Nolf_14_août_2015a3.JPG", author: "Lamiot",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Forcipiger flavissimus': {
+    image: require('../../assets/reference/forcipiger-flavissimus-view-2.jpg'), ratio: 500/380,
+    title: "Forcipiger_flavissimus_Réunion.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hottonia palustris': {
+    image: require('../../assets/reference/hottonia-palustris-view-2.jpg'), ratio: 500/375,
+    title: "Hottonia_palustris_on_dry_ground.jpg", author: "b.gliwa",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Macropharyngodon bipartitus': {
+    image: require('../../assets/reference/macropharyngodon-bipartitus-view-2.jpg'), ratio: 500/357,
+    title: "Macropharyngodon_bipartitus_initial.jpg", author: "Elisabeth Morcel",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acanthurus nigricauda': {
+    image: require('../../assets/reference/acanthurus-nigricauda-view-2.jpg'), ratio: 500/404,
+    title: "Acanthurus_nigricauda_486804431.jpg", author: "Jan Ebr & Ivana Ebrová",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Acanthurus fowleri': {
+    image: require('../../assets/reference/acanthurus-fowleri-view-2.jpg'), ratio: 500/375,
+    title: "Acanthurus_fowleri.jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Allogalathea elegans': {
+    image: require('../../assets/reference/allogalathea-elegans-view-2.jpg'), ratio: 500/506,
+    title: "Allogalathea_elegans55.jpg", author: "TANAKA Juuyoh ( talk )",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Acropora secale': {
+    image: require('../../assets/reference/acropora-secale-view-2.jpg'), ratio: 500/667,
+    title: "Acropora_secale_(Hard_coral).jpg", author: "Nhobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Aplysia argus': {
+    image: require('../../assets/reference/aplysia-argus-view-2.jpg'), ratio: 500/595,
+    title: "Aplysia_argus_Réunion.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Apistogramma nijsseni': {
+    image: require('../../assets/reference/apistogramma-nijsseni-view-2.jpg'), ratio: 500/662,
+    title: "Apistogramma_nijsseni_mf_mirror.jpg", author: "Sascha Biedermann, composite by MidgleyDJ at en.wikipedia",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Astropyga radiata': {
+    image: require('../../assets/reference/astropyga-radiata-view-2.jpg'), ratio: 500/375,
+    title: "Astropyga_radiata_group.JPG", author: "FredD",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Anableps anableps': {
+    image: require('../../assets/reference/anableps-anableps-view-2.jpg'), ratio: 500/300,
+    title: "Anableps_anableps_01.jpg", author: "H. Zell",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Apolemichthys griffisi': {
+    image: require('../../assets/reference/apolemichthys-griffisi-view-2.jpg'), ratio: 500/411,
+    title: "Apolemichthys_griffisi_353544976.jpg", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Arothron meleagris': {
+    image: require('../../assets/reference/arothron-meleagris-view-2.jpg'), ratio: 500/333,
+    title: "Arothron_meleagris_1.jpg", author: "LASZLO ILYES from Cleveland, Ohio, USA",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Arothron immaculatus': {
+    image: require('../../assets/reference/arothron-immaculatus-view-2.jpg'), ratio: 500/288,
+    title: "Arothron_immaculatus_-_Andrew_Deacon_-_78453348.jpeg", author: "Andrew Deacon",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Anisotremus virginicus': {
+    image: require('../../assets/reference/anisotremus-virginicus-view-2.jpg'), ratio: 500/333,
+    title: "Hemúlido_(Anisotremus_virginicus),_San_Pedro,_Belice,_2025-12-17,_DD_99.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Apistogramma borellii': {
+    image: require('../../assets/reference/apistogramma-borellii-view-2.jpg'), ratio: 500/390,
+    title: "Apistogramma_Borellii_opal.jpg", author: "Waylah",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Bacopa monnieri': {
+    image: require('../../assets/reference/bacopa-monnieri-view-2.jpg'), ratio: 500/494,
+    title: "Bacopa_monnieri_W_IMG_1612.jpg", author: "J.M.Garg",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Bodianus axillaris': {
+    image: require('../../assets/reference/bodianus-axillaris-view-2.jpg'), ratio: 500/333,
+    title: "Pez_puerco_de_axilas_moteadas_(Bodianus_axillaris),_mar_Rojo,_Egipto,_2023-04-17,_DD_87.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cabomba aquatica': {
+    image: require('../../assets/reference/cabomba-aquatica-view-2.jpg'), ratio: 500/282,
+    title: "Cabomba_aquatica_Aubl._(6926161489).jpg", author: "Alex Popovkin, Bahia, Brazil",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Boraras brigittae': {
+    image: require('../../assets/reference/boraras-brigittae-view-2.jpg'), ratio: 500/377,
+    title: "Nano-Aquarium_mit_Boraras_brigittae.JPG", author: "VivienneHarper",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora digitifera': {
+    image: require('../../assets/reference/acropora-digitifera-view-2.jpg'), ratio: 500/375,
+    title: "Acropora_digitifera_Macro_Maldives.jpg", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ceratophyllum demersum': {
+    image: require('../../assets/reference/ceratophyllum-demersum-view-2.jpg'), ratio: 500/375,
+    title: "Ceratophyllum_demersum_-_chiuluan_-_193786712.jpeg", author: "chiuluan",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cephalopholis formosa': {
+    image: require('../../assets/reference/cephalopholis-formosa-view-2.jpg'), ratio: 500/333,
+    title: "Cephalopholis_formosa_325460950.jpg", author: "portioid",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cephalopholis urodeta': {
+    image: require('../../assets/reference/cephalopholis-urodeta-view-2.jpg'), ratio: 500/333,
+    title: "Cephalopholis_urodeta_427267379.jpg", author: "Ioannis Magouras",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cetoscarus bicolor': {
+    image: require('../../assets/reference/cetoscarus-bicolor-view-2.jpg'), ratio: 500/333,
+    title: "Pez_loro_bicolor_(Cetoscarus_bicolor),_Yeda,_Arabia_Saudita,_2025-05-23,_DD_11.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cantherhines pardalis': {
+    image: require('../../assets/reference/cantherhines-pardalis-view-2.jpg'), ratio: 500/375,
+    title: "Cantherhines_pardalis_16124758_(cropped).jpg", author: "Andrew Deacon",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Pocillopora meandrina': {
+    image: require('../../assets/reference/pocillopora-meandrina-view-2.jpg'), ratio: 500/375,
+    title: "Pocillopora_meandrina-tidepool.jpg", author: "Peterwchen",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Anemonia alicemartinae': {
+    image: require('../../assets/reference/anemonia-alicemartinae-view-2.jpg'), ratio: 500/375,
+    title: "Anemonia_alicemartinae_group.jpg", author: "Erasmo Macaya",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Channa micropeltes': {
+    image: require('../../assets/reference/channa-micropeltes-view-2.jpg'), ratio: 500/282,
+    title: "Channa_micropeltes_-_Tête_de_serpent_-_Aqua_Porte_Dorée_01.JPG", author: "Cedricguppy - Loury Cédric",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chromis viridis': {
+    image: require('../../assets/reference/chromis-viridis-view-2.jpg'), ratio: 500/372,
+    title: "Chromis_viridis_mâle_nuptial.JPG", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chelidonura varians': {
+    image: require('../../assets/reference/chelidonura-varians-view-2.jpg'), ratio: 500/471,
+    title: "Chelidonura_varians.jpg", author: "Steve Childs from Lancaster, UK",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chaetodontoplus duboulayi': {
+    image: require('../../assets/reference/chaetodontoplus-duboulayi-view-2.jpg'), ratio: 500/375,
+    title: "Chaetodontoplus_duboulayi_02_by_Line1.JPG", author: "Liné1",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Chrysiptera rollandi': {
+    image: require('../../assets/reference/chrysiptera-rollandi-view-2.jpg'), ratio: 500/333,
+    title: "Damisela_de_Rolland_(Chrysiptera_rollandi),_Anilao,_Filipinas,_2023-08-22,_DD_287.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Colochirus robustus': {
+    image: require('../../assets/reference/colochirus-robustus-view-2.jpg'), ratio: 500/375,
+    title: "Colochirus_robustus1.jpg", author: "Anders Poulsen",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Channa pleurophthalma': {
+    image: require('../../assets/reference/channa-pleurophthalma-view-2.jpg'), ratio: 500/266,
+    title: "Punkt-Schlangenkopf_(Channa_pleurophthalma)_4.jpg", author: "Haplochromis",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hypselodoris bennetti': {
+    image: require('../../assets/reference/hypselodoris-bennetti-view-2.jpg'), ratio: 500/332,
+    title: "Hypselodoris_bennetti_02.jpg", author: "Taso Viglas from Sydney, Australia",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Hypselodoris kanga': {
+    image: require('../../assets/reference/hypselodoris-kanga-view-2.jpg'), ratio: 500/326,
+    title: "Hypselodoris_kanga,_Koh_Phangan_3.jpg", author: "Chaloklum Diving",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Cynotilapia afra': {
+    image: require('../../assets/reference/cynotilapia-afra-view-2.jpg'), ratio: 500/234,
+    title: "Cynotilapia_afra_female.jpg", author: "Alexandra Tyers",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Culcita novaeguineae': {
+    image: require('../../assets/reference/culcita-novaeguineae-view-2.jpg'), ratio: 500/667,
+    title: "Culcita_novaeguineae.jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Cypraea tigris': {
+    image: require('../../assets/reference/cypraea-tigris-view-2.jpg'), ratio: 500/373,
+    title: "Cypraea_tigris_01.JPG", author: "H. Zell",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Coris gaimard': {
+    image: require('../../assets/reference/coris-gaimard-view-2.jpg'), ratio: 500/333,
+    title: "Coris_gaimard_real.jpg", author: "laszlo-photo",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Aplysia fasciata': {
+    image: require('../../assets/reference/aplysia-fasciata-view-2.jpg'), ratio: 500/375,
+    title: "Aplysia_fasciata_-_Mottled_sea_hare_(Sea_slug),_γυμνοσάλιαγκας_θαλάσσης.jpg", author: "Dimitris Siskopoulos from Alexandroupolis, Greece",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Calcinus seurati': {
+    image: require('../../assets/reference/calcinus-seurati-view-2.jpg'), ratio: 500/375,
+    title: "Calcinus_seurati-in_water.jpg", author: "Peterwchen",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Diadema setosum': {
+    image: require('../../assets/reference/diadema-setosum-view-2.jpg'), ratio: 500/375,
+    title: "Diadema_setosum_(Kenya).JPG", author: "FredD",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Epinephelus flavocaeruleus': {
+    image: require('../../assets/reference/epinephelus-flavocaeruleus-view-2.jpg'), ratio: 500/333,
+    title: "Mero_azul_y_amarillo_(Epinephelus_flavocaeruleus),_Mauricio,_2025-09-23,_DD_93.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ecsenius stigmatura': {
+    image: require('../../assets/reference/ecsenius-stigmatura-view-2.jpg'), ratio: 500/500,
+    title: "Ecsenius_stigmatura_in_a_rock.jpg", author: "AggieFish",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Eucidaris tribuloides': {
+    image: require('../../assets/reference/eucidaris-tribuloides-view-2.jpg'), ratio: 500/375,
+    title: "Eucidaris_tribuloides_São_Tomé.jpg", author: "Sylvain Le Bris",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ecsenius lividanalis': {
+    image: require('../../assets/reference/ecsenius-lividanalis-view-2.jpg'), ratio: 500/400,
+    title: "Ecsenius_lividanalis_-_Roger_Rittmaster_-_696431103.jpeg", author: "Roger Rittmaster",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Echinophyllia aspera': {
+    image: require('../../assets/reference/echinophyllia-aspera-view-2.jpg'), ratio: 500/500,
+    title: "Coral_(Echinophyllia_aspera),_mar_Rojo,_Egipto,_2023-04-18,_DD_96.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Gymnothorax miliaris': {
+    image: require('../../assets/reference/gymnothorax-miliaris-view-2.jpg'), ratio: 500/667,
+    title: "Gymnothorax_miliaris_(Goldentail_Moray).jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Gobiodon citrinus': {
+    image: require('../../assets/reference/gobiodon-citrinus-view-2.jpg'), ratio: 500/667,
+    title: "Gobiodon_citrinus2.JPG", author: "I, Photo2222",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Gomphosus varius': {
+    image: require('../../assets/reference/gomphosus-varius-view-2.jpg'), ratio: 500/221,
+    title: "Gomphosus_varius_-_Wilhelma_01.jpg", author: "H. Zell",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Gastromyzon ctenocephalus': {
+    image: require('../../assets/reference/gastromyzon-ctenocephalus-view-2.jpg'), ratio: 500/377,
+    title: "Gastromyzon_ctenocephalus_picture2.jpg", author: "HelinaKa",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Fromia indica': {
+    image: require('../../assets/reference/fromia-indica-view-2.jpg'), ratio: 500/375,
+    title: "Fromia_indica_Maldives.JPG", author: "Frédéric Ducarme",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Favites pentagona': {
+    image: require('../../assets/reference/favites-pentagona-view-2.jpg'), ratio: 500/387,
+    title: "Favites_pentagona.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Euphyllia glabrescens': {
+    image: require('../../assets/reference/euphyllia-glabrescens-view-2.jpg'), ratio: 500/375,
+    title: "Euphyllia_glabrescens_(Hard_coral)_with_polyps_extended.jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Girardinus metallicus': {
+    image: require('../../assets/reference/girardinus-metallicus-view-2.jpg'), ratio: 500/328,
+    title: "Girardinus_metallicus_(metal_girardinus)_(cropped).jpg", author: "Livebearerguy",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Holacanthus bermudensis': {
+    image: require('../../assets/reference/holacanthus-bermudensis-view-2.jpg'), ratio: 500/480,
+    title: "Holacanthus_bermudensis_424606965_(cropped).jpg", author: "James-LaFontaine",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Hippopus hippopus': {
+    image: require('../../assets/reference/hippopus-hippopus-view-2.jpg'), ratio: 500/375,
+    title: "Hippopus_hippopus_Vanuatu_2.jpg", author: "Frédéric Ducarme",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Holacanthus passer': {
+    image: require('../../assets/reference/holacanthus-passer-view-2.jpg'), ratio: 500/333,
+    title: "Pez_ángel_real_(Holacanthus_passer),_Cabo_Pulmo,_Baja_California,_México,_2024-12-19,_DD_67.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Heterandria formosa': {
+    image: require('../../assets/reference/heterandria-formosa-view-2.jpg'), ratio: 500/323,
+    title: "Least_killifish_female_Heterandria_formosa.jpg", author: "Brian Gratwicke",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Heliofungia actiniformis': {
+    image: require('../../assets/reference/heliofungia-actiniformis-view-2.jpg'), ratio: 500/500,
+    title: "Coral_(Heliofungia_actiniformis),_Anilao,_Filipinas,_2023-08-21,_DD_15.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Lysmata amboinensis': {
+    image: require('../../assets/reference/lysmata-amboinensis-view-2.jpg'), ratio: 500/333,
+    title: "Lysmata_amboinensis_cleans_mouth_of_a_Moray_eel.jpg", author: "Brocken Inaglory",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Linckia laevigata': {
+    image: require('../../assets/reference/linckia-laevigata-view-2.jpg'), ratio: 500/375,
+    title: "Linckia_laevigata_Tonga.jpg", author: "dr.scott.mills",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Limnophila sessiliflora': {
+    image: require('../../assets/reference/limnophila-sessiliflora-view-2.jpg'), ratio: 500/366,
+    title: "Limnophila_sessiliflora_(Asian_Ambulia)_in_Hyderabad,_AP_W_IMG_1415.jpg", author: "J.M.Garg",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Melanochromis auratus': {
+    image: require('../../assets/reference/melanochromis-auratus-view-2.jpg'), ratio: 500/328,
+    title: "Melanochromis_auratus_(male).jpg", author: "Vlad Butsky from San Jose, CA, USA",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Macropharyngodon meleagris': {
+    image: require('../../assets/reference/macropharyngodon-meleagris-view-2.jpg'), ratio: 500/375,
+    title: "Leopard_wrasse_juvenile_(Macropharyngodon_meleagris)_(35031451053).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Ludwigia palustris': {
+    image: require('../../assets/reference/ludwigia-palustris-view-2.jpg'), ratio: 500/667,
+    title: "Ludwigia_palustris_258349719.jpg", author: "Alex Abair",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Leporinus fasciatus': {
+    image: require('../../assets/reference/leporinus-fasciatus-view-2.jpg'), ratio: 500/335,
+    title: "Leporinus_fasciatus_205538267.jpg", author: "Whaldener Endo",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Macropharyngodon negrosensis': {
+    image: require('../../assets/reference/macropharyngodon-negrosensis-view-2.jpg'), ratio: 500/330,
+    title: "Black_leopard_wrasse_juvenile_(Macropharyngodon_negrosensis)_(23665966118)_(cropped).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Neocaridina davidi': {
+    image: require('../../assets/reference/neocaridina-davidi-view-2.jpg'), ratio: 500/453,
+    title: "Neocaridina_davidi_shrimplet.jpg", author: "Nayar Ihale Malog",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Naso brevirostris': {
+    image: require('../../assets/reference/naso-brevirostris-view-2.jpg'), ratio: 500/361,
+    title: "Naso_brevirostris_&_Labroides_dimidiatus.jpg", author: "Edward Callaghan",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Neoglyphidodon melas': {
+    image: require('../../assets/reference/neoglyphidodon-melas-view-2.jpg'), ratio: 500/333,
+    title: "Black_damsel_juvenile_(Neoglyphidodon_melas)_(37085134491)_(cropped).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Microspathodon chrysurus': {
+    image: require('../../assets/reference/microspathodon-chrysurus-view-2.jpg'), ratio: 500/375,
+    title: "Damselfish-Microspathodon_chrysurus.jpg", author: "Jaro Nemčok",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Naso elegans': {
+    image: require('../../assets/reference/naso-elegans-view-2.jpg'), ratio: 500/483,
+    title: "Naso_elegans_Oceanopolis.jpg", author: "© Citron",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Metynnis argenteus': {
+    image: require('../../assets/reference/metynnis-argenteus-view-2.jpg'), ratio: 500/400,
+    title: "Silver_dollar_-_Metynnis_argenteus.jpg", author: "Greg Hume",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Nannostomus eques': {
+    image: require('../../assets/reference/nannostomus-eques-view-2.jpg'), ratio: 500/333,
+    title: "Nannostomus_eques_1.jpg", author: "Fajoe",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Neolamprologus multifasciatus': {
+    image: require('../../assets/reference/neolamprologus-multifasciatus-view-2.jpg'), ratio: 500/333,
+    title: "Neolamprologus_multifasciatus_male.JPG", author: "Richard A. Ingebrigtsen",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Neolamprologus leleupi': {
+    image: require('../../assets/reference/neolamprologus-leleupi-view-2.jpg'), ratio: 500/374,
+    title: "Large_Neolamprologus_leleupi.jpg", author: "HblairH",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ostorhinchus compressus': {
+    image: require('../../assets/reference/ostorhinchus-compressus-view-2.jpg'), ratio: 500/346,
+    title: "Ostorhinchus_compressus_JUV_01944.jpg", author: "Ditch Townsend",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Neoglyphidodon nigroris': {
+    image: require('../../assets/reference/neoglyphidodon-nigroris-view-2.jpg'), ratio: 500/375,
+    title: "Scarface_damsel_juvenile_(Neoglyphidodon_nigroris)_(39851325643).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Nymphoides hydrophylla': {
+    image: require('../../assets/reference/nymphoides-hydrophylla-view-2.jpg'), ratio: 500/332,
+    title: "Nymphoides_hydrophylla_7917.jpg", author: "Vengolis",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Fromia monilis': {
+    image: require('../../assets/reference/fromia-monilis-view-2.jpg'), ratio: 500/300,
+    title: "Elegant_Necklace_Starfish_(Fromia_monilis)_(8488880713).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Condylactis gigantea': {
+    image: require('../../assets/reference/condylactis-gigantea-view-2.jpg'), ratio: 500/376,
+    title: "Condylactis_gigantea_(Giant_Anemone-yellow_tip_variation).jpg", author: "Nhobgood ( talk ) Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthastrea rotundoflora': {
+    image: require('../../assets/reference/acanthastrea-rotundoflora-view-2.jpg'), ratio: 500/375,
+    title: "Acanthastrea_rotundoflora_-_Debra_Baker_-_395117593.jpeg", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Fromia polypora': {
+    image: require('../../assets/reference/fromia-polypora-view-2.jpg'), ratio: 500/375,
+    title: "Fromia_polypora_Many_spotted_seastar_PC290516.JPG", author: "Peter Southwood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Holothuria forskali': {
+    image: require('../../assets/reference/holothuria-forskali-view-2.jpg'), ratio: 500/333,
+    title: "Pepino_de_mar_negro_(Holothuria_forskali),_Parque_natural_de_la_Arrábida,_Portugal,_2020-07-31,_DD_102.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Phyllidia elegans': {
+    image: require('../../assets/reference/phyllidia-elegans-view-2.jpg'), ratio: 500/333,
+    title: "Babosa_de_mar_(Phyllidia_elegans),_Anilao,_Filipinas,_2023-08-21,_DD_137.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chromodoris willani': {
+    image: require('../../assets/reference/chromodoris-willani-view-2.jpg'), ratio: 500/500,
+    title: "Babosa_de_mar_(Chromodoris_willani),_Anilao,_Filipinas,_2023-08-21,_DD_146.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hydrocynus goliath': {
+    image: require('../../assets/reference/hydrocynus-goliath-view-2.jpg'), ratio: 500/282,
+    title: "Hydrocynus_goliath_-_Poisson-chien_-_Aqua_porte_Dorée_05.JPG", author: "Cedricguppy - Loury Cédric",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Goniopora columna': {
+    image: require('../../assets/reference/goniopora-columna-view-2.jpg'), ratio: 500/422,
+    title: "Goniopora_columna.jpg", author: "Chaloklum Diving",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Chromodoris annae': {
+    image: require('../../assets/reference/chromodoris-annae-view-2.jpg'), ratio: 500/500,
+    title: "Babosas_de_mar_(Chromodoris_annae),_Anilao,_Filipinas,_2023-08-21,_DD_123-124_FS.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora nasuta': {
+    image: require('../../assets/reference/acropora-nasuta-view-2.jpg'), ratio: 500/375,
+    title: "Acropora_nasuta_(Hard_coral).jpg", author: "Nhobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Marsilea minuta': {
+    image: require('../../assets/reference/marsilea-minuta-view-2.jpg'), ratio: 500/375,
+    title: "Fig._04_Marsilea_minuta.jpg", author: "Ruppia2000",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Ophiocoma echinata': {
+    image: require('../../assets/reference/ophiocoma-echinata-view-2.jpg'), ratio: 500/375,
+    title: "Ophiocoma_echinata_on_Agelas_clathordes.jpg", author: "LASZLO ILYES (laszlo-photo) from Cleveland, Ohio, USA",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Poecilia wingei': {
+    image: require('../../assets/reference/poecilia-wingei-view-2.jpg'), ratio: 500/333,
+    title: "Campoma_Bridge_number_28_Poecilia_Wingei.jpg", author: "Dgrummon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pelvicachromis pulcher': {
+    image: require('../../assets/reference/pelvicachromis-pulcher-view-2.jpg'), ratio: 500/375,
+    title: "Pelvicachromis_Pulcher.JPG", author: "Aquakeeper14",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Petenia splendida': {
+    image: require('../../assets/reference/petenia-splendida-view-2.jpg'), ratio: 500/375,
+    title: "Petenia_splendida.jpg", author: "© Citron",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Plectorhinchus chaetodonoides': {
+    image: require('../../assets/reference/plectorhinchus-chaetodonoides-view-2.jpg'), ratio: 500/375,
+    title: "Harlequin_sweetlips_(Plectorhinchus_chaetodonoides).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Poecilia velifera': {
+    image: require('../../assets/reference/poecilia-velifera-view-2.jpg'), ratio: 500/375,
+    title: "Poecilia_velifera.jpg", author: "Massysmith",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Paretroplus menarambo': {
+    image: require('../../assets/reference/paretroplus-menarambo-view-2.jpg'), ratio: 500/350,
+    title: "Paretroplus_menarambo.jpg", author: "Bjoertvedt",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Pholidichthys leucotaenia': {
+    image: require('../../assets/reference/pholidichthys-leucotaenia-view-2.jpg'), ratio: 500/333,
+    title: "Hal_-Pholidichthys_leucotaenia_-_1.jpg", author: "Emőke Dénes",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Plerogyra sinuosa': {
+    image: require('../../assets/reference/plerogyra-sinuosa-view-2.jpg'), ratio: 500/373,
+    title: "Plerogyra_sinuosa-1.jpg", author: "Oceanamazon",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Plectorhinchus lineatus': {
+    image: require('../../assets/reference/plectorhinchus-lineatus-view-2.jpg'), ratio: 500/375,
+    title: "Plectorhinchus_lineatus02.jpg", author: "Víctor Cebollada",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Phallichthys tico': {
+    image: require('../../assets/reference/phallichthys-tico-view-2.jpg'), ratio: 500/373,
+    title: "Phallichthys_tico_-_José_Fabricio_Vargas_Murillo.jpg", author: "José Fabricio Vargas Murillo",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Pseudobalistes fuscus': {
+    image: require('../../assets/reference/pseudobalistes-fuscus-view-2.jpg'), ratio: 500/333,
+    title: "Blue_Triggerfish_-_Pseudobalistes_fuscus.jpg", author: "Francois Libert",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Polypterus senegalus': {
+    image: require('../../assets/reference/polypterus-senegalus-view-2.jpg'), ratio: 500/319,
+    title: "Polypterus_senegalus_-_Senegal-Flösselhecht,_close_up.jpg", author: "5snake5",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Pristella maxillaris': {
+    image: require('../../assets/reference/pristella-maxillaris-view-2.jpg'), ratio: 500/500,
+    title: "Pristella_maxillaris.jpg", author: "Richard Bartz, Munich Makro Freak",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Polypterus ornatipinnis': {
+    image: require('../../assets/reference/polypterus-ornatipinnis-view-2.jpg'), ratio: 500/299,
+    title: "Polypterus_ornatipinnis_VA_01.jpg", author: "Bloopityboop",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pomacanthus maculosus': {
+    image: require('../../assets/reference/pomacanthus-maculosus-view-2.jpg'), ratio: 500/311,
+    title: "Pomacanthus_maculosus_-_Wilhelma_01.jpg", author: "H. Zell",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Pomacanthus zonipectus': {
+    image: require('../../assets/reference/pomacanthus-zonipectus-view-2.jpg'), ratio: 500/375,
+    title: "Pomacanthus_zonipectus.jpg", author: "LASZLO ILYES from Cleveland, Ohio, USA",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Pomacanthus semicirculatus': {
+    image: require('../../assets/reference/pomacanthus-semicirculatus-view-2.jpg'), ratio: 500/397,
+    title: "Pomacanthus_semicirculatus_3.jpg", author: "Stan Shebs",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Macrodactyla doreensis': {
+    image: require('../../assets/reference/macrodactyla-doreensis-view-2.jpg'), ratio: 500/416,
+    title: "Anémona_(Radianthus_doreensis),_Anilao,_Filipinas,_2023-08-24,_DD_178.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  },
+  {
+  'Calcinus laevimanus': {
+    image: require('../../assets/reference/calcinus-laevimanus-view-3.jpg'), ratio: 500/395,
+    title: "Calcinus_laevimanus_Réunion.jpg", author: "Philippe Boujon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Pomacentrus pavo': {
+    image: require('../../assets/reference/pomacentrus-pavo-view-3.jpg'), ratio: 500/392,
+    title: "Pomacentrus_pavo,_Emily_Bay,_Kingston_2899,_Norfolk_Island_imported_from_iNaturalist_photo_509494160_(cropped).jpg", author: "(c) Susan Prior, some rights reserved (CC BY)",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Dascyllus albisella': {
+    image: require('../../assets/reference/dascyllus-albisella-view-3.jpg'), ratio: 500/363,
+    title: "Dascyllus_albisella_juvenile.jpg", author: "Brocken Inaglory",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Dascyllus reticulatus': {
+    image: require('../../assets/reference/dascyllus-reticulatus-view-3.jpg'), ratio: 500/375,
+    title: "Dascyllus_reticulatus_(Reticulated_dascyllus)_in_Acropora_loripa_(Hard_coral).jpg", author: "Nhobgood Nick Hobgood",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Eleocharis acicularis': {
+    image: require('../../assets/reference/eleocharis-acicularis-view-3.jpg'), ratio: 500/333,
+    title: "Eleocharis_acicularis_plant_(02).jpg", author: "NatureShutterbug",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Pterois miles': {
+    image: require('../../assets/reference/pterois-miles-view-3.jpg'), ratio: 500/500,
+    title: "Pez_fuego_diablo_(Pterois_miles),_Temple,_Sharm_el-Sheij,_Egipto,_2022-03-26,_DD_19.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Stichodactyla gigantea': {
+    image: require('../../assets/reference/stichodactyla-gigantea-view-3.jpg'), ratio: 500/375,
+    title: "Stichodactyla_gigantea,_Reunión.jpg", author: "Ryan McMinds",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Heteractis magnifica': {
+    image: require('../../assets/reference/heteractis-magnifica-view-3.jpg'), ratio: 500/300,
+    title: "Magnificent_Sea_Anemone_(retracted)_(Heteractis_magnifica)_with_Western_Clown_Anemonefishes_(Amphiprion_ocellaris)_(8455613925).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Pygoplites diacanthus': {
+    image: require('../../assets/reference/pygoplites-diacanthus-view-3.jpg'), ratio: 500/325,
+    title: "Pygoplites_diacanthus_01.jpg", author: "H. Zell",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Tridacna maxima': {
+    image: require('../../assets/reference/tridacna-maxima-view-3.jpg'), ratio: 500/375,
+    title: "Tridacna_maxima_Thiladhoo.JPG", author: "Ahmed Abdul Rahman",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Mayaca fluviatilis': {
+    image: require('../../assets/reference/mayaca-fluviatilis-view-3.jpg'), ratio: 500/375,
+    title: "Mayaca_fluviatilis_flower.jpg", author: "João Medeiros",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Egeria densa': {
+    image: require('../../assets/reference/egeria-densa-view-3.jpg'), ratio: 500/403,
+    title: "Egeria_densa_étang_de_Saint-Nolf_14_août_2015b3.JPG", author: "Lamiot",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Forcipiger flavissimus': {
+    image: require('../../assets/reference/forcipiger-flavissimus-view-3.jpg'), ratio: 500/477,
+    title: "Forcipiger_flavissimus_in_kona.jpg", author: "Brocken Inaglory",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Monocirrhus polyacanthus': {
+    image: require('../../assets/reference/monocirrhus-polyacanthus-view-3.jpg'), ratio: 500/333,
+    title: "Monocirrhus_polyacanthus_02.jpg", author: "myself",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Paracirrhites forsteri': {
+    image: require('../../assets/reference/paracirrhites-forsteri-view-3.jpg'), ratio: 500/342,
+    title: "Blackside_Hawkfish_Paracirrhites_forsteri_(7944158124).jpg", author: "Bernard DUPONT from FRANCE",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Tropheus duboisi': {
+    image: require('../../assets/reference/tropheus-duboisi-view-3.jpg'), ratio: 500/375,
+    title: "Tropheus_duboisi_by_Alexander_Langer.jpg", author: "Alexander Langer",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Cynarina lacrymalis': {
+    image: require('../../assets/reference/cynarina-lacrymalis-view-3.jpg'), ratio: 500/500,
+    title: "Coral_(Cynarina_lacrymalis),_Zanzíbar,_Tanzania,_2024-06-01,_DD_26.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acanthurus achilles': {
+    image: require('../../assets/reference/acanthurus-achilles-view-3.jpg'), ratio: 500/333,
+    title: "Acanthurus_achilles_352489336.jpg", author: "cello caruso-turiello",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Acanthurus leucosternon': {
+    image: require('../../assets/reference/acanthurus-leucosternon-view-3.jpg'), ratio: 500/333,
+    title: "Pez_cirujano_azul_cielo_(Acanthurus_leucosternon),_Zanzíbar,_Tanzania,_2024-05-29,_DD_31.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acanthurus coeruleus': {
+    image: require('../../assets/reference/acanthurus-coeruleus-view-3.jpg'), ratio: 500/517,
+    title: "Acanthurus_coeruleus_(blue_tang)_(San_Salvador_Island,_Bahamas)_5_(15962615858).jpg", author: "James St. John",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Acanthurus pyroferus': {
+    image: require('../../assets/reference/acanthurus-pyroferus-view-3.jpg'), ratio: 500/375,
+    title: "Acanthurus_pyroferus_Juvenil_(cropped).jpg", author: "Rick Stuart-Smith / Reef life Survey",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Acanthurus lineatus': {
+    image: require('../../assets/reference/acanthurus-lineatus-view-3.jpg'), ratio: 500/375,
+    title: "Acanthurus_lineatus,_Kisite,_Lungalunga,_KE-KW,_KE_imported_from_iNaturalist_photo_28716595.jpg", author: "(c) Ewout Knoester, some rights reserved (CC BY-SA)",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acanthurus japonicus': {
+    image: require('../../assets/reference/acanthurus-japonicus-view-3.jpg'), ratio: 500/281,
+    title: "Acanthurus_japonicus.jpg", author: "Divervincent",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthurus nigrofuscus': {
+    image: require('../../assets/reference/acanthurus-nigrofuscus-view-3.jpg'), ratio: 500/281,
+    title: "Acanthurus_nigrofuscus_501753049.jpg", author: "Thomas Irvine",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Acanthurus nigricauda': {
+    image: require('../../assets/reference/acanthurus-nigricauda-view-3.jpg'), ratio: 500/295,
+    title: "Blackstreak_Surgeonfish_-_Acanthurus_nigricauda.jpg", author: "Francois Libert",
+    license: 'CC BY-SA 2.0', terms: 'https://creativecommons.org/licenses/by-sa/2.0',
+  },
+  'Allogalathea elegans': {
+    image: require('../../assets/reference/allogalathea-elegans-view-3.jpg'), ratio: 500/333,
+    title: "Allogalathea_elegans_2.jpg", author: "Eliot Ferguson",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Astropyga radiata': {
+    image: require('../../assets/reference/astropyga-radiata-view-3.jpg'), ratio: 500/375,
+    title: "Astropyga_radiata,_black_and_red.JPG", author: "FredD",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Anableps anableps': {
+    image: require('../../assets/reference/anableps-anableps-view-3.jpg'), ratio: 500/342,
+    title: "Anableps_anableps_(largescale_four-eyed_fish)_1_(15100040783).jpg", author: "James St. John",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Arothron meleagris': {
+    image: require('../../assets/reference/arothron-meleagris-view-3.jpg'), ratio: 500/333,
+    title: "Botete_negro_(Arothron_meleagris),_Cabo_Pulmo,_Baja_California,_México,_2024-12-19,_DD_09.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Arothron immaculatus': {
+    image: require('../../assets/reference/arothron-immaculatus-view-3.jpg'), ratio: 500/375,
+    title: "Arothron_immaculatus_280554504.jpg", author: "Ewout Knoester",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Anisotremus virginicus': {
+    image: require('../../assets/reference/anisotremus-virginicus-view-3.jpg'), ratio: 500/421,
+    title: "Anisotremus_virginicus_photo.jpg", author: "cralize",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Apistogramma agassizii': {
+    image: require('../../assets/reference/apistogramma-agassizii-view-3.jpg'), ratio: 500/375,
+    title: "Apistogramma_agassizii_(Wroclaw_zoo)-2.JPG", author: "Guérin Nicolas ( messages )",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Bodianus axillaris': {
+    image: require('../../assets/reference/bodianus-axillaris-view-3.jpg'), ratio: 500/333,
+    title: "Pez_puerco_de_axilas_moteadas_(Bodianus_axillaris),_Mahé,_Seychelles,_2025-09-10,_DD_176.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cabomba aquatica': {
+    image: require('../../assets/reference/cabomba-aquatica-view-3.jpg'), ratio: 500/667,
+    title: "Cabomba_aquatica_at_Sharjah.jpg", author: "Ranjith-chemmad",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Ceratophyllum demersum': {
+    image: require('../../assets/reference/ceratophyllum-demersum-view-3.jpg'), ratio: 500/467,
+    title: "Ceratophyllum_demersum_s._str._sl3.jpg", author: "Stefan.lefnaer",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Cephalopholis formosa': {
+    image: require('../../assets/reference/cephalopholis-formosa-view-3.jpg'), ratio: 500/375,
+    title: "Cephalopholis_formosa_326872457.jpg", author: "portioid",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cephalopholis urodeta': {
+    image: require('../../assets/reference/cephalopholis-urodeta-view-3.jpg'), ratio: 500/311,
+    title: "Cephalopholis_urodeta_523286484.jpg", author: "Bernard DUPONT",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cetoscarus bicolor': {
+    image: require('../../assets/reference/cetoscarus-bicolor-view-3.jpg'), ratio: 500/301,
+    title: "Zweifarben-Papageifisch_(Cetoscarus_bicolor)_im_Roten_Meer_DSCF4008WI.jpg", author: "Kora27",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  },
+];
+
+export function viewsFor(species: string): Credit[] {
+  return [photos, ...additionalViews].map(set => set[species]).filter((credit): credit is Credit => !!credit);
+}

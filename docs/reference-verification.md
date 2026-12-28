@@ -1,5 +1,32 @@
 # Reference Library verification register
 
+Edition 6 | Milestone B | Beta 0.9.2 build 4
+
+The new [registry records](../src/data/registry-edition.ts) contain 123 Scleractinia and 140 other marine invertebrates. Each entry retains the accepted marine species, family, order and WoRMS AphiaID. The supplier [plant and equipment records](../src/data/supplier-edition.ts) include source URLs per listing. Ratings come from EHEIM en_GB and require regional review. FishBase lengths retain SL, FL or TL.
+
+[Compatibility inputs](../src/data/compatibility.ts) match 566 marine listings by URL and original species label. Of these, 383 carry a reef statement and 262 carry a minimum tank volume. Missing fields remain null. No pairwise compatibility, dosing, control or stocking rules are enabled.
+
+### Review of the 12 supplier names
+
+These records remain unconfirmed. Preserve the original label, search identity and photograph mapping until an authoritative cross-reference links the listing to the intended species. Two labels remain ambiguous. No proposed spelling is treated as a confirmed synonym.
+
+| Original label | Candidate for review |
+| --- | --- |
+| Astraea tecta | Unresolved |
+| Echinaster echinophorus | [Echinaster (Othilia) echinophorus](https://www.marinespecies.org/aphia.php?p=taxdetails&id=178748) |
+| Euphyllia parancora | [Fimbriaphyllia paraancora](https://www.marinespecies.org/aphia.php?p=taxdetails&id=1048076) |
+| Heterocentrotus mammilatus | [Heterocentrotus mamillatus](https://www.marinespecies.org/aphia.php?p=taxdetails&id=568045) |
+| Linckia teres | Unresolved |
+| Ophiolepsis superba | [Ophiolepis superba](https://www.marinespecies.org/aphia.php?p=taxdetails&id=213464) |
+| Paracentropyge colini | [Centropyge colini](https://www.marinespecies.org/aphia.php?p=taxdetails&id=278832) |
+| Paragobius lacunicolus | [Paragobiodon lacunicola](https://www.marinespecies.org/aphia.php?p=taxdetails&id=402893) |
+| Pavona decussatus | [Pavona decussata](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207320) |
+| Protoreaster linckii | [Protoreaster lincki](https://www.marinespecies.org/aphia.php?p=taxdetails&id=213286) |
+| Turbo fluctuosa | [Turbo fluctuosus](https://www.marinespecies.org/aphia.php?p=taxdetails&id=413380) |
+| Valencienna bella | [Valenciennea bella](https://www.marinespecies.org/aphia.php?p=taxdetails&id=277028) |
+
+## Prior evidence
+
 Edition 5 | 27 December 2026 | Beta 0.9.2 build 4
 
 ## Manufacturer checks

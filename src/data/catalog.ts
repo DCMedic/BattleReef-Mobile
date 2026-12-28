@@ -5,7 +5,10 @@ import { marine } from './marine-edition';
 import { fishBase } from './fishbase-edition';
 import { retail } from './retail-edition';
 
-export const edition = 5;
+import { candidates, registry } from './registry-edition';
+import { cultivars, eheim } from './supplier-edition';
+
+export const edition = 6;
 export const reviewed = '2026-12-27';
 
 type Identity = { name: string; aliases: string; source: string };
@@ -250,9 +253,23 @@ export const catalog: readonly Profile[] = [
     const url = 'https://www.liveaquaria.com/products/' + slug;
     const accepted = acceptedNames[species];
     const care = marineCare(species, kind, text, url);
+    const candidate = candidates[species];
+    if (candidate) care.text += '\nPossible registry match · ' + candidate[0] + ' (unconfirmed)';
     if (accepted) care.text += '\nWoRMS accepted name · ' + accepted;
     return stock(name, species, accepted ?? '', 'Marine', kind, url, care);
   }),
+  ...registry.map(([species, kind, family, order, id]) => {
+    const url = 'https://www.marinespecies.org/aphia.php?p=taxdetails&id=' + id;
+    return stock(species, species, family + ' ' + order, 'Marine', kind, url, {
+      scope: 'WoRMS identification', url,
+      text: 'Family · ' + family + '\nOrder · ' + order + '\nAphiaID · ' + id +
+        '\nIdentification only. Captive care and compatibility have not been assessed.',
+    });
+  }),
+  ...cultivars.map(([name, label, url, text]) => stock(name, label, '', 'Freshwater', 'plant', url,
+    { scope: 'Supplier plant guidance', url, text })),
+  ...eheim.map(([model, kind, ratings, url]) => gear('EHEIM', model, kind,
+    'European specifications · Verify local voltage and frequency before use.', kind, url, ratings)),
   ...retail.map(([brand, model, kind, detail, ratings, slug]) => ({
     ...gear(brand, model, kind, detail, 'BRS', 'https://www.bulkreefsupply.com/' + slug, ratings),
     ...(manufacturerSources[model] ? { manufacturerSource: manufacturerSources[model] } : {}),
