@@ -189,6 +189,13 @@ const { chromium } = require('playwright');
     const fish = p.getByPlaceholder('e.g. Yellow Tang');
     await fish.waitFor();
     // The web preview serves bundled static assets over localhost.
+    await fish.fill('Achilles Tang');
+    await wait('Achilles Tang');
+    await click('View profile');
+    await wait('Supplier guidance');
+    await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500));
+    await show('chart-library-achilles');
+    await click('Hide profile');
     await fish.fill('Clark');
     await click('View profile');
     await wait('Group guidance');

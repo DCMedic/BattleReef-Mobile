@@ -1,8 +1,9 @@
 import type { EquipmentKind, LivestockKind } from '../domain/models';
 
 import { additionalCare, fish, guidance, plants, type Care } from './reference-edition';
+import { marine } from './marine-edition';
 
-export const edition = 2;
+export const edition = 3;
 export const reviewed = '2026-12-27';
 
 type Identity = { name: string; aliases: string; source: string };
@@ -133,4 +134,34 @@ export const catalog: readonly Profile[] = [
     'Circulation · ' + v + ' US gal/h', 'wavemaker', 'https://fluvalaquatics.com/es/en/product/cp4-circulation-pump/')),
   ...['S2','M2','L2'].map((m,i) => gear(eco, 'Vectra ' + m, 'pump',
     'Return pump · ' + [1400,2000,3100][i] + ' US gal/h', 'DC return', 'https://ecotechmarine.com/vectra')),
+  ...marine.map(([name, species, kind, text, slug]) => {
+    const url = 'https://www.liveaquaria.com/products/' + slug;
+    const scope = kind === 'coral' ? 'Trade variety' : 'Supplier guidance';
+    return stock(name, species, '', 'Marine', kind, url, { scope, text, url });
+  }),
+  ...[35,55,75,110].map((v,i) => gear('Seachem', 'Tidal ' + v, 'filtration',
+    'Hang-on filter · up to ' + v + ' US gal', 'HOB power filter', 'https://www.seachem.com/tidal-compare.php',
+    'Rated flow · ' + [130,250,350,450][i] + ' US gal/h')),
+  ...[30,50,70].map((v,i) => gear('Fluval', 'C' + (i+2), 'filtration',
+    'Clip-on filter · up to ' + v + ' US gal', 'HOB power filter', fluval + 'c-series-clip-on-filters')),
+  ...[101,202,402].map((m,i) => gear('Fluval', 'A' + m, 'pump',
+    'Air pump · ' + ['90–110','180–220','330–370'][i] + ' L/h', 'aeration', fluval + 'a-series')),
+  ...[10,25,50].map((w,i) => gear('Fluval', 'P' + w, 'heater',
+    w + ' W · up to ' + [3,6,15][i] + ' US gal', 'submersible heater', fluval + 'p-series-heaters')),
+  ...watts.map((w,i) => gear('Fluval', 'T' + w, 'heater',
+    w + ' W · up to ' + [15,30,45,65,80][i] + ' US gal', 'electronic heater', fluval + 't-series-heaters')),
+  ...[12,18,27,35].map((w,i) => gear('Fluval', 'Aquasky 3.0 ' + w + 'W', 'lighting',
+    'LED · ' + w + ' W · ' + ['15–24.5','24.25–36.5','36–48.25','48.25–60.5'][i] + ' in', 'LED', fluval + 'aquasky-3-0')),
+  ...[22,32,46,59].map((w,i) => gear('Fluval', 'Marine 3.0 ' + w + 'W', 'lighting',
+    'LED · ' + w + ' W · ' + ['15–24','24–36','36–48','48–60'][i] + ' in', 'reef LED', fluval + 'marine-3-0')),
+  ...['Reef','Plant'].flatMap(line => [22,32,46,59].map((w,i) => gear('Fluval', line + ' 4.0 ' + w + 'W', 'lighting',
+    'LED · ' + w + ' W · ' + ['15–24','23–35','35–49','46.25–61'][i] + ' in', 'LED', fluval + line.toLowerCase() + '-4-0'))),
+  ...[60,90,120,150].map((m,i) => gear('Fluval', 'Plant Pro ' + m, 'lighting',
+    'LED · ' + [38,60,90,120][i] + ' W · ' + ['15–23.5','23.25–34','35–48.25','46.25–60.5'][i] + ' in', 'planted LED', fluval + 'plant-pro')),
+  gear('Fluval', 'Reef 4.0 Nano', 'lighting', 'LED · 25 W', 'marine LED', fluval + 'reef-4-0-nano'),
+  gear('Fluval', 'Plant 4.0 Nano', 'lighting', 'LED · 20 W', 'planted LED', fluval + 'plant-4-0-led-nano-20w'),
+  gear('Fluval', 'Plant 3.0 Nano', 'lighting', 'LED · 15 W', 'planted LED', fluval + 'plant-3-0-nano'),
+  ...['0.5','1.0','1.5','2.0','2.5','3.0','3.5','4.0','5.0'].map((m,i) => gear('Sicce', 'Syncra Silent ' + m, 'pump',
+    'Maximum flow · ' + [700,950,1350,2150,2400,2700,2500,3500,5000][i] + ' L/h', 'return pump',
+    'https://www.sicce.com/en/products/multifunction-pumps/syncra-silent.html', 'Ratings for 230–240 V, 50 Hz models.')),
 ];

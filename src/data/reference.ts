@@ -13,8 +13,10 @@ export async function loadProfiles(db: SQLiteDatabase, category: Profile['catego
     'SELECT payload FROM reference_profiles WHERE edition = ? AND category = ? ORDER BY name', edition, category);
   let rows = await read();
   if (rows.length !== seed.length) {
-    await db.runAsync('INSERT OR REPLACE INTO reference_profiles VALUES ' + seed.map(() => '(?,?,?,?)').join(','),
-      ...seed.flatMap(item => [edition, category, item.name, JSON.stringify(item)]));
+    // Keep the bind count constant even on SQLite builds with a 999-variable limit.
+    await db.runAsync(`INSERT OR REPLACE INTO reference_profiles (edition, category, name, payload)
+      SELECT ?, ?, json_extract(value, '$.name'), value FROM json_each(?)`,
+      edition, category, JSON.stringify(seed));
     rows = await read();
   }
   return rows.map(row => JSON.parse(row.payload) as Profile);
