@@ -11,10 +11,25 @@ type Credit = {
 
 // Existing Commons thumbnails. No modifications to the photographs.
 export const photos: Partial<Record<string, Credit>> = {
+  "Lysimachia nummularia 'Aurea'": {
+    image: require('../../assets/reference/lysimachia-nummularia-aurea-g.jpg'), ratio: 600/800,
+    title: "Lysimachia_nummularia_Aurea_submers.jpg", author: "AquariaNR",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
   'Acanthophyllia deshayesiana': {
     image: require('../../assets/reference/acanthophyllia-deshayesiana-g.jpg'), ratio: 500/360,
     title: "Acanthophyllia_deshayesiana.jpg", author: "Oceanamazon",
     license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Anubias barteri var. glabra': {
+    image: require('../../assets/reference/anubias-barteri-var-glabra-g.jpg'), ratio: 500/750,
+    title: "Anubias_barteri_var._glabra-Jardin_botanique_de_Berlin_(2).jpg", author: "Ji-Elle",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Anubias barteri var. nana': {
+    image: require('../../assets/reference/anubias-barteri-var-nana-g.jpg'), ratio: 500/321,
+    title: "Anubias_barteri_var._nana.jpg", author: "Abhik.Mazumdar.73",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
   },
   'Benthochromis tricoti': {
     image: require('../../assets/reference/benthochromis-tricoti-g.jpg'), ratio: 640/389,
@@ -45,6 +60,11 @@ export const photos: Partial<Record<string, Credit>> = {
     image: require('../../assets/reference/hydrolycus-scomberoides-g.jpg'), ratio: 1000/1000,
     title: "Hydrolycus_scomberoides_by_OpenCage.jpg", author: "OpenCage",
     license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5/',
+  },
+  'Lilaeopsis novae-zelandiae': {
+    image: require('../../assets/reference/lilaeopsis-novae-zelandiae-g.jpg'), ratio: 500/375,
+    title: "Lilaeopsis_novae-zelandiae_2019-04-28_05.jpg", author: "Agnieszka Kwiecień, Nova",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
   },
   'Osteogaster aenea': {
     image: require('../../assets/reference/osteogaster-aenea-g.jpg'), ratio: 500/345,

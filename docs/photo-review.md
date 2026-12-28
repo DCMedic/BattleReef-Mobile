@@ -1,6 +1,6 @@
 # Unillustrated livestock | Edition 10
 
-350 entries across 282 labels need photographs. The last column identifies the catalog record only. It grants no image rights.
+346 entries across 278 labels need photographs. The last column identifies the catalog record only. It grants no image rights.
 
 For an exact variety request a matching photograph with author, source, license, attribution wording and commercial redistribution rights for offline copies. Obtain direct identification evidence for disputed listings first. For an unambiguous species an identified taxon photograph can illustrate the species across listings. Do not claim that a species photo depicts a particular cultivar.
 
@@ -284,8 +284,6 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | plant | Alternanthera reineckii 'Purple' | Alternanthera reineckii 'Purple' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Alternantherareineckii%27Purple%27(30054)/22975) |
 | plant | Alternanthera reineckii 'Red Ruby' | Alternanthera reineckii 'Red Ruby' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Alternantherareineckii%C2%B4RedRuby%C2%B4(30477)/29993) |
 | plant | Alternanthera reineckii 'Red' | Alternanthera reineckii 'Red' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Alternantherareineckii%27Red%27(107)/27802) |
-| plant | Anubias barteri var. glabra | Anubias barteri var. glabra | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasbarterivar.glabra(30509)/30165) |
-| plant | Anubias barteri var. nana | Anubias barteri var. nana | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasbarterivar.nana(115)/27930) |
 | plant | Anubias barteri var. nana 'Stardust' | Anubias barteri var. nana 'Stardust' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubias%C2%A0barteri%C2%A0var.%C2%A0nana%C2%A0%27Stardust%27(30611)/31036) |
 | plant | Anubias gracilis | Anubias gracilis | Species photo | [Listing or record](https://tropica.com/products/anubias-gracilis-101d) |
 | plant | Anubias nana 'Bigfoot' | Anubias nana 'Bigfoot' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasnana%27Bigfoot%27(30277)/22979) |
@@ -336,11 +334,9 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | plant | Hygrophila lancea 'Araguaia' | Hygrophila lancea | Species photo | [Listing or record](https://tropica.com/products/hygrophila-lancea-araguaia) |
 | plant | Hygrophila odora 'Difformis' | Hygrophila odora | Species photo | [Listing or record](https://tropica.com/products/hygrophila-odora-difformis-051d-tc) |
 | plant | Hygrophila polysperma 'Sunset' | Hygrophila polysperma 'Sunset' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Hygrophilapolysperma%27Sunset%27(221)/27885) |
-| plant | Micro Sword | Lilaeopsis novae-zelandiae | Exact trade or cultivar photo | [Listing or record](https://www.liveaquaria.com/products/micro-sword) |
 | plant | Limnophila hippuridoides | Limnophila hippuridoides | Species photo | [Listing or record](https://tropica.com/products/limnophila-hippuridoides) |
 | plant | Cardinal Plant | Lobelia cardinalis "Dwarf" | Exact trade or cultivar photo | [Listing or record](https://www.liveaquaria.com/products/cardinal-plant) |
 | plant | Lomariopsis lineata | Lomariopsis lineata | Species photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Lomariopsislineata(30276)/27959) |
-| plant | Lysimachia nummularia 'Aurea' | Lysimachia nummularia 'Aurea' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Lysimachianummularia%27Aurea%27(226)/27902) |
 | plant | Micranthemum tweediei 'Monte Carlo' | Micranthemum tweediei | Species photo | [Listing or record](https://tropica.com/products/micranthemum-tweediei-monte-carlo-025-tc) |
 | plant | Microsorum pteropus 'Narrow Leaf' | Microsorum pteropus 'Narrow Leaf' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Microsorumpteropus%27NarrowLeaf%27Spiderwood(944pedia)/30274) |
 | plant | Nymphaea lotus 'Red' | Nymphaea lotus 'Red' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Nymphaealotus%27Red%27(726)/23029) |
