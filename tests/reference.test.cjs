@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { DatabaseSync } = require('node:sqlite');
-const { catalog } = require('../src/data/catalog.ts');
+const { catalog, edition } = require('../src/data/catalog.ts');
 const { loadProfiles, matches } = require('../src/data/reference.ts');
 
 test('offline seed is repeatable, repairs missing entries and keeps inventory separate', async t => {
@@ -15,7 +15,7 @@ test('offline seed is repeatable, repairs missing entries and keeps inventory se
   sql.exec("CREATE TABLE livestock(name TEXT); INSERT INTO livestock VALUES ('My fish'); PRAGMA user_version = 11");
   for (const category of ['livestock', 'equipment']) {
     const first = await loadProfiles(db,category);
-    assert.equal(first.length,category === 'livestock' ? 696 : 304);
+    assert.equal(first.length,category === 'livestock' ? 1126 : 374);
     assert.ok(first.every(p => p.category === category && p.source.startsWith('https://')));
     assert.deepEqual(await loadProfiles(db,category),first);
     sql.prepare('DELETE FROM reference_profiles WHERE name = ?').run(first[0].name);
@@ -44,7 +44,7 @@ test('scientific names, aliases, punctuation, typos and model fragments', () => 
 
 test('source coverage, plant cultivars and model-specific ratings', () => {
   const find = name => catalog.find(p => p.name === name);
-  assert.equal(new Set(catalog.map(p => p.name)).size,1000);
+  assert.equal(new Set(catalog.map(p => p.name)).size,1500);
   for (const item of catalog) {
     assert.equal(new URL(item.source).protocol,'https:');
     if (item.category === 'livestock') assert.ok(item.care?.text,item.name);
@@ -59,9 +59,9 @@ test('source coverage, plant cultivars and model-specific ratings', () => {
 
 test('marine entries retain supplier scope, care flags and distinct varieties', () => {
   const entries = catalog.filter(p => p.source.startsWith('https://www.liveaquaria.com/products/'));
-  assert.equal(new Set(entries.map(p => p.source)).size,500);
+  assert.equal(new Set(entries.map(p => p.source)).size,566);
   assert.ok(entries.every(p => p.habitat === 'Marine' && p.care.url.startsWith('https://')));
-  for (const [kind,count] of [['fish',235],['coral',165],['invertebrate',100]]) {
+  for (const [kind,count] of [['fish',235],['coral',225],['invertebrate',106]]) {
     assert.equal(entries.filter(p => p.kind === kind).length,count);
   }
   assert.match(matches(entries,'Acanthurus achilles')[0].care.text,/Expert Only/);
@@ -73,8 +73,8 @@ test('marine entries retain supplier scope, care flags and distinct varieties', 
 
 test('retailer models retain source, model ratings and independent care references', () => {
   const models = catalog.filter(p => p.source.startsWith('https://www.bulkreefsupply.com/'));
-  assert.equal(models.length,200);
-  assert.equal(new Set(models.map(p => p.source)).size,200);
+  assert.equal(models.length,270);
+  assert.equal(new Set(models.map(p => p.source)).size,270);
   assert.ok(models.every(p => p.category === 'equipment' && p.specification && p.detail));
   assert.match(matches(models,'Orbit 4')[0].specification,/45W/);
   assert.match(matches(models,'HI772')[0].detail,/Alkalinity/);
@@ -109,14 +109,14 @@ test('2,000-row scale exercise uses three parameters and indexed category reads'
   const sql = new DatabaseSync(':memory:');
   t.after(() => sql.close());
   sql.exec('CREATE TABLE reference_profiles (edition INTEGER NOT NULL, category TEXT NOT NULL, name TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(edition, category, name))');
-  const samples = [0, 1].flatMap(i => catalog.map(p => ({...p, name: i ? p.name + ' synthetic variant' : p.name})));
+  const samples = [0, 1].flatMap(i => catalog.map(p => ({...p, name: i ? p.name + ' synthetic variant' : p.name}))).slice(0, 2000);
   const start = performance.now();
   for (const category of ['livestock', 'equipment']) {
     sql.prepare("INSERT OR REPLACE INTO reference_profiles (edition, category, name, payload) SELECT ?, ?, json_extract(value, '$.name'), value FROM json_each(?)")
-      .run(4, category, JSON.stringify(samples.filter(p => p.category === category)));
+      .run(edition, category, JSON.stringify(samples.filter(p => p.category === category)));
   }
   assert.equal(sql.prepare('SELECT count(*) AS n FROM reference_profiles').get().n, 2000);
-  const plan = sql.prepare('EXPLAIN QUERY PLAN SELECT payload FROM reference_profiles WHERE edition = ? AND category = ? ORDER BY name').all(4,'livestock');
+  const plan = sql.prepare('EXPLAIN QUERY PLAN SELECT payload FROM reference_profiles WHERE edition = ? AND category = ? ORDER BY name').all(edition,'livestock');
   assert.ok(plan.some(row => /INDEX/i.test(row.detail)));
   const seeded = performance.now() - start;
   const times = [];
@@ -124,4 +124,23 @@ test('2,000-row scale exercise uses three parameters and indexed category reads'
     const at = performance.now(); matches(samples, query); times.push(performance.now() - at);
   }
   t.diagnostic(`2,000-row synthetic seed: ${seeded.toFixed(1)}ms; search max: ${Math.max(...times).toFixed(1)}ms on host (not device SLA)`);
+});
+
+test('edition 5 identifies measurements, source scope and synonyms without hiding exact names', () => {
+  assert.equal(edition,5);
+  const normalized = catalog.map(p => p.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,''));
+  assert.equal(new Set(normalized).size,1500);
+  const records = catalog.filter(p => p.care?.scope === 'FishBase species record');
+  assert.equal(records.length,364);
+  assert.equal(new Set(records.map(p => p.species)).size,364);
+  assert.equal(records.filter(p => p.aliases).length,36);
+  for (const row of records) {
+    assert.match(row.source,/^https:\/\/www\.fishbase\.se\/summary\//);
+    assert.match(row.care.text,/cm \((standard|total|fork) length\)/);
+  }
+  assert.equal(matches(records,'Corydoras agassizii')[0].species,'Brochis agassizii');
+  assert.equal(matches(catalog,'Acropora tenuis')[0].name,'Acropora tenuis');
+  assert.ok(matches(catalog,'Ctenoides scaber').some(row => row.species === 'Lima scabra'));
+  assert.equal(catalog.filter(p => p.manufacturerSource).length,14);
+  assert.match(matches(catalog,'HI782')[0].manufacturerSource,/hannainst\.com/);
 });

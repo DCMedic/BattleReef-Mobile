@@ -2,9 +2,10 @@ import type { EquipmentKind, LivestockKind } from '../domain/models';
 
 import { additionalCare, fish, guidance, plants, type Care } from './reference-edition';
 import { marine } from './marine-edition';
+import { fishBase } from './fishbase-edition';
 import { retail } from './retail-edition';
 
-export const edition = 4;
+export const edition = 5;
 export const reviewed = '2026-12-27';
 
 type Identity = { name: string; aliases: string; source: string };
@@ -68,7 +69,68 @@ const hazardCorrections: Record<string, string> = {
   'Hippocampus zosterae': 'https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=484&genusname=Hippocampus&speciesname=zosterae',
   'Hippocampus erectus': 'https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=340&genusname=Hippocampus&speciesname=erectus',
 };
+// WoRMS accepted-name search aliases. Preserve the supplier identity and its photo key.
+const acceptedNames: Partial<Record<string, string>> = {
+  "Acropora efflorescens": "Acropora cytherea",
+  "Acropora formosa": "Acropora muricata",
+  "Acropora nobilis": "Acropora robusta",
+  "Acropora plana": "Acropora tenuis",
+  "Astraea phoebia": "Lithopoma phoebium",
+  "Caulastrea curvata": "Astraeosmilia curvata",
+  "Caulastrea echinulata": "Caulastraea echinulata",
+  "Caulastrea furcata": "Caulastraea furcata",
+  "Chromis acares": "Pycnochromis acares",
+  "Chromis agilis": "Pycnochromis agilis",
+  "Chromis cyaneus": "Azurina cyanea",
+  "Chromis margaritifer": "Pycnochromis margaritifer",
+  "Chromis retrofasciata": "Pycnochromis retrofasciatus",
+  "Cinachyra alloclada": "Cinachyrella alloclada",
+  "Cypraea moneta": "Monetaria moneta",
+  "Epicystis crucifer": "Phymanthus crucifer",
+  "Equetus acuminatus": "Pareques acuminatus",
+  "Euphyllia ancora": "Fimbriaphyllia ancora",
+  "Euphyllia divisa": "Fimbriaphyllia divisa",
+  "Euphyllia yaeyamaensis": "Fimbriaphyllia yaeyamaensis",
+  "Favia speciosa": "Dipsastraea speciosa",
+  "Fungia repanda": "Lithophyllon repanda",
+  "Heteractis crispa": "Radianthus crispa",
+  "Heteractis magnifica": "Radianthus magnifica",
+  "Heteractis malu": "Radianthus malu",
+  "Hymenocera elegans": "Hymenocera picta",
+  "Larabicus quadrilineatus": "Labroides quadrilineatus",
+  "Lima scabra": "Ctenoides scaber",
+  "Macrodactyla doreensis": "Radianthus doreensis",
+  "Neopetrolisthes ohshimai": "Neopetrolisthes maculatus",
+  "Paracentropyge multifasciata": "Centropyge multifasciata",
+  "Paraglyphidodon oxyodon": "Neoglyphidodon oxyodon",
+  "Parapegasus natans": "Pegasus volitans",
+  "Periclimenes brevicarpalis": "Ancylocaris brevicarpalis",
+  "Plectranthias inermis": "Xenanthias inermis",
+  "Premnas biaculeatus": "Amphiprion biaculeatus",
+  "Promantellum vigens": "Limaria orientalis",
+  "Pseudanthias aurulentus": "Pyronotanthias aurulentus",
+  "Pseudanthias bartlettorum": "Nemanthias bartlettorum",
+  "Pseudanthias bicolor": "Nemanthias bicolor",
+  "Pterois antennata": "Pteropterus antennatus",
+  "Pterois mombasae": "Pteropterus mombasae",
+  "Pusiostoma mendicaria": "Engina mendicaria",
+  "Rhodactis mussoides": "Platyzoanthus mussoides",
+  "Sinularia flexibilis": "Sclerophytum flexibile",
+  "Trachyphyllia radiata": "Trachyphyllia geoffroyi",
+  "Turbinaria peltata": "Duncanopsammia peltata",
+};
 const manufacturerSources: Record<string, string> = {
+  "Orbit 2 Cross-Flow Pump": "https://www.aquaillumination.com/products/orbit",
+  "Axis 90 Centrifugal Pump": "https://www.aquaillumination.com/products/axis",
+  "Axis 40 Centrifugal Pump": "https://www.aquaillumination.com/products/axis",
+  "Axis 20 Centrifugal Pump": "https://www.aquaillumination.com/products/axis",
+  "Reefer DC 600 Protein Skimmer w/ Controller": "https://redseafish.com/smart-hardware/dc-skimmer-tech-specs/",
+  "Reefer DC 900 Protein Skimmer w/ Controller": "https://redseafish.com/smart-hardware/dc-skimmer-tech-specs/",
+  "Calcium Colorimeter HI758 Hanna Checker - Marine Water": "https://hannainst.com/hi758-calcium.html",
+  "Nitrate High Range Colorimeter HI782 - Marine Water": "https://hannainst.com/marine-nitrate-high-range-checker-hc-hi782-r.html",
+  "Phosphate Ultra Low Range PPM Colorimeter HI774 Hanna Checker - Marine Water": "https://hannainst.com/phosphate-ultra-low-range-colorimeter-checkerr-hc-hi774.html",
+  "Marine pH Colorimeter HI780 Hanna Checker": "https://hannainst.com/marine-pH-checker-hi780.html",
+  "Marine Ammonia Colorimeter HI784": "https://hannainst.com/marine-ammonia-checker-hc.html",
   'Orbit 4 Cross-Flow Pump': 'https://www.aquaillumination.com/products/orbit',
   'Alkalinity DKH Colorimeter HI772 Hanna Checker - Marine Water': 'https://hannainst.com/marine-alkalinity-dkh-checkerr-hc-hi772.html',
   'Reefer DC 300 Protein Skimmer w/ Controller': 'https://redseafish.com/smart-hardware/dc-skimmer-tech-specs/',
@@ -174,9 +236,22 @@ export const catalog: readonly Profile[] = [
     'Circulation · ' + v + ' US gal/h', 'wavemaker', 'https://fluvalaquatics.com/es/en/product/cp4-circulation-pump/')),
   ...['S2','M2','L2'].map((m,i) => gear(eco, 'Vectra ' + m, 'pump',
     'Return pump · ' + [1400,2000,3100][i] + ' US gal/h', 'DC return', 'https://ecotechmarine.com/vectra')),
+  ...fishBase.map(([name, species, lookup, habitat, length, unit]) => {
+    const url = 'https://www.fishbase.se/summary/' + lookup.replace(' ', '-') + '.html';
+    const measure = { SL: 'standard length', TL: 'total length', FL: 'fork length' }[unit];
+    return stock(name, species, lookup === species ? '' : lookup, habitat, 'fish', url, {
+      scope: 'FishBase species record', url,
+      text: 'Reported maximum · ' + length + ' cm (' + measure + ').' +
+        (lookup === species ? '' : '\nAlso indexed as ' + lookup + '.') +
+        '\nCheck adult space, diet and compatibility separately. A recorded size alone cannot establish tank suitability.',
+    });
+  }),
   ...marine.map(([name, species, kind, text, slug]) => {
     const url = 'https://www.liveaquaria.com/products/' + slug;
-    return stock(name, species, '', 'Marine', kind, url, marineCare(species, kind, text, url));
+    const accepted = acceptedNames[species];
+    const care = marineCare(species, kind, text, url);
+    if (accepted) care.text += '\nWoRMS accepted name · ' + accepted;
+    return stock(name, species, accepted ?? '', 'Marine', kind, url, care);
   }),
   ...retail.map(([brand, model, kind, detail, ratings, slug]) => ({
     ...gear(brand, model, kind, detail, 'BRS', 'https://www.bulkreefsupply.com/' + slug, ratings),

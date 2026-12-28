@@ -51,7 +51,7 @@ export function matches(items: readonly Profile[], query: string, tank?: Aquariu
     // combine 'mp' from 'pump' and '40' from an unrelated flow rating.
     if (/^[a-z]{1,4} ?[0-9]+[a-z]*$/.test(q) && item.category === 'equipment' &&
         !flat.some(k => k.includes(needle))) return [];
-    const score = flat.includes(needle) ? 6 : flat.some(k => k.startsWith(needle)) ? 5 :
+    const score = keys[0] === q ? 7 : flat.includes(needle) ? 6 : flat.some(k => k.startsWith(needle)) ? 5 :
       words.includes(q) ? 4 : flat.some(k => k.includes(needle)) ? 3 :
       terms.every(t => words.some(w => w.startsWith(t)) || flat.some(k => k.includes(t))) ? 2 :
       terms.every(t => words.some(w => w.startsWith(t) || near(t, w))) ? 1 : 0;

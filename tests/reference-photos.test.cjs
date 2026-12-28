@@ -10,14 +10,14 @@ test('all bundled reference photos exist, have unique content, supported license
   const source = fs.readFileSync(path.join(root, 'src/data/reference-photos.ts'), 'utf8');
   const doc = fs.readFileSync(path.join(root, 'docs/reference-library.md'), 'utf8');
   const records = [...source.matchAll(/^  '([^']+)': \{\n\s+image: require\('\.\.\/\.\.\/([^']+)'\), ratio: (\d+)\/(\d+),\n\s+title: (.+), author: (.+),\n\s+license: '([^']+)', terms: '([^']+)',/gm)];
-  assert.equal(records.length, 250);
+  assert.equal(records.length, 500);
   const taxa = new Set(catalog.filter(p => p.category === 'livestock').map(p => p.species));
   const hashes = new Set(), files = new Set();
   for (const [, taxon, file, width, height, title, author, license, terms] of records) {
     assert.ok(taxa.has(taxon), taxon);
     assert.ok(Number(width) >= 120 && Number(height) >= 100, taxon);
     assert.ok(title.length > 2 && author.length > 2, taxon);
-    assert.match(license, /^(CC BY(?:-SA)? [1-4]\.0|CC0)$/);
+    assert.match(license, /^(CC BY(?:-SA)? (?:[1-4]\.0|2\.5)|CC0)$/);
     assert.match(terms, /^https:\/\/creativecommons\.org\//);
     assert.match(file, /^assets\/reference\/[a-z0-9-]+\.jpg$/);
     assert.ok(!files.has(file), file); files.add(file);
