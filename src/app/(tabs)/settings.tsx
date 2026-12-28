@@ -89,21 +89,21 @@ export default function SettingsScreen() {
       <Pressable accessibilityRole="button" onPress={() => router.push('/aquarium/new')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
         <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="add" size={21} /></View>
         <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Add aquarium</Text><Text style={styles.menuBody}>Create another independent record</Text></View>
-        <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />
+        {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
       </Pressable>
       {selectedAquarium ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/targets')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
-          <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="options-outline" size={21} /></View>
-          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={styles.menuTitle}>Parameter targets</Text><Text style={styles.menuBody}>Customize target ranges for {selectedAquarium.name}</Text></View>
-          <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />
+          <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="options-outline" size={21} /></View>
+          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Parameter targets</Text><Text style={styles.menuBody}>Customize target ranges for {selectedAquarium.name}</Text></View>
+          {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
         </Pressable>
       ) : null}
 
       {selectedAquarium ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/photos')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
-          <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="images-outline" size={21} /></View>
-          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={styles.menuTitle}>Photo timeline</Text><Text style={styles.menuBody}>Visual history for {selectedAquarium.name}</Text></View>
-          <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />
+          <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="images-outline" size={21} /></View>
+          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Photo timeline</Text><Text style={styles.menuBody}>Visual history for {selectedAquarium.name}</Text></View>
+          {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
         </Pressable>
       ) : null}
 
@@ -111,21 +111,21 @@ export default function SettingsScreen() {
         <>
           <Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>Your data</Text>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting || deleting }} disabled={exporting || deleting} onPress={() => void runExport('backup')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
-            <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="archive-outline" size={21} /></View>
-            <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={styles.menuTitle}>Export BattleReef backup</Text><Text style={styles.menuBody}>Versioned full backup of records and managed photo files for {selectedAquarium.name}</Text></View>
+            <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="archive-outline" size={21} /></View>
+            <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Export BattleReef backup</Text><Text style={styles.menuBody}>Versioned full backup of records and managed photo files for {selectedAquarium.name}</Text></View>
             <Ionicons color={Brand.textFaint} name="share-outline" size={19} />
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting || deleting }} disabled={exporting || deleting} onPress={() => void runExport('csv')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
-            <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="document-text-outline" size={21} /></View>
-            <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={styles.menuTitle}>Export water tests as CSV</Text><Text style={styles.menuBody}>Portable spreadsheet-friendly history with values, timestamps, sources, and notes</Text></View>
+            <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="document-text-outline" size={21} /></View>
+            <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Export water tests as CSV</Text><Text style={styles.menuBody}>Portable spreadsheet-friendly history with values, timestamps, sources, and notes</Text></View>
             <Ionicons color={Brand.textFaint} name="share-outline" size={19} />
           </Pressable>
         </>
       ) : null}
       <Pressable accessibilityRole="button" onPress={() => router.push('/backup/restore')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
-        <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="cloud-upload-outline" size={21} /></View>
-        <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={styles.menuTitle}>Restore BattleReef backup</Text><Text style={styles.menuBody}>Validate and import a BattleReef archive as a separate aquarium</Text></View>
-        <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />
+        <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="cloud-upload-outline" size={21} /></View>
+        <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Restore BattleReef backup</Text><Text style={styles.menuBody}>Validate and import a BattleReef archive as a separate aquarium</Text></View>
+        {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
       </Pressable>
       <Text style={styles.dataNote}>Full backups include readable BattleReef-managed photo files plus their metadata. Missing or legacy photo references remain represented and are reported during restore.</Text>
       {selectedAquarium ? (
@@ -144,8 +144,8 @@ export default function SettingsScreen() {
       <Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>About this beta</Text>
       {roadmap.map((item) => (
         <View key={item.title} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
-          <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name={item.icon} size={21} /></View>
-          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={styles.menuTitle}>{item.title}</Text><Text style={styles.menuBody}>{item.body}</Text></View>
+          <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name={item.icon} size={21} /></View>
+          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>{item.title}</Text><Text style={styles.menuBody}>{item.body}</Text></View>
         </View>
       ))}
 

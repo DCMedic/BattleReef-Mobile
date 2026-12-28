@@ -34,6 +34,7 @@ export function TimelineCharts({ aquarium, insights }: { aquarium: Aquarium; ins
   const [range, setRange] = useState('30 days');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const [choosing, setChoosing] = useState(false);
   const [kind, setKind] = useState('Line');
 
   const metric = keys.find(k => parameterCatalog[k].label === name) ?? 'stability';
@@ -84,7 +85,14 @@ export function TimelineCharts({ aquarium, insights }: { aquarium: Aquarium; ins
   }, [db, aquarium, query, start, end, targetOverrides, tasks, metric]);
 
   return <>
-    <Choices label="Parameter" options={names} value={name} select={setName} />
+    <Pressable accessibilityRole="button" accessibilityLabel={'Choose parameter, ' + name}
+      accessibilityState={{expanded:choosing}} onPress={() => setChoosing(!choosing)}
+      style={[s.choice,{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',gap:8}]}>
+      <Text style={s.text}>Parameter</Text>
+      <Text style={s.accent}>{name} {choosing ? '▴' : '▾'}</Text>
+    </Pressable>
+    {choosing && <Choices label="Parameter" options={names} value={name}
+      select={option => { setName(option); setChoosing(false); }} />}
     <Choices label="Period" options={['7 days','30 days','90 days','All','Custom']} value={range} select={setRange} />
     {range === 'Custom' && <>
       <Field label="From" placeholder="YYYY-MM-DD" value={from} onChangeText={setFrom} maxLength={10} />
@@ -125,7 +133,7 @@ function Series({ name, unit, points, events, target, kind, insights }: {
   const y = (v: number) => high === low ? 95 : 178 - 164*(v-low)/(high-low);
   const indexes = envelope(points, left, span);
   const status = (v: number) => !target ? '' : v < target.min ? 'Below target' : v > target.max ? 'Above target' : 'In range';
-  const summary = points.length + ' samples · Low ' + min + ' · Mean ' + Number(average.toFixed(3)) + ' · High ' + max + ' ' + unit;
+  const summary = points.length === 1 ? '1 sample · ' + first.value + ' ' + unit : points.length + ' samples · Low ' + min + ' · Mean ' + Number(average.toFixed(3)) + ' · High ' + max + ' ' + unit;
   return <View style={s.card}>
     <Text accessibilityRole="header" style={s.title}>{name}</Text>
     <Text style={s.text}>{summary}</Text>
@@ -138,8 +146,9 @@ function Series({ name, unit, points, events, target, kind, insights }: {
     </> : <>
       <Pressable accessible={false} onLayout={e => setWidth(e.nativeEvent.layout.width)}
         onPress={e => {
-          const tap = e.nativeEvent.locationX;
-          setCursor(points.reduce((best,p,i) => Math.abs(x(p.at)-tap) < Math.abs(x(points[best].at)-tap) ? i : best, 0));
+          const tap = e.nativeEvent.locationX, height = e.nativeEvent.locationY;
+          const distance = (p: Sample) => Math.hypot(x(p.at)-tap, kind === 'Bar' ? 0 : y(p.value)-height);
+          setCursor(points.reduce((best,p,i) => distance(p) < distance(points[best]) ? i : best, 0));
         }} style={s.plot}>
         {width > 20 && <View pointerEvents="none" style={StyleSheet.absoluteFill}>
           {target && <View style={{ position:'absolute', left:0, right:0, top:y(target.max), height:Math.max(2,y(target.min)-y(target.max)), backgroundColor:'#0C3C3A' }} />}
@@ -162,8 +171,8 @@ function Series({ name, unit, points, events, target, kind, insights }: {
           <View style={{position:'absolute',left:x(current.at)-7,top:y(current.value)-7,width:14,height:14,borderRadius:7,backgroundColor:Brand.navy,borderWidth:3,borderColor:Brand.text}} />
         </View>}
       </Pressable>
-      <View style={s.wrap}><Text style={s.text}>{dateTime(left)}</Text><Text style={s.text}>{dateTime(right)}</Text></View>
-      <Text style={s.text}>Scale {low}–{high} {unit}. Tap a point or step through samples.{target ? ' Green band indicates target.' : ''}{events.length ? ' Gold lines mark care events.' : ''}</Text>
+      {left !== right && <View style={s.wrap}><Text style={s.text}>{dateTime(left)}</Text><Text style={s.text}>{dateTime(right)}</Text></View>}
+      <Text style={s.text}>Scale {low}–{high} {unit}.{points.length > 1 ? ' Tap a point or step through samples.' : ''}{target ? ' Green band indicates target.' : ''}{events.length ? ' Gold lines mark care events.' : ''}</Text>
       <Text accessibilityLiveRegion="polite" style={s.title}>{current.value} {unit} {status(current.value)}</Text>
       <Text style={s.text}>{dateTime(current.at)} {current.note}</Text>
       <View style={s.wrap}>{[-1,1].map(step => {
@@ -190,7 +199,7 @@ const s = StyleSheet.create({
   wrap: {flexDirection:'row',flexWrap:'wrap',gap:8,justifyContent:'space-between'},
   choice: {flexGrow:1,minHeight:44,maxWidth:'100%',padding:10,alignItems:'center',justifyContent:'center',borderRadius:12,borderWidth:1,borderColor:Brand.border,backgroundColor:Brand.background},
   chosen: {borderColor:Brand.cyan,backgroundColor:Brand.cyanSoft},
-  accent: {color:Brand.cyan,fontWeight:'800'},
+  accent: {flexShrink:1,color:Brand.cyan,fontWeight:'800'},
   text: {fontSize:14,color:Brand.textMuted,flexShrink:1},
   title: {fontSize:18,fontWeight:'800',color:Brand.text},
   card: {padding:16,gap:12,backgroundColor:Brand.surface,borderRadius:18,borderWidth:1,borderColor:Brand.border},

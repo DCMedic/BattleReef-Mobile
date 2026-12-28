@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, Text, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
@@ -16,6 +16,11 @@ export default function TasksScreen() {
   const router = useRouter();
   const { loading, selectedAquarium, tasks, toggleTask } = useAppData();
 
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setClock(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function toggle(task: (typeof tasks)[number]) {
@@ -82,7 +87,7 @@ export default function TasksScreen() {
               <Text style={[styles.due, { color: dueColor }]}>
                 {completed ? 'Completed' : dueState === 'overdue' ? `Overdue · ${formatDueDate(task.dueAt)}` : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}
               </Text>
-              {!completed && task.notificationId ? <Text style={styles.reminder}>Local reminder scheduled{task.dueAt ? ' · ' + new Date(task.dueAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : ''} · {task.sound ? 'Sound on' : 'Silent'}</Text> : null}
+              {!completed && task.notificationId ? <Text style={styles.reminder}>{task.dueAt && new Date(task.dueAt).getTime() <= clock ? 'Reminder time passed' : 'Local reminder scheduled'}{task.dueAt ? ' · ' + new Date(task.dueAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : ''} · {task.sound ? 'Sound on' : 'Silent'}</Text> : null}
             </View>
           </Pressable>
         );

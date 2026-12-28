@@ -156,6 +156,31 @@ const { chromium } = require('playwright');
     await click('More');
     await click('Delete aquarium');
     await wait('Create your first aquarium');
+    const series = structuredClone(backup);
+    series.data.readings = [77.1, 77.8, 78.4, 77.5, 79.4, 80.4, 79.1, 78.2].map((value,i) => ({
+      ...backup.data.readings[0],value,id:'reading_'+i,recordedAt:new Date(Date.now()-(7-i)*86400000).toISOString(),
+    }));
+    await click('More');
+    await click('Restore BattleReef backup');
+    const seriesFile = p.waitForEvent('filechooser');
+    await click('Choose BattleReef backup');
+    await (await seriesFile).setFiles({name:'series.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(series))});
+    await click('Restore as new aquarium');
+    await wait('Log water test');
+    await click('Timeline');
+    await click('Charts');
+    await click('All');
+    await wait('Samples');
+    await p.setViewportSize({width:390,height:844});
+    await click('Previous');
+    await p.getByText(/79.1 °F In range/).first().waitFor();
+    await show('chartSeries');
+    await click('Next');
+    await click('Bar');
+    await show('chartBars');
+    await click('Insights');
+    await wait('7 of 8 within current target');
+    await show('chartInsights');
     assert.deepEqual(errors, []);
     console.log('PASS');
   } finally {
