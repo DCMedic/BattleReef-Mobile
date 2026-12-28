@@ -90,3 +90,9 @@ export async function restoreManagedMediaBase64(storageKey: string, base64: stri
     throw error;
   }
 }
+
+export async function deleteAquariumImage(uri: string, key: string) {
+  if (/^(photo|restore)_[a-zA-Z0-9._-]+$/.test(key) && uri === `${ROOT_DIRECTORY}/${key}`) {
+    await deleteManagedMedia(uri);
+  }
+}

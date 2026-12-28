@@ -18,8 +18,37 @@ const roadmap = [
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const { aquariums, getSelectedAquariumExportData, selectedAquarium } = useAppData();
+  const { deleteAquarium, loading, aquariums, getSelectedAquariumExportData, selectedAquarium } = useAppData();
   const [exporting, setExporting] = useState(false);
+
+  const [deleting, setDeleting] = useState(false);
+
+  function confirmDeletion() {
+    if (!selectedAquarium || deleting || exporting || loading) return;
+    const { id, name } = selectedAquarium;
+    const message = `Permanently delete “${name}” and its records, reminders and app photos from this device? Export a backup first if you want to keep them. This cannot be undone.`;
+    async function remove() {
+      setDeleting(true);
+      try {
+        await deleteAquarium(id);
+        router.replace('/');
+      } catch {
+        const detail = 'Check the selected aquarium and try again.';
+        if (Platform.OS === 'web') window.alert(detail);
+        else Alert.alert('Could not delete aquarium', detail);
+      } finally {
+        setDeleting(false);
+      }
+    }
+    if (Platform.OS === 'web') {
+      if (window.confirm(message)) void remove();
+      return;
+    }
+    Alert.alert('Delete aquarium?', message, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Delete', style: 'destructive', onPress: () => void remove() },
+    ]);
+  }
 
   async function runExport(kind: 'backup' | 'csv') {
     if (!selectedAquarium || exporting) return;
@@ -79,12 +108,12 @@ export default function SettingsScreen() {
       {selectedAquarium ? (
         <>
           <Text style={styles.sectionTitle}>Your data</Text>
-          <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={() => void runExport('backup')} style={styles.menuRow}>
+          <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting || deleting }} disabled={exporting || deleting} onPress={() => void runExport('backup')} style={styles.menuRow}>
             <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="archive-outline" size={21} /></View>
             <View style={styles.menuText}><Text style={styles.menuTitle}>Export BattleReef backup</Text><Text style={styles.menuBody}>Versioned full backup of records and managed photo files for {selectedAquarium.name}</Text></View>
             <Ionicons color={Brand.textFaint} name="share-outline" size={19} />
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting }} disabled={exporting} onPress={() => void runExport('csv')} style={styles.menuRow}>
+          <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting || deleting }} disabled={exporting || deleting} onPress={() => void runExport('csv')} style={styles.menuRow}>
             <View style={styles.menuIcon}><Ionicons color={Brand.cyan} name="document-text-outline" size={21} /></View>
             <View style={styles.menuText}><Text style={styles.menuTitle}>Export water tests as CSV</Text><Text style={styles.menuBody}>Portable spreadsheet-friendly history with values, timestamps, sources, and notes</Text></View>
             <Ionicons color={Brand.textFaint} name="share-outline" size={19} />
@@ -97,6 +126,18 @@ export default function SettingsScreen() {
         <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />
       </Pressable>
       <Text style={styles.dataNote}>Full backups include readable BattleReef-managed photo files plus their metadata. Missing or legacy photo references remain represented and are reported during restore.</Text>
+      {selectedAquarium ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={`Delete aquarium, ${selectedAquarium.name}`}
+          accessibilityHint="Opens a confirmation before permanent deletion"
+          accessibilityState={{ disabled: loading || exporting || deleting, busy: deleting }}
+          disabled={loading || exporting || deleting} onPress={confirmDeletion} style={styles.menuRow}>
+          <Ionicons accessible={false} name="trash-outline" size={24} color={Brand.red} />
+          <View style={styles.menuText}>
+            <Text style={[styles.menuTitle, { color: Brand.red }]}>{deleting ? 'Deleting…' : 'Delete aquarium'}</Text>
+            <Text style={styles.menuBody}>{selectedAquarium.name}</Text>
+          </View>
+        </Pressable>
+      ) : null}
 
       <Text style={styles.sectionTitle}>About this beta</Text>
       {roadmap.map((item) => (
