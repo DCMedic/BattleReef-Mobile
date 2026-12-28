@@ -25,7 +25,22 @@ The 364 new fish records in [fishbase-edition.ts](../src/data/fishbase-edition.t
 
 ## World Register of Marine Species
 
-[WoRMS](https://www.marinespecies.org/) exact species lookups for edition 4 marine supplier binomials returned 393 records. Of these, 345 matched an accepted name and 48 had a different accepted name. Follow each record for authorship and status. Names in trade listings are preserved. A registry match cannot authenticate an individual specimen, photograph, care requirement or trade variety. Genus-only entries and missing matches remain unresolved. This check predates the 66 new marine listings.
+[WoRMS](https://www.marinespecies.org/) returned exact matches for 397 of 409 distinct species binomials in the 566 marine supplier profiles. Of these, 350 have a matching accepted name and 47 resolve to a different accepted name. The register prioritizes accepted records when the same spelling has more than one authority. This affects *Naso brevirostris* and *Trochus maculatus*. Supplier authorship was unavailable, so their precise usage remains uncertain. A name match cannot authenticate a specimen, photograph, care requirement or trade variety.
+
+Twelve lookups returned no exact marine record. Keep these supplier spellings under review. Genus-only identifications are outside this check.
+
+- Astraea tecta
+- Echinaster echinophorus
+- Euphyllia parancora
+- Heterocentrotus mammilatus
+- Linckia teres
+- Ophiolepsis superba
+- Paracentropyge colini
+- Paragobius lacunicolus
+- Pavona decussatus
+- Protoreaster linckii
+- Turbo fluctuosa
+- Valencienna bella
 
 | Supplier name and AphiaID | Status | Accepted name |
 | --- | --- | --- |
@@ -83,6 +98,7 @@ The 364 new fish records in [fishbase-edition.ts](../src/data/fishbase-edition.t
 | [Astraea phoebia · 581683](https://www.marinespecies.org/aphia.php?p=taxdetails&id=581683) | superseded combination | Lithopoma phoebium |
 | [Astropecten polyacanthus · 213245](https://www.marinespecies.org/aphia.php?p=taxdetails&id=213245) | accepted | Astropecten polyacanthus |
 | [Astropyga radiata · 213370](https://www.marinespecies.org/aphia.php?p=taxdetails&id=213370) | accepted | Astropyga radiata |
+| [Aurelia aurita · 135306](https://www.marinespecies.org/aphia.php?p=taxdetails&id=135306) | accepted | Aurelia aurita |
 | [Balistes vetula · 127397](https://www.marinespecies.org/aphia.php?p=taxdetails&id=127397) | accepted | Balistes vetula |
 | [Balistoides conspicillum · 219876](https://www.marinespecies.org/aphia.php?p=taxdetails&id=219876) | accepted | Balistoides conspicillum |
 | [Belonepterygion fasciolatum · 279890](https://www.marinespecies.org/aphia.php?p=taxdetails&id=279890) | accepted | Belonepterygion fasciolatum |
@@ -186,6 +202,7 @@ The 364 new fish records in [fishbase-edition.ts](../src/data/fishbase-edition.t
 | [Ekemblemaria myersi · 280594](https://www.marinespecies.org/aphia.php?p=taxdetails&id=280594) | accepted | Ekemblemaria myersi |
 | [Elacatinus figaro · 280602](https://www.marinespecies.org/aphia.php?p=taxdetails&id=280602) | accepted | Elacatinus figaro |
 | [Elacatinus prochilos · 280619](https://www.marinespecies.org/aphia.php?p=taxdetails&id=280619) | accepted | Elacatinus prochilos |
+| [Enoplometopus daumi · 382833](https://www.marinespecies.org/aphia.php?p=taxdetails&id=382833) | accepted | Enoplometopus daumi |
 | [Epicystis crucifer · 855849](https://www.marinespecies.org/aphia.php?p=taxdetails&id=855849) | unaccepted | Phymanthus crucifer |
 | [Equetus acuminatus · 309030](https://www.marinespecies.org/aphia.php?p=taxdetails&id=309030) | unaccepted | Pareques acuminatus |
 | [Eucidaris tribuloides · 396741](https://www.marinespecies.org/aphia.php?p=taxdetails&id=396741) | accepted | Eucidaris tribuloides |
@@ -282,7 +299,7 @@ The 364 new fish records in [fishbase-edition.ts](../src/data/fishbase-edition.t
 | [Mycedium robokaki · 287735](https://www.marinespecies.org/aphia.php?p=taxdetails&id=287735) | accepted | Mycedium robokaki |
 | [Myripristis jacobus · 159385](https://www.marinespecies.org/aphia.php?p=taxdetails&id=159385) | accepted | Myripristis jacobus |
 | [Nardoa galatheae · 212315](https://www.marinespecies.org/aphia.php?p=taxdetails&id=212315) | accepted | Nardoa galatheae |
-| [Naso brevirostris · 367724](https://www.marinespecies.org/aphia.php?p=taxdetails&id=367724) | unaccepted | Naso brevirostris |
+| [Naso brevirostris · 219671](https://www.marinespecies.org/aphia.php?p=taxdetails&id=219671) | accepted | Naso brevirostris |
 | [Naso elegans · 278005](https://www.marinespecies.org/aphia.php?p=taxdetails&id=278005) | accepted | Naso elegans |
 | [Naso lituratus · 219665](https://www.marinespecies.org/aphia.php?p=taxdetails&id=219665) | accepted | Naso lituratus |
 | [Naso unicornis · 219668](https://www.marinespecies.org/aphia.php?p=taxdetails&id=219668) | accepted | Naso unicornis |
@@ -394,6 +411,8 @@ The 364 new fish records in [fishbase-edition.ts](../src/data/fishbase-edition.t
 | [Stenopus zanzibaricus · 210369](https://www.marinespecies.org/aphia.php?p=taxdetails&id=210369) | accepted | Stenopus zanzibaricus |
 | [Stenorhynchus debilis · 441967](https://www.marinespecies.org/aphia.php?p=taxdetails&id=441967) | accepted | Stenorhynchus debilis |
 | [Stenorhynchus seticornis · 421957](https://www.marinespecies.org/aphia.php?p=taxdetails&id=421957) | accepted | Stenorhynchus seticornis |
+| [Stichodactyla gigantea · 291133](https://www.marinespecies.org/aphia.php?p=taxdetails&id=291133) | accepted | Stichodactyla gigantea |
+| [Stichodactyla haddoni · 291134](https://www.marinespecies.org/aphia.php?p=taxdetails&id=291134) | accepted | Stichodactyla haddoni |
 | [Stichodactyla tapetum · 291137](https://www.marinespecies.org/aphia.php?p=taxdetails&id=291137) | accepted | Stichodactyla tapetum |
 | [Stichopus chloronotus · 149789](https://www.marinespecies.org/aphia.php?p=taxdetails&id=149789) | accepted | Stichopus chloronotus |
 | [Stonogobiops dracula · 219570](https://www.marinespecies.org/aphia.php?p=taxdetails&id=219570) | accepted | Stonogobiops dracula |
