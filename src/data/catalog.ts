@@ -2,8 +2,9 @@ import type { EquipmentKind, LivestockKind } from '../domain/models';
 
 import { additionalCare, fish, guidance, plants, type Care } from './reference-edition';
 import { marine } from './marine-edition';
+import { retail } from './retail-edition';
 
-export const edition = 3;
+export const edition = 4;
 export const reviewed = '2026-12-27';
 
 type Identity = { name: string; aliases: string; source: string };
@@ -11,7 +12,7 @@ export type Animal = Identity & {
   category: 'livestock'; species: string; kind: LivestockKind; habitat: 'Marine' | 'Freshwater'; care?: Care;
 };
 export type Hardware = Identity & {
-  category: 'equipment'; manufacturer: string; model: string; kind: EquipmentKind; detail: string; specification?: string;
+  category: 'equipment'; manufacturer: string; model: string; kind: EquipmentKind; detail: string; specification?: string; manufacturerSource?: string;
 };
 export type Profile = Animal | Hardware;
 
@@ -61,6 +62,45 @@ const plantNames: Partial<Record<string, string>> = {
   'Limnobium laevigatum': 'amazon frogbit', 'Sagittaria subulata': 'dwarf sag',
 };
 
+// Keep supplemental guidance separate from the individual supplier listing.
+const hazardCorrections: Record<string, string> = {
+  'Doryrhamphus excisus': 'https://www.fishbase.org/summary/5969',
+  'Hippocampus zosterae': 'https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=484&genusname=Hippocampus&speciesname=zosterae',
+  'Hippocampus erectus': 'https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=340&genusname=Hippocampus&speciesname=erectus',
+};
+const manufacturerSources: Record<string, string> = {
+  'Orbit 4 Cross-Flow Pump': 'https://www.aquaillumination.com/products/orbit',
+  'Alkalinity DKH Colorimeter HI772 Hanna Checker - Marine Water': 'https://hannainst.com/marine-alkalinity-dkh-checkerr-hc-hi772.html',
+  'Reefer DC 300 Protein Skimmer w/ Controller': 'https://redseafish.com/smart-hardware/dc-skimmer-tech-specs/',
+};
+function marineCare(species: string, kind: LivestockKind, text: string, url: string): Care {
+  if (hazardCorrections[species]) return {
+    scope: 'Supplier guidance and safety', text: text.replace(/^Venomous\n/, '') +
+      '\nSafety · FishBase does not identify this species as a threat to humans. Supplier venom flag not corroborated.',
+    url: hazardCorrections[species],
+  };
+  if (/^(Arothron|Canthigaster|Diodon|Chilomycterus|Tetraodon|Dichotomyctere) /.test(species)) return {
+    scope: 'Supplier guidance and safety', text: 'Potential toxin hazard · Pufferfish can contain potent toxins; never consume aquarium livestock.\n' + text.replace(/^Venomous\n/, ''),
+    url: 'https://www.fda.gov/food/outbreaks-foodborne-illness/how-report-seafood-related-toxin-and-scombrotoxin-fish-poisoning-illnesses',
+  };
+  if (/^(Zoanthus|Palythoa|Protopalythoa) /.test(species)) return {
+    scope: 'Trade variety and safety', text: 'Potential palytoxin hazard · Some zoanthids contain dangerous toxins. Avoid aerosol-producing handling.\n' + text,
+    url: 'https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6431a4.htm',
+  };
+  const group = species.startsWith('Amphiprion ') ? guidance.clown
+    : species.startsWith('Centropyge ') ? guidance.angel
+    : /^(Gobiodon|Amblyeleotris|Cryptocentrus|Stonogobiops) /.test(species) ? guidance.goby : undefined;
+  if (group) return { scope: 'Supplier and group guidance', text: text + '\n\nGroup guidance · ' + group.text, url: group.url };
+  if (species === 'Siganus spinus') return {
+    scope: 'Supplier guidance and safety', text: 'Venomous spines\n' + text, url: 'https://fishesofaustralia.net.au/home/species/1886',
+  };
+  if (species.startsWith('Meiacanthus ')) return {
+    scope: 'Supplier guidance and safety', text: 'Venomous bite\n' + text.replace(/^Venomous\n/, ''),
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28366739/',
+  };
+  return { scope: kind === 'coral' ? 'Trade variety' : 'Supplier guidance', text, url };
+}
+
 export const catalog: readonly Profile[] = [
   stock("Clarkii Clownfish", "Amphiprion clarkii", "Clark's anemonefish yellowtail clownfish", "Marine", "fish", "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=585&genusname=Amphiprion&speciesname=clarkii"),
   stock("Ocellaris Clownfish", "Amphiprion ocellaris", "false percula common clownfish", "Marine", "fish", "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=360&genusname=Amphiprion&speciesname=ocellaris"),
@@ -98,7 +138,7 @@ export const catalog: readonly Profile[] = [
     'Circulation pump · QuietDrive', m + 'wQD ' + m + 'mQD wavemaker powerhead', 'https://ecotechmarine.com/vortech',
     m + 'mQD rated flow · ' + [2500,5000,9000][i] + ' US gal/h. Check the model suffix before comparing earlier versions.')),
   ...['3.0', '6.0', '7.0', '9.0'].map((m,i) => gear('Sicce', 'Syncra SDC ' + m, 'pump',
-    'Wi-Fi return pump', 'return multipurpose', 'https://www.sicce.com/en/products/multifunction-pumps/syncra-sdc.html',
+    'Wi-Fi return pump', 'return multipurpose Sicce ' + m, 'https://www.sicce.com/en/products/multifunction-pumps/syncra-sdc.html',
     'Rated maximum flow · ' + [3000,5500,7000,9000][i] + ' L/h')),
   ...['10–30', '20–45', '40–70', '50–100'].map((range, i) => gear('Fluval', (i + 1) + '07', 'filtration',
     'Canister filter · ' + range + ' US gal', 'external canister filter', 'https://fluvalaquatics.com/us/shop/product/07-series')),
@@ -136,9 +176,12 @@ export const catalog: readonly Profile[] = [
     'Return pump · ' + [1400,2000,3100][i] + ' US gal/h', 'DC return', 'https://ecotechmarine.com/vectra')),
   ...marine.map(([name, species, kind, text, slug]) => {
     const url = 'https://www.liveaquaria.com/products/' + slug;
-    const scope = kind === 'coral' ? 'Trade variety' : 'Supplier guidance';
-    return stock(name, species, '', 'Marine', kind, url, { scope, text, url });
+    return stock(name, species, '', 'Marine', kind, url, marineCare(species, kind, text, url));
   }),
+  ...retail.map(([brand, model, kind, detail, ratings, slug]) => ({
+    ...gear(brand, model, kind, detail, 'BRS', 'https://www.bulkreefsupply.com/' + slug, ratings),
+    ...(manufacturerSources[model] ? { manufacturerSource: manufacturerSources[model] } : {}),
+  })),
   ...[35,55,75,110].map((v,i) => gear('Seachem', 'Tidal ' + v, 'filtration',
     'Hang-on filter · up to ' + v + ' US gal', 'HOB power filter', 'https://www.seachem.com/tidal-compare.php',
     'Rated flow · ' + [130,250,350,450][i] + ' US gal/h')),

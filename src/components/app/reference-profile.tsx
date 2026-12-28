@@ -15,17 +15,19 @@ function Source({ url, label }: { url: string; label: string }) {
 export function ReferenceProfile({ item }: { item: Profile }) {
   const care = item.category === 'livestock' ? item.care : undefined;
   const photo = item.category === 'livestock' ? photos[item.species] : undefined;
+  const equipmentLabel = item.source.startsWith('https://www.bulkreefsupply.com/')
+    ? 'Retailer specifications' : 'Manufacturer specifications';
   const domain = item.source.split('/')[2].replace(/^www\./, '');
   return <View style={styles.card}>
     {photo && <>
       <View style={{ width: '100%', aspectRatio: photo.ratio }}>
-        <Image source={photo.image} accessible accessibilityLabel={item.name + ' identification photograph'}
+        <Image source={photo.image} accessible accessibilityLabel={(item.category === 'livestock' ? item.species : item.name) + ' reference photograph'}
         resizeMode="contain" style={{ width: '100%', height: '100%', borderRadius: 12 }} />
       </View>
-      <Text style={styles.small}>Photo by {photo.author} · Wikimedia Commons</Text>
+      <Text style={styles.small}>Species photo by {photo.author} · Wikimedia Commons</Text>
     </>}
     <Text accessibilityRole="header" style={styles.heading}>
-      {item.category === 'equipment' ? 'Manufacturer specifications' : care?.scope ?? 'Identification'}
+      {item.category === 'equipment' ? equipmentLabel : care?.scope ?? 'Identification'}
     </Text>
     {item.category === 'equipment' ? <>
       <Text style={styles.body}>{item.manufacturer} · {item.model}</Text>
@@ -38,7 +40,8 @@ export function ReferenceProfile({ item }: { item: Profile }) {
     <Text style={styles.small}>Sources · {reviewed} · Links require internet</Text>
     <View style={styles.links}>
       <Source url={item.source} label={domain} />
-      {care && care.url !== item.source && <Source url={care.url} label="Care guide" />}
+      {care && care.url !== item.source && <Source url={care.url} label="Care / safety source" />}
+      {item.category === 'equipment' && item.manufacturerSource && <Source url={item.manufacturerSource} label="Manufacturer source" />}
       {photo && <>
         <Source url={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
         <Source url={photo.terms} label={photo.license} />

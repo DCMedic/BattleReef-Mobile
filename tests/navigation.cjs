@@ -227,6 +227,18 @@ const { chromium } = require('playwright');
     const gear = p.getByPlaceholder('e.g. Return Pump');
     await gear.waitFor();
     await p.context().setOffline(true);
+    await gear.fill('Orbit 4 Cross-Flow Pump');
+    await wait('AquaIllumination Orbit 4 Cross-Flow Pump');
+    await click('View profile');
+    await wait('Retailer specifications');
+    await wait('Flow Rate · Up to 4000 GPH (Approx.)');
+    await p.getByRole('link', { name: /Manufacturer source/ }).waitFor();
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-retailer-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Hide profile');
     await gear.fill('MP-40');
     await wait('EcoTech Marine VorTech MP40 QD');
     for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
