@@ -10,15 +10,15 @@ test('all bundled reference photos exist, have unique content, supported license
   const source = fs.readFileSync(path.join(root, 'src/data/reference-photos.ts'), 'utf8');
   const doc = fs.readFileSync(path.join(root, 'docs/reference-library.md'), 'utf8');
   const records = [...source.matchAll(/^  '([^']+)': \{\n\s+image: require\('\.\.\/\.\.\/([^']+)'\), ratio: (\d+)\/(\d+),\n\s+title: (.+), author: (.+),\n\s+license: '([^']+)', terms: '([^']+)',/gm)];
-  assert.equal(records.length, 1304);
+  assert.equal(records.length, 1316);
   const taxa = new Set(catalog.filter(p => p.category === 'livestock').map(p => p.species));
   const illustrated = new Set(records.map(row => row[1]));
-  assert.equal(illustrated.size, 1081);
-  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,1137);
+  assert.equal(illustrated.size, 1093);
+  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,1150);
   const missing = catalog.filter(p => p.category === 'livestock' && !illustrated.has(p.species));
   assert.equal(records.filter(row => row[1] === 'Protoreaster linckii').length,2);
   const queue = fs.readFileSync(path.join(root,'docs/photo-review.md'),'utf8');
-  assert.equal(missing.length,363);
+  assert.equal(missing.length,350);
   for (const item of missing) assert.ok(queue.includes('| ' + item.name + ' | ' + item.species + ' |'),item.name);
   for (const label of ['Pavona decussatus','Linckia teres','Paragobius lacunicolus','Euphyllia parancora','Paracentropyge colini'])
     assert.ok(!illustrated.has(label));
@@ -37,7 +37,12 @@ test('all bundled reference photos exist, have unique content, supported license
     assert.ok(!hashes.has(digest), file); hashes.add(digest);
     if (title.startsWith('"https:')) {
       const url = JSON.parse(title);
-      assert.match(url,/^https:\/\/www\.(?:inaturalist\.org\/photos|gbif\.org\/occurrence)\/\d+$/);
+      const supplemental = [
+        'https://aquariumplantdb.com/photos/11/',
+        'https://aquariumplantdb.com/photos/16/',
+        'https://www.flickr.com/photos/19731486@N07/6181916893',
+      ];
+      if (!supplemental.includes(url)) assert.match(url,/^https:\/\/www\.(?:inaturalist\.org\/photos|gbif\.org\/occurrence)\/\d+$/);
       assert.ok(doc.includes('[' + taxon + '](' + url + ')'));
     }
     assert.ok(doc.includes(`[${taxon}]`), `No documentation credit: ${taxon}`);

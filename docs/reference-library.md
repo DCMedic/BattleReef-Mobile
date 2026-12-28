@@ -2,9 +2,13 @@
 
 From Inventory, open Add livestock or Add equipment. Type in the name field to search offline. Choose a result to fill the form, then review it before saving. To start from a custom name, choose Use custom name. Clearing the name also clears unchanged suggestions. Quantity and notes are personal fields and stay in the draft.
 
+## Edition 10 · Additional photography
+
+12 more photographs cover 13 profiles. The 1,316 images illustrate 1,093 taxon labels and 1,150 of 1,500 livestock profiles. See the [350 remaining requests](photo-review.md). The catalog and all name review holds are unchanged. Supplier requests confer no rights. These additions use only individually credited open licenses or CC0.
+
 ## Edition 10 · Identity and image review
 
-71 new photographs illustrate 73 previously unillustrated profiles. The library now contains 1,304 distinct JPEGs covering 1,081 taxon labels and 1,137 of 1,500 livestock profiles. The 500 equipment profiles are unchanged. All 2,000 original identities remain intact. See [name decisions](reference-verification.md) and [363 open image requests](photo-review.md).
+71 new photographs illustrate 73 previously unillustrated profiles. That review brought the library to 1,304 distinct JPEGs covering 1,081 taxon labels and 1,137 of 1,500 livestock profiles. The 500 equipment profiles are unchanged. All 2,000 original identities remain intact. See [name decisions](reference-verification.md) and the [current image queue](photo-review.md).
 
 Search either spelling of the Mexican Turbo Snail, Red Knob Sea Star and tiger serpent star or use Lithopoma tectum for the Astraea Turbo Snail. The original supplier labels remain visible. None of these spellings certify reef compatibility.
 
@@ -60,7 +64,7 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 
 ## Photo credits
 
-1,304 Wikimedia Commons, iNaturalist and GBIF-linked JPEG images are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
+1,316 Wikimedia Commons, iNaturalist, AquariumPlantDB, Flickr and GBIF-linked JPEG images are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
 
 
 - [Amphiprion clarkii](https://commons.wikimedia.org/wiki/File:Amphiprion_clarkii_Thailand.jpg) by Silke Baron · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
@@ -1393,3 +1397,18 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 - [Trochus maculatus](https://www.inaturalist.org/photos/642774097) by Saryu Mae 前 朝琉 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/352358277)
 - [Trochus radiatus](https://www.inaturalist.org/photos/21540945) by Shaunak Modi · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/14472242)
 - [Turbo fluctuosa](https://www.inaturalist.org/photos/463685259) by Parsa Fard · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Turbo fluctuosus · [Observation](https://www.inaturalist.org/observations/258440689)
+
+### Edition 10 supplemental credits
+
+- [Acanthophyllia deshayesiana](https://commons.wikimedia.org/wiki/File:Acanthophyllia_deshayesiana.jpg) by Oceanamazon · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Benthochromis tricoti](https://commons.wikimedia.org/wiki/File:Benthochromis_tricoti.jpg) by Dr. David Midgley (MidgleyDJ) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+- [Cryptocoryne parva](https://aquariumplantdb.com/photos/16/) by Fiala06 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Cryptocoryne usteriana](https://www.inaturalist.org/photos/255933719) by Creepy Crawlies · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/148601211)
+- [Ectodus descampsii](https://commons.wikimedia.org/wiki/File:Ectodus_descampsii.jpg) by Dr. David Midgley (MidgleyDJ) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+- [Hoplisoma sterbai](https://commons.wikimedia.org/wiki/File:Corydoras_sterbai.jpg) by Susanne Möller-Neukäter · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) · Photo record under Corydoras sterbai
+- [Hydrolycus scomberoides](https://commons.wikimedia.org/wiki/File:Hydrolycus_scomberoides_by_OpenCage.jpg) by OpenCage · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+- [Osteogaster aenea](https://www.inaturalist.org/photos/347207428) by Douglas Lopes · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/197174005)
+- [Parapegasus natans](https://www.inaturalist.org/photos/109141351) by Franca Wermuth · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · Photo record under Pegasus volitans · [Observation](https://www.inaturalist.org/observations/67538306)
+- [Symphysodon aequifasciatus](https://www.flickr.com/photos/19731486@N07/6181916893) by Brian Gratwicke · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [Trichopodus trichopterus](https://commons.wikimedia.org/wiki/File:Trichopodus_trichopterus_A.jpg) by Klaus Rudloff · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [Vesicularia ferriei](https://aquariumplantdb.com/photos/11/) by Fiala06 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

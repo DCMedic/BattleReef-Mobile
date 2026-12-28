@@ -1,6 +1,6 @@
 # Unillustrated livestock | Edition 10
 
-363 entries across 294 labels need photographs. The last column identifies the catalog record only. It grants no image rights.
+350 entries across 282 labels need photographs. The last column identifies the catalog record only. It grants no image rights.
 
 For an exact variety request a matching photograph with author, source, license, attribution wording and commercial redistribution rights for offline copies. Obtain direct identification evidence for disputed listings first. For an unambiguous species an identified taxon photograph can illustrate the species across listings. Do not claim that a species photo depicts a particular cultivar.
 
@@ -11,8 +11,6 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | coral | Acanthastrea brevis | Acanthastrea brevis | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=430639) |
 | coral | Acanthastrea minuta | Acanthastrea minuta | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=288882) |
 | coral | Acanthastrea subechinata | Acanthastrea subechinata | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=288885) |
-| coral | Australian Doughnut Coral | Acanthophyllia deshayesiana | Species photo | [Listing or record](https://www.liveaquaria.com/products/australian-doughnut-coral) |
-| coral | Meat Coral | Acanthophyllia deshayesiana | Species photo | [Listing or record](https://www.liveaquaria.com/products/meat-coral) |
 | coral | Acropora abrolhosensis | Acropora abrolhosensis | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=288182) |
 | coral | Acropora arabensis | Acropora arabensis | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=288184) |
 | coral | Acropora arafura | Acropora arafura | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=741331) |
@@ -209,14 +207,12 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | fish | Redflank bloodfin | Aphyocharax rathbuni | Species photo | [Listing or record](https://www.fishbase.se/summary/Aphyocharax-rathbuni.html) |
 | fish | Blackfin pearlfish | Argolebias nigripinnis | Species photo | [Listing or record](https://www.fishbase.se/summary/Austrolebias-nigripinnis.html) |
 | fish | Banded Longfin Basslet | Belonepterygion fasciolatum | Species photo | [Listing or record](https://www.liveaquaria.com/products/banded-longfin-basslet) |
-| fish | Benthochromis tricoti | Benthochromis tricoti | Species photo | [Listing or record](https://www.fishbase.se/summary/Benthochromis-tricoti.html) |
 | fish | Guitarrita | Bunocephalus coracoideus | Species photo | [Listing or record](https://www.fishbase.se/summary/Bunocephalus-coracoideus.html) |
 | fish | Carinotetraodon irrubesco | Carinotetraodon irrubesco | Species photo | [Listing or record](https://www.fishbase.se/summary/Carinotetraodon-irrubesco.html) |
 | fish | Blackwing hatchetfish | Carnegiella marthae | Species photo | [Listing or record](https://www.fishbase.se/summary/Carnegiella-marthae.html) |
 | fish | Mulleri Butterflyfish | Chelmon muelleri | Species photo | [Listing or record](https://www.liveaquaria.com/products/mulleri-butterflyfish) |
 | fish | Bluespotted Watchman Goby | Cryptocentrus pavoninoides | Species photo | [Listing or record](https://www.liveaquaria.com/products/bluespotted-watchman-goby) |
 | fish | Dascyllus auripinnis | Dascyllus auripinnis | Species photo | [Listing or record](https://www.fishbase.se/summary/Dascyllus-auripinnis.html) |
-| fish | Ectodus descampsii | Ectodus descampsii | Species photo | [Listing or record](https://www.fishbase.se/summary/Ectodus-descampsii.html) |
 | fish | Flying fox | Epalzeorhynchos kalopterum | Species photo | [Listing or record](https://www.fishbase.se/summary/Epalzeorhynchos-kalopterus.html) |
 | fish | Erythrinus erythrinus | Erythrinus erythrinus | Species photo | [Listing or record](https://www.fishbase.se/summary/Erythrinus-erythrinus.html) |
 | fish | Dwarf corydoras | Gastrodermus hastatus | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-hastatus.html) |
@@ -224,28 +220,22 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | fish | Candy Cane Wrasse | Hologymnosus rhodonotus | Species photo | [Listing or record](https://www.liveaquaria.com/products/candy-cane-wrasse) |
 | fish | False spotted catfish | Hoplisoma leucomelas | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-leucomelas.html) |
 | fish | Panda corydoras | Hoplisoma panda | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-panda.html) |
-| fish | Sterba's cory | Hoplisoma sterbai | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-sterbai.html) |
-| fish | Payara | Hydrolycus scomberoides | Species photo | [Listing or record](https://www.fishbase.se/summary/Hydrolycus-scomberoides.html) |
 | fish | Leiarius marmoratus | Leiarius marmoratus | Species photo | [Listing or record](https://www.fishbase.se/summary/Leiarius-marmoratus.html) |
 | fish | Caribbean Deepwater Cave Basslet | Liopropoma mowbrayi | Species photo | [Listing or record](https://www.liveaquaria.com/products/caribbean-deepwater-cave-basslet) |
 | fish | Long pectoral-fin minnow | Macrochirichthys macrochirus | Species photo | [Listing or record](https://www.fishbase.se/summary/Macrochirichthys-macrochirus.html) |
 | fish | Megalodoras uranoscopus | Megalodoras uranoscopus | Species photo | [Listing or record](https://www.fishbase.se/summary/Megalodoras-uranoscopus.html) |
 | fish | Helfrichi Firefish | Nemateleotris helfrichi | Species photo | [Listing or record](https://www.liveaquaria.com/products/helfrichi-firefish) |
 | fish | Neolamprologus brevis | Neolamprologus brevis | Species photo | [Listing or record](https://www.fishbase.se/summary/Neolamprologus-brevis.html) |
-| fish | Bronze corydoras | Osteogaster aenea | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-aeneus.html) |
 | fish | Colin's Angelfish | Paracentropyge colini | Identify first | [Listing or record](https://www.liveaquaria.com/products/colins-angelfish-expert-only) |
 | fish | Bell's Flasher Wrasse | Paracheilinus bellae | Species photo | [Listing or record](https://www.liveaquaria.com/products/bells-flasher-wrasse) |
 | fish | Linespot Flasher Wrasse | Paracheilinus lineopunctatus | Species photo | [Listing or record](https://www.liveaquaria.com/products/linespot-flasher-wrasse) |
 | fish | Panda Goby | Paragobius lacunicolus | Identify first | [Listing or record](https://www.liveaquaria.com/products/panda-goby) |
-| fish | Flying Jet Sea Moth | Parapegasus natans | Species photo | [Listing or record](https://www.liveaquaria.com/products/flying-jet-sea-moth-expert-only) |
 | fish | Hingemouth | Phractolaemus ansorgii | Species photo | [Listing or record](https://www.fishbase.se/summary/Phractolaemus-ansorgii.html) |
 | fish | Deep-water hap | Placidochromis electra | Species photo | [Listing or record](https://www.fishbase.se/summary/Placidochromis-electra.html) |
 | fish | African leaffish | Polycentropsis abbreviata | Species photo | [Listing or record](https://www.fishbase.se/summary/Polycentropsis-abbreviata.html) |
 | fish | Slender lungfish | Protopterus dolloi | Species photo | [Listing or record](https://www.fishbase.se/summary/Protopterus-dolloi.html) |
 | fish | Central Pacific Anthias | Pseudanthias aurulentus | Species photo | [Listing or record](https://www.liveaquaria.com/products/central-pacific-anthias) |
 | fish | Ring Eyed Dottyback | Pseudoplesiops typus | Species photo | [Listing or record](https://www.liveaquaria.com/products/ring-eyed-dottyback) |
-| fish | Discus | Symphysodon aequifasciatus | Species photo | [Listing or record](https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=076&genusname=Symphysodon&speciesname=aequifasciatus) |
-| fish | Three Spot Gourami | Trichopodus trichopterus | Species photo | [Listing or record](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=458&genusname=Trichopodus&speciesname=trichopterus) |
 | fish | Bella Goby | Valencienna bella | Species photo | [Listing or record](https://www.liveaquaria.com/products/bella-goby) |
 | invertebrate | Actinia alba | Actinia alba | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=283268) |
 | invertebrate | Actinia aster | Actinia aster | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=283270) |
@@ -320,10 +310,8 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | plant | Cryptocoryne lutea | Cryptocoryne lutea | Species photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynelutea(435)/27841) |
 | plant | Cryptocoryne lutea 'Hobbit' | Cryptocoryne lutea 'Hobbit' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynelutea%27Hobbit%27(30031)/27842) |
 | plant | Cryptocoryne nurii | Cryptocoryne nurii | Species photo | [Listing or record](https://tropica.com/products/cryptocoryne-nurii) |
-| plant | Cryptocoryne parva | Cryptocoryne parva | Species photo | [Listing or record](https://tropica.com/products/cryptocoryne-parva-106-tc) |
 | plant | Cryptocoryne sp. 'Flamingo' | Cryptocoryne sp. 'Flamingo' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynespec.%27Flamingo%27(945)/27772) |
 | plant | Cryptocoryne undulata 'Broad Leaf' | Cryptocoryne undulata | Species photo | [Listing or record](https://tropica.com/products/cryptocoryne-undulata-broad-leaf-110b-tc) |
-| plant | Cryptocoryne usteriana | Cryptocoryne usteriana | Species photo | [Listing or record](https://tropica.com/products/cryptocoryne-usteriana) |
 | plant | Cryptocoryne wendtii 'Broad Leaf' | Cryptocoryne wendtii 'Broad Leaf' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynewendtii%27BroadLeaf%27(30057)/22993) |
 | plant | Cryptocoryne wendtii 'Brown' | Cryptocoryne wendtii 'Brown' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynewendtii%27Brown%27(412)/27845) |
 | plant | Cryptocoryne wendtii 'Compact' | Cryptocoryne wendtii 'Compact' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynewendtii%27Compact%27(437)/27847) |
@@ -368,6 +356,5 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | plant | Taxiphyllum barbieri 'Bogor Moss' | Taxiphyllum barbieri | Species photo | [Listing or record](https://tropica.com/products/taxiphyllum-barbieri-bogor-moss-003-tc) |
 | plant | Taxiphyllum sp. 'Flame Moss' | Taxiphyllum sp. 'Flame Moss' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Taxiphyllumspec.%27FlameMoss%27(30064)/23043) |
 | plant | Vallisneria australis 'Gigantea' | Vallisneria australis 'Gigantea' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Vallisneriaaustralis%27Gigantea%27(751)/27937) |
-| plant | Vesicularia ferriei 'Weeping Moss' | Vesicularia ferriei | Species photo | [Listing or record](https://tropica.com/products/vesicularia-ferriei-weeping-moss-003b-tc) |
 | plant | Vesicularia montagnei 'Christmas Moss' | Vesicularia montagnei | Species photo | [Listing or record](https://tropica.com/products/vesicularia-montagnei-christmas-moss-003a-tc) |
 | plant | Vesicularia sp. 'Triangle Moss' | Vesicularia sp. 'Triangle Moss' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Vesiculariaspec.%27TriangleMoss%27(30194)/23048) |

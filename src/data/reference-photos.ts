@@ -11,6 +11,66 @@ type Credit = {
 
 // Existing Commons thumbnails. No modifications to the photographs.
 export const photos: Partial<Record<string, Credit>> = {
+  'Acanthophyllia deshayesiana': {
+    image: require('../../assets/reference/acanthophyllia-deshayesiana-g.jpg'), ratio: 500/360,
+    title: "Acanthophyllia_deshayesiana.jpg", author: "Oceanamazon",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Benthochromis tricoti': {
+    image: require('../../assets/reference/benthochromis-tricoti-g.jpg'), ratio: 640/389,
+    title: "Benthochromis_tricoti.jpg", author: "Dr. David Midgley (MidgleyDJ)",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5/',
+  },
+  'Cryptocoryne parva': {
+    image: require('../../assets/reference/cryptocoryne-parva-g.jpg'), ratio: 1200/900,
+    title: "https://aquariumplantdb.com/photos/16/", author: "Fiala06",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Cryptocoryne usteriana': {
+    image: require('../../assets/reference/cryptocoryne-usteriana-g.jpg'), ratio: 500/376,
+    title: "https://www.inaturalist.org/photos/255933719", author: "Creepy Crawlies",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Ectodus descampsii': {
+    image: require('../../assets/reference/ectodus-descampsii-g.jpg'), ratio: 300/391,
+    title: "Ectodus_descampsii.jpg", author: "Dr. David Midgley (MidgleyDJ)",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5/',
+  },
+  'Hoplisoma sterbai': {
+    image: require('../../assets/reference/hoplisoma-sterbai-g.jpg'), ratio: 800/570,
+    title: "Corydoras_sterbai.jpg", author: "Susanne Möller-Neukäter",
+    license: 'CC BY 2.5', terms: 'https://creativecommons.org/licenses/by/2.5/',
+  },
+  'Hydrolycus scomberoides': {
+    image: require('../../assets/reference/hydrolycus-scomberoides-g.jpg'), ratio: 1000/1000,
+    title: "Hydrolycus_scomberoides_by_OpenCage.jpg", author: "OpenCage",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5/',
+  },
+  'Osteogaster aenea': {
+    image: require('../../assets/reference/osteogaster-aenea-g.jpg'), ratio: 500/345,
+    title: "https://www.inaturalist.org/photos/347207428", author: "Douglas Lopes",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Parapegasus natans': {
+    image: require('../../assets/reference/parapegasus-natans-g.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/109141351", author: "Franca Wermuth",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Symphysodon aequifasciatus': {
+    image: require('../../assets/reference/symphysodon-aequifasciatus-g.jpg'), ratio: 1023/668,
+    title: "https://www.flickr.com/photos/19731486@N07/6181916893", author: "Brian Gratwicke",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0/',
+  },
+  'Trichopodus trichopterus': {
+    image: require('../../assets/reference/trichopodus-trichopterus-g.jpg'), ratio: 500/334,
+    title: "Trichopodus_trichopterus_A.jpg", author: "Klaus Rudloff",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Vesicularia ferriei': {
+    image: require('../../assets/reference/vesicularia-ferriei-g.jpg'), ratio: 1036/777,
+    title: "https://aquariumplantdb.com/photos/11/", author: "Fiala06",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
   'Acanthicus adonis': {
     image: require('../../assets/reference/acanthicus-adonis-f.jpg'), ratio: 500/375,
     title: "Acanthicus_adonis1.jpg", author: "Emőke Dénes",

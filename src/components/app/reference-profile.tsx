@@ -33,8 +33,11 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
   const views = item.category === 'livestock' ? viewsFor(item.species) : [];
   const photo = views[view];
   const review = item.category === 'livestock' ? identityReviews[item.species] : undefined;
-  const gbif = photo?.title.startsWith('https://www.gbif.org/occurrence/');
-  const naturalist = photo?.title.startsWith('https://www.inaturalist.org/photos/');
+  const provider = photo?.title.startsWith('https://www.gbif.org/occurrence/') ? 'GBIF'
+    : photo?.title.startsWith('https://www.inaturalist.org/photos/') ? 'iNaturalist'
+    : photo?.title.startsWith('https://aquariumplantdb.com/photos/') ? 'AquariumPlantDB'
+    : photo?.title.startsWith('https://www.flickr.com/photos/') ? 'Flickr'
+    : 'Wikimedia Commons';
   const equipmentLabel = item.source.startsWith('https://www.bulkreefsupply.com/')
     ? 'Retailer specifications' : 'Manufacturer specifications';
   const domain = item.source.split('/')[2].replace(/^www\./, '');
@@ -53,7 +56,7 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
         <Image source={photo.image} accessible accessibilityLabel={(item.category === 'livestock' ? item.species : item.name) + ' reference photograph'}
         resizeMode="contain" style={{ width: '100%', height: '100%', borderRadius: 12 }} />
       </View>
-      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · {gbif ? 'GBIF' : naturalist ? 'iNaturalist' : 'Wikimedia Commons'}</Text>
+      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · {provider}</Text>
     </>}
     <Text accessibilityRole="header" style={styles.heading}>
       {item.category === 'equipment' ? equipmentLabel : care?.scope ?? 'Identification'}
@@ -97,7 +100,7 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
       {care && care.url !== item.source && <Source url={care.url} label="Care / safety source" />}
       {item.category === 'equipment' && item.manufacturerSource && <Source url={item.manufacturerSource} label="Manufacturer source" />}
       {photo && <>
-        <Source url={gbif || naturalist ? photo.title : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
+        <Source url={provider !== 'Wikimedia Commons' ? photo.title : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
         <Source url={photo.terms} label={photo.license} />
       </>}
     </View>
