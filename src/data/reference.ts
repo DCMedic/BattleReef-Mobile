@@ -38,16 +38,21 @@ export function matches(items: readonly Profile[], query: string, tank?: Aquariu
   if (!q) return [];
   const habitat = tank === 'reef' || tank === 'saltwater' ? 'Marine' :
     tank === 'planted' || tank === 'freshwater' || tank === 'pond' ? 'Freshwater' : null;
+  const needle = compact(q);
+  const terms = q.split(' ');
   return items.flatMap(item => {
     const keys = [item.name, item.aliases, item.kind, ...(item.category === 'livestock'
-      ? [item.species, item.habitat] : [item.model, item.manufacturer, item.detail])].map(normalize);
+      ? [item.species, item.habitat] : [item.model, item.manufacturer, item.detail.replace(/[0-9]/g, ' ')])].map(normalize);
     const flat = keys.map(compact);
     const words = keys.join(' ').split(' ');
-    const needle = compact(q);
+    // Model codes such as MP-40 must match one contiguous code. Do not
+    // combine 'mp' from 'pump' and '40' from an unrelated flow rating.
+    if (/^[a-z]{1,4} ?[0-9]+[a-z]*$/.test(q) && item.category === 'equipment' &&
+        !flat.some(k => k.includes(needle))) return [];
     const score = flat.includes(needle) ? 6 : flat.some(k => k.startsWith(needle)) ? 5 :
       words.includes(q) ? 4 : flat.some(k => k.includes(needle)) ? 3 :
-      q.split(' ').every(t => words.some(w => w.startsWith(t)) || flat.some(k => k.includes(t))) ? 2 :
-      q.split(' ').every(t => words.some(w => w.startsWith(t) || near(t, w))) ? 1 : 0;
+      terms.every(t => words.some(w => w.startsWith(t)) || flat.some(k => k.includes(t))) ? 2 :
+      terms.every(t => words.some(w => w.startsWith(t) || near(t, w))) ? 1 : 0;
     const relevant = item.category === 'livestock' && item.habitat === habitat;
     return score ? [{ item, rank: score * 2 + Number(relevant) }] : [];
   }).sort((a,b) => b.rank - a.rank || a.item.name.localeCompare(b.item.name)).map(row => row.item);

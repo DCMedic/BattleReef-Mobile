@@ -193,7 +193,13 @@ const { chromium } = require('playwright');
     await click('View profile');
     await wait('Group guidance');
     await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500));
-    await show('chart-library-photo');
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-photo-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.getByText('Use this profile',{exact:true}).scrollIntoViewIfNeeded();
+    await show('chart-library-credit');
     await click('Hide profile');
     await p.context().setOffline(true);
     await fish.fill('Clark');
@@ -223,6 +229,7 @@ const { chromium } = require('playwright');
     }
     await click('View profile');
     await wait('Manufacturer specifications');
+    await wait('Reference library · 1 match');
     await show('chart-library-specs');
     await click('Use this profile');
     assert.equal(await p.getByPlaceholder('Manufacturer',{exact:true}).inputValue(),'EcoTech Marine');

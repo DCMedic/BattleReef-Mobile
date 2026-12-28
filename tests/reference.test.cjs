@@ -32,6 +32,8 @@ test('scientific names, aliases, punctuation, typos and model fragments', () => 
     assert.equal(matches(stock,term)[0].species,'Amphiprion clarkii');
   for (const term of ['MP-40','mp 40','EcoTech mp40','mp40wqd','40 QD'])
     assert.equal(matches(gear,term)[0].model,'VorTech MP40 QD');
+  assert.equal(matches(gear,'MP-40').length,1);
+  assert.deepEqual(matches(gear,'MP-41'),[]);
   assert.equal(matches(gear,'Sicce 9.0')[0].model,'Syncra SDC 9.0');
   assert.equal(matches(stock,'shrimp','reef')[0].habitat,'Marine');
   assert.equal(matches(stock,'shrimp','planted')[0].habitat,'Freshwater');
@@ -45,6 +47,7 @@ test('source coverage, plant cultivars and model-specific ratings', () => {
   assert.equal(new Set(catalog.map(p => p.name)).size,250);
   for (const item of catalog) {
     assert.equal(new URL(item.source).protocol,'https:');
+    if (item.category === 'livestock') assert.ok(item.care?.text,item.name);
     if (item.care) assert.equal(new URL(item.care.url).protocol,'https:');
   }
   assert.equal(find('Clarkii Clownfish').care.scope,'Group guidance');

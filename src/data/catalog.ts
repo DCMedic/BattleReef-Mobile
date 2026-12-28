@@ -1,6 +1,6 @@
 import type { EquipmentKind, LivestockKind } from '../domain/models';
 
-import { fish, guidance, plants, type Care } from './reference-edition';
+import { additionalCare, fish, guidance, plants, type Care } from './reference-edition';
 
 export const edition = 2;
 export const reviewed = '2026-12-27';
@@ -32,7 +32,16 @@ const husbandry: Partial<Record<string, Care>> = {
 };
 
 function stock(name: string, species: string, aliases: string, habitat: Animal['habitat'],
-  kind: LivestockKind, source: string, care = husbandry[species]): Animal {
+  kind: LivestockKind, source: string, care = husbandry[species] ?? additionalCare[name]): Animal {
+  if (!care && kind === 'plant') {
+    const tips: Record<string,string> = {
+      'Anubias': 'For the Petite cultivar, leave the rhizome exposed. Burying it can cause rot.',
+      'Java Fern': 'Low light and CO₂ demand. Dark spots beneath leaves may be spore structures.',
+      'Straight Vallisneria': 'The Tiger cultivar grows quickly and spreads by runners. Allow space in the background.',
+      "Wendt's Water Trumpet": 'The Tropica cultivar tolerates hard water and has low light and CO₂ requirements.',
+    };
+    if (tips[name]) care = { text: tips[name], scope: 'Plant requirements', url: source };
+  }
   return { category: 'livestock', name, species, aliases, habitat, kind, source, ...(care ? { care } : {}) };
 }
 
@@ -81,7 +90,7 @@ export const catalog: readonly Profile[] = [
   stock("Cherry Shrimp", "Neocaridina davidi", "red cherry shrimp RCS", "Freshwater", "invertebrate", "https://ask.ifas.ufl.edu/publication/IN1301"),
   stock("Amano Shrimp", "Caridina multidentata", "Yamato shrimp", "Freshwater", "invertebrate", "https://fluvalaquatics.com/us/wp-content/uploads/2022/02/Species-Spotlight_Amano-Shrimp_EN.pdf#page=1"),
   stock("Anubias", "Anubias barteri", "broadleaf anubias", "Freshwater", "plant", "https://tropica.com/products/anubias-barteri-petite-101h"),
-  stock("Java Fern", "Microsorum pteropus", "windelov", "Freshwater", "plant", "https://tropica.com/products/microsorum-pteropus-windelv-008b"),
+  stock("Java Fern", "Microsorum pteropus", "java fern", "Freshwater", "plant", "https://tropica.com/products/microsorum-pteropus-008-xl"),
   stock("Straight Vallisneria", "Vallisneria spiralis", "tape grass", "Freshwater", "plant", "https://tropica.com/products/vallisneria-spiralis-tiger?variant=53816301584722"),
   stock("Wendt's Water Trumpet", "Cryptocoryne wendtii", "crypt", "Freshwater", "plant", "https://tropica.com/collections/all-products/products/cryptocoryne-wendtii-tropica-109e"),
   ...['MP10', 'MP40', 'MP60'].map((m,i) => gear(eco, 'VorTech ' + m + ' QD', 'pump',

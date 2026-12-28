@@ -18,8 +18,10 @@ export function ReferenceProfile({ item }: { item: Profile }) {
   const domain = item.source.split('/')[2].replace(/^www\./, '');
   return <View style={styles.card}>
     {photo && <>
-      <Image source={photo.image} accessible accessibilityLabel={item.name + ' identification photograph'}
-        resizeMode="contain" style={{ width: '100%', aspectRatio: photo.ratio, borderRadius: 12 }} />
+      <View style={{ width: '100%', aspectRatio: photo.ratio }}>
+        <Image source={photo.image} accessible accessibilityLabel={item.name + ' identification photograph'}
+        resizeMode="contain" style={{ width: '100%', height: '100%', borderRadius: 12 }} />
+      </View>
       <Text style={styles.small}>Photo by {photo.author} · Wikimedia Commons</Text>
     </>}
     <Text accessibilityRole="header" style={styles.heading}>
