@@ -23,6 +23,11 @@ export async function deleteAquariumRecords(db: SQLiteDatabase, id: string) {
        AND NOT EXISTS (SELECT 1 FROM photo_records other WHERE other.aquarium_id <> p.aquarium_id
          AND (other.uri = p.uri OR other.storage_key = p.storage_key))`, id,
     );
+    // Some upgraded installations predate foreign-key cascades.
+    for (const table of ['photo_records', 'inventory_events', 'livestock', 'equipment', 'husbandry_events',
+      'maintenance_tasks', 'target_overrides', 'parameter_readings']) {
+      await db.runAsync(`DELETE FROM ${table} WHERE aquarium_id = ?`, id);
+    }
     const result = await db.runAsync('DELETE FROM aquariums WHERE id = ?', id);
     if (result.changes !== 1) throw new Error('Aquarium no longer available.');
     await db.runAsync("DELETE FROM app_preferences WHERE key = 'selectedAquariumId'");

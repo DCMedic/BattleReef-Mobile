@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, useWindowDimensions, Text, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
 import { EmptyState, IconButton, LoadingState, PrimaryButton } from '@/components/app/ui';
@@ -11,9 +11,16 @@ import { formatDueDate } from '@/utils/format';
 import { getTaskDueState } from '@/services/task-reminders';
 
 export default function TasksScreen() {
+  const { fontScale, width } = useWindowDimensions();
+  const stack = fontScale > 1.3 || width / fontScale < 330;
   const router = useRouter();
   const { loading, selectedAquarium, tasks, toggleTask } = useAppData();
 
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setClock(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function toggle(task: (typeof tasks)[number]) {
@@ -61,18 +68,18 @@ export default function TasksScreen() {
           <Pressable
             disabled={busy || locked}
             accessibilityHint={locked ? 'The next occurrence is listed separately.' : completed ? 'Reopens this maintenance task when supported.' : 'Marks this maintenance task complete.'}
-            accessibilityLabel={`${task.title}. ${completed ? 'Completed' : dueState === 'overdue' ? 'Overdue' : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}`}
+            accessibilityLabel={`${task.title}. ${task.notificationId && task.dueAt ? new Date(task.dueAt).toLocaleString() : ''} . ${completed ? 'Completed' : dueState === 'overdue' ? 'Overdue' : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}`}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: completed, disabled: busy || locked }}
             key={task.id}
             onPress={() => void toggle(task)}
-            style={[styles.row, completed && styles.completedRow, dueState === 'overdue' && styles.overdueRow]}>
+            style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch' }, completed && styles.completedRow, dueState === 'overdue' && styles.overdueRow]}>
             <View style={[styles.check, completed && styles.checked, dueState === 'overdue' && styles.overdueCheck]}>
               {completed ? <Ionicons color={Brand.navy} name="checkmark" size={18} /> : null}
             </View>
-            <View style={styles.details}>
-              <View style={styles.titleRow}>
-                <Text style={[styles.title, completed && styles.completedText]}>{task.title}</Text>
+            <View style={[styles.details, stack && { flex: 0 }]}>
+              <View style={[styles.titleRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
+                <Text style={[styles.title, stack && { fontSize: 13 }, completed && styles.completedText]}>{task.title}</Text>
                 {task.recurrence !== 'none' ? (
                   <View style={styles.repeatBadge}><Ionicons color={Brand.cyan} name="repeat" size={12} /><Text style={styles.repeatText}>{task.recurrence}</Text></View>
                 ) : null}
@@ -80,7 +87,7 @@ export default function TasksScreen() {
               <Text style={[styles.due, { color: dueColor }]}>
                 {completed ? 'Completed' : dueState === 'overdue' ? `Overdue · ${formatDueDate(task.dueAt)}` : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}
               </Text>
-              {!completed && task.notificationId ? <Text style={styles.reminder}>Local reminder scheduled</Text> : null}
+              {!completed && task.notificationId ? <Text style={styles.reminder}>{task.dueAt && new Date(task.dueAt).getTime() <= clock ? 'Reminder time passed' : 'Local reminder scheduled'}{task.dueAt ? ' · ' + new Date(task.dueAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : ''} · {task.sound ? 'Sound on' : 'Silent'}</Text> : null}
             </View>
           </Pressable>
         );

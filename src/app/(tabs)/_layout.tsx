@@ -16,7 +16,7 @@ function icon(name: TabIconName) {
 }
 
 export default function TabLayout() {
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const paddingBottom = Math.max(8, useSafeAreaInsets().bottom);
   return (
     <Tabs
@@ -28,16 +28,16 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: Brand.surface,
           borderTopColor: Brand.border,
-          height: 58 + paddingBottom,
+          height: (fontScale > 1.3 ? 68 : 58) + paddingBottom,
           paddingBottom,
           paddingTop: 7,
         },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
+        tabBarLabelStyle: { fontSize: fontScale > 1.3 ? 12 : 11, fontWeight: '700' },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: icon('home-outline') }} />
       <Tabs.Screen name="logbook" options={{ title: 'Timeline', tabBarIcon: icon('time-outline') }} />
       <Tabs.Screen name="tasks" options={{ title: 'Tasks', tabBarIcon: icon('checkmark-circle-outline') }} />
-      <Tabs.Screen name="inventory" options={{ title: 'Inventory', tabBarLabel: width < 360 ? 'Stock' : 'Inventory', tabBarAccessibilityLabel: 'Inventory', tabBarIcon: icon('cube-outline') }} />
+      <Tabs.Screen name="inventory" options={{ title: 'Inventory', tabBarLabel: width < 360 || fontScale > 1.3 ? 'Stock' : 'Inventory', tabBarAccessibilityLabel: 'Inventory', tabBarIcon: icon('cube-outline') }} />
       <Tabs.Screen name="settings" options={{ title: 'More', tabBarIcon: icon('grid-outline') }} />
     </Tabs>
   );

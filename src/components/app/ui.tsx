@@ -53,7 +53,7 @@ export function IconButton({
   );
 }
 
-export function Field({ label, hint, ...props }: TextInputProps & { label: string; hint?: string }) {
+export function Field({ label, hint, style, ...props }: TextInputProps & { label: string; hint?: string }) {
   return (
     <View style={styles.fieldWrap}>
       <Text style={styles.label}>{label}</Text>
@@ -62,7 +62,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
         accessibilityHint={hint}
         placeholderTextColor={Brand.textMuted}
         selectionColor={Brand.cyan}
-        style={styles.input}
+        style={[styles.input, style]}
         {...props}
       />
       {hint ? <Text style={styles.hint}>{hint}</Text> : null}

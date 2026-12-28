@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, Text, View } from 'react-native';
 
 import { FormScreen } from '@/components/app/form-screen';
 import { Field, PrimaryButton } from '@/components/app/ui';
@@ -12,6 +12,7 @@ import { validateReading } from '@/domain/validation';
 import { useAppData } from '@/providers/app-data-provider';
 
 export default function NewReadingScreen() {
+  const { width, fontScale } = useWindowDimensions();
   const router = useRouter();
   const { addReading, selectedAquarium, targetOverrides } = useAppData();
   const parameters = useMemo(
@@ -61,7 +62,7 @@ export default function NewReadingScreen() {
             const selected = key === selectedParameter;
             const item = parameterCatalog[key];
             return (
-              <Pressable accessibilityRole="button" accessibilityState={{ selected }} key={key} onPress={() => { setParameter(key); setValue(''); }} style={[styles.parameter, selected && styles.parameterActive]}>
+              <Pressable accessibilityRole="button" accessibilityState={{ selected }} key={key} onPress={() => { setParameter(key); setValue(''); }} style={[styles.parameter, (width / fontScale < 360 || fontScale > 1.3) && { width: '100%', paddingVertical: 12 }, selected && styles.parameterActive]}>
                 <Ionicons color={selected ? Brand.cyan : Brand.textMuted} name={item.icon} size={20} />
                 <Text style={[styles.parameterText, selected && styles.parameterTextActive]}>{item.label}</Text>
               </Pressable>

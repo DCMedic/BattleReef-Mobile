@@ -13,15 +13,15 @@ type ScreenProps = PropsWithChildren<{
 
 export function Screen({ title, subtitle, action, wide, children }: ScreenProps) {
   const { width, fontScale } = useWindowDimensions();
-  const stack = width / fontScale < 310;
+  const stack = width / fontScale < 310 || fontScale > 1.4;
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
       <ScrollView contentContainerStyle={[styles.content, wide && { maxWidth: 1120 }]} showsVerticalScrollIndicator={false}>
         <View style={[styles.header, stack && { flexDirection: 'column', alignItems: 'flex-start' }]}>
-          <View style={stack ? undefined : styles.headerText}>
-            <Text style={styles.eyebrow}>BATTLEREEF</Text>
-            <Text accessibilityRole="header" style={styles.title}>{title}</Text>
-            {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+          <View style={stack ? { width: '100%' } : styles.headerText}>
+            {!stack && <Text style={styles.eyebrow}>BATTLEREEF</Text>}
+            <Text accessibilityRole="header" style={[styles.title, stack && { fontSize: 21, lineHeight: 27 }]}>{stack && title === 'Overview' ? 'Home' : title}</Text>
+            {subtitle ? <Text style={[styles.subtitle, stack && { fontSize: 13, lineHeight: 18 }]}>{subtitle}</Text> : null}
           </View>
           {action}
         </View>

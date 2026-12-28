@@ -95,7 +95,7 @@ test('inventory history and targets stay with their aquarium', async t => {
 const { createBackup } = require('../src/services/backup-format.ts');
 const { parseAndValidateBackup, restoreBackup, previewBackup } = require('../src/services/data-restore.ts');
 
-test('schema 1 preserves aquarium, manual reading and maintenance history through schema 10', async t => {
+test('schema 1 preserves aquarium, manual reading and maintenance history through schema 11', async t => {
   const db = await database(t, `
     CREATE TABLE aquariums(id TEXT PRIMARY KEY, name TEXT,type TEXT,volume_gallons REAL,created_at TEXT);
     CREATE TABLE parameter_readings(id TEXT PRIMARY KEY,aquarium_id TEXT,parameter TEXT,value REAL,unit TEXT,recorded_at TEXT,note TEXT);
@@ -108,7 +108,11 @@ test('schema 1 preserves aquarium, manual reading and maintenance history throug
   assert.equal((await repo.listAquariums(db))[0].name,'Legacy');
   assert.equal((await repo.listReadings(db,'a'))[0].source,'manual_user');
   assert.equal((await repo.listTasks(db,'a'))[0].recurrence,'none');
-  assert.equal((await db.getFirstAsync('PRAGMA user_version')).user_version,10);
+  assert.equal((await db.getFirstAsync('PRAGMA user_version')).user_version,11);
+  assert.equal((await repo.listTasks(db,'a'))[0].sound,false);
+  await require('../src/data/delete-aquarium.ts').deleteAquariumRecords(db,'a');
+  assert.equal((await repo.listTasks(db,'a')).length,0);
+  assert.equal((await repo.listReadings(db,'a')).length,0);
 });
 
 test('schema 9 adds recurring task fields without losing existing completions', async t=>{
@@ -210,4 +214,20 @@ test('100,000 readings round-trip in order and survive a failed second import', 
   assert.equal((await repo.listAquariums(db)).length, 2);
   assert.equal((await db.getFirstAsync('SELECT count(*) AS n FROM parameter_readings')).n, 200000);
   assert.deepEqual(await db.getAllAsync('PRAGMA foreign_key_check'), []);
+});
+
+test('charts isolate tanks and query beyond the latest 250 readings',async t=>{
+  const db=await database(t);
+  const a=await repo.createAquarium(db,tank);
+  const b=await repo.createAquarium(db,tank);
+  for(const id of [a.id,b.id]) {
+    for(let i=0;i<305;i++) await db.runAsync(
+      "INSERT INTO parameter_readings(id,aquarium_id,parameter,value,unit,recorded_at) VALUES (?,?,'ph',8,'pH',?)",
+      id+i,id,new Date(Date.UTC(2025,0,i+1)).toISOString());
+  }
+  const rows=await repo.chartReadings(db,a.id,'ph',0,Date.UTC(2026,0,1));
+  assert.equal(rows.length,305);
+  assert.ok(rows.every(r=>r.aquariumId===a.id));
+  assert.equal((await repo.chartReadings(db,a.id,'ph',Date.UTC(2025,0,1),Date.UTC(2025,0,8))).length,7);
+  assert.equal((await repo.chartReadings(db,a.id,'ammonia',0,Date.UTC(2026,0,1))).length,0);
 });
