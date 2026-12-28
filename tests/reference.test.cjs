@@ -1,0 +1,41 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { DatabaseSync } = require('node:sqlite');
+const { catalog } = require('../src/data/catalog.ts');
+const { loadProfiles, matches } = require('../src/data/reference.ts');
+
+test('offline seed is repeatable, repairs missing entries and keeps inventory separate', async t => {
+  const sql = new DatabaseSync(':memory:');
+  t.after(() => sql.close());
+  const db = {
+    execAsync: async s => sql.exec(s),
+    runAsync: async (s,...values) => sql.prepare(s).run(...values),
+    getAllAsync: async (s,...values) => sql.prepare(s).all(...values),
+  };
+  sql.exec("CREATE TABLE livestock(name TEXT); INSERT INTO livestock VALUES ('My fish'); PRAGMA user_version = 11");
+  for (const category of ['livestock', 'equipment']) {
+    const first = await loadProfiles(db,category);
+    assert.equal(first.length,category === 'livestock' ? 32 : 18);
+    assert.ok(first.every(p => p.category === category && p.source.startsWith('https://')));
+    assert.deepEqual(await loadProfiles(db,category),first);
+    sql.prepare('DELETE FROM reference_profiles WHERE name = ?').run(first[0].name);
+    assert.deepEqual(await loadProfiles(db,category),first);
+  }
+  assert.equal(sql.prepare('SELECT name FROM livestock').get().name,'My fish');
+  assert.equal(sql.prepare('PRAGMA user_version').get().user_version,11);
+});
+
+test('scientific names, aliases, punctuation, typos and model fragments', () => {
+  const stock = catalog.filter(p => p.category === 'livestock');
+  const gear = catalog.filter(p => p.category === 'equipment');
+  for (const term of ['Clark', 'Clárk’s', 'amphiprion clarkii', 'clakrii', 'clarkii clownfsh'])
+    assert.equal(matches(stock,term)[0].species,'Amphiprion clarkii');
+  for (const term of ['MP-40','mp 40','EcoTech mp40','mp40wqd','40 QD'])
+    assert.equal(matches(gear,term)[0].model,'VorTech MP40 QD');
+  assert.equal(matches(gear,'Sicce 9.0')[0].model,'Syncra SDC 9.0');
+  assert.equal(matches(stock,'shrimp','reef')[0].habitat,'Marine');
+  assert.equal(matches(stock,'shrimp','planted')[0].habitat,'Freshwater');
+  for (const term of ['mp41','zzz',' %_ ', 'clownfish']) assert.deepEqual(matches(gear,term),[]);
+  assert.deepEqual(matches(stock,'MP40'),[]);
+  for (const item of catalog) assert.equal(matches(catalog,item.name)[0],item);
+});

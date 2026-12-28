@@ -149,7 +149,7 @@ export default function SettingsScreen() {
         </View>
       ))}
 
-      <Text style={styles.version}>BattleReef Mobile · Beta 0.9.1 (3)</Text>
+      <Text style={styles.version}>BattleReef Mobile · Beta 0.9.2 (4)</Text>
     </Screen>
   );
 }

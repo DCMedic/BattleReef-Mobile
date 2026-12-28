@@ -16,7 +16,7 @@ export function Screen({ title, subtitle, action, wide, children }: ScreenProps)
   const stack = width / fontScale < 310 || fontScale > 1.4;
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
-      <ScrollView contentContainerStyle={[styles.content, wide && { maxWidth: 1120 }]} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, wide && { maxWidth: 1120 }]} showsVerticalScrollIndicator={false}>
         <View style={[styles.header, stack && { flexDirection: 'column', alignItems: 'flex-start' }]}>
           <View style={stack ? { width: '100%' } : styles.headerText}>
             {!stack && <Text style={styles.eyebrow}>BATTLEREEF</Text>}

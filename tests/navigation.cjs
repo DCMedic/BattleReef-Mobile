@@ -184,6 +184,44 @@ const { chromium } = require('playwright');
     await click('Insights');
     await wait('7 of 8 within current target');
     await show('chartInsights');
+    await click('Inventory');
+    await click('Add livestock');
+    const fish = p.getByPlaceholder('e.g. Yellow Tang');
+    await fish.waitFor();
+    await p.context().setOffline(true);
+    await fish.fill('Clark');
+    await wait('Clarkii Clownfish');
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-fish-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Clarkii Clownfish');
+    assert.equal(await p.getByPlaceholder('Zebrasoma flavescens').inputValue(),'Amphiprion clarkii');
+    await p.getByRole('button',{name:'Add livestock',exact:true}).last().click();
+    await wait('Clarkii Clownfish');
+    await p.context().setOffline(false);
+    await click('Add equipment');
+    const gear = p.getByPlaceholder('e.g. Return Pump');
+    await gear.waitFor();
+    await p.context().setOffline(true);
+    await gear.fill('MP-40');
+    await wait('EcoTech Marine VorTech MP40 QD');
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-gear-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('EcoTech Marine VorTech MP40 QD');
+    assert.equal(await p.getByPlaceholder('Manufacturer',{exact:true}).inputValue(),'EcoTech Marine');
+    assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'VorTech MP40 QD');
+    await gear.fill('');
+    await gear.fill('Custom manifold');
+    await wait('No library matches');
+    await click('Use custom name');
+    assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'');
+    await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
+    await wait('Custom manifold');
     assert.deepEqual(errors, []);
     console.log('PASS');
   } finally {
