@@ -14,6 +14,14 @@ export default function NewEquipmentScreen() {
   const [name,setName]=useState(''); const [manufacturer,setManufacturer]=useState(''); const [model,setModel]=useState('');
   const [kind,setKind]=useState<EquipmentKind>('pump'); const [note,setNote]=useState('');
   const [picked, setPicked] = useState<Hardware | null>(null);
+  function resetProfile() {
+    if (picked) {
+      if (manufacturer === picked.manufacturer) setManufacturer('');
+      if (model === picked.model) setModel('');
+      if (kind === picked.kind) setKind('pump');
+      setPicked(null);
+    }
+  }
   async function save(){
     try{
       await addEquipment({name,manufacturer,model,kind,status:'active',installedAt:new Date().toISOString(),warrantyEndsAt:null,note});
@@ -23,13 +31,10 @@ export default function NewEquipmentScreen() {
   return <Screen subtitle={selectedAquarium?.name} title="New equipment">
     <ReferenceField category="equipment" tank={selectedAquarium?.type} value={name}
       onChange={text => {
-        if (picked && !text.trim()) {
-          if (manufacturer === picked.manufacturer) setManufacturer(''); if (model === picked.model) setModel('');
-          if (kind === picked.kind) setKind('pump');
-          setPicked(null);
-        }
+        if (!text.trim()) resetProfile();
         setName(text);
       }}
+      onCustom={resetProfile}
       onPick={item => {
         if (item.category !== 'equipment') return;
         setPicked(item);

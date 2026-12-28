@@ -13,10 +13,11 @@ type Props = {
   tank?: AquariumType;
   value: string;
   onChange: (text: string) => void;
+  onCustom: () => void;
   onPick: (item: Profile) => void;
 };
 
-export function ReferenceField({ category, tank, value, onChange, onPick }: Props) {
+export function ReferenceField({ category, tank, value, onChange, onCustom, onPick }: Props) {
   const db = useSQLiteContext();
   const [items, setItems] = useState(() => catalog.filter(p => p.category === category));
   const [open, setOpen] = useState(false);
@@ -59,7 +60,7 @@ export function ReferenceField({ category, tank, value, onChange, onPick }: Prop
       })}
       {results.length > limit && <Pressable accessibilityRole="button" style={styles.row}
         onPress={() => setLimit(limit + 4)}><Text style={styles.action}>Show more matches</Text></Pressable>}
-      <Pressable accessibilityRole="button" style={styles.row} onPress={close}>
+      <Pressable accessibilityRole="button" style={styles.row} onPress={() => { onCustom(); close(); }}>
         <Text style={styles.action}>Use custom name</Text>
       </Pressable>
     </View>}

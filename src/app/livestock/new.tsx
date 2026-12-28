@@ -15,6 +15,13 @@ export default function NewLivestockScreen() {
   const [name,setName]=useState(''); const [species,setSpecies]=useState(''); const [quantity,setQuantity]=useState('1');
   const [kind,setKind]=useState<LivestockKind>('fish'); const [note,setNote]=useState('');
   const [picked, setPicked] = useState<Animal | null>(null);
+  function resetProfile() {
+    if (picked) {
+      if (species === picked.species) setSpecies('');
+      if (kind === picked.kind) setKind('fish');
+      setPicked(null);
+    }
+  }
   async function save() {
     try {
       await addLivestock({ name, species, kind, quantity:Number(quantity), status:'active', acquiredAt:new Date().toISOString(), note });
@@ -24,13 +31,10 @@ export default function NewLivestockScreen() {
   return <Screen subtitle={selectedAquarium?.name} title="New livestock">
     <ReferenceField category="livestock" tank={selectedAquarium?.type} value={name}
       onChange={text => {
-        if (picked && !text.trim()) {
-          if (species === picked.species) setSpecies('');
-          if (kind === picked.kind) setKind('fish');
-          setPicked(null);
-        }
+        if (!text.trim()) resetProfile();
         setName(text);
       }}
+      onCustom={resetProfile}
       onPick={item => {
         if (item.category !== 'livestock') return;
         setPicked(item);
@@ -38,7 +42,7 @@ export default function NewLivestockScreen() {
         setSpecies(item.species);
         setKind(item.kind);
       }} />
-    <Field label="Species (optional)" onChangeText={setSpecies} placeholder="Zebrasoma flavescens" value={species} />
+    <Field label="Species (optional)" onChangeText={setSpecies} placeholder="Scientific name" value={species} />
     <Field keyboardType="number-pad" label="Quantity" onChangeText={setQuantity} value={quantity} />
     <Text style={styles.label}>Type</Text>
     <View style={styles.chips}>{livestockKinds.map(x=><Pressable key={x} accessibilityRole="button" accessibilityState={{ selected: kind === x }} onPress={()=>setKind(x)} style={[styles.chip,kind===x&&styles.active]}><Text style={[styles.chipText,kind===x&&styles.activeText]}>{x}</Text></Pressable>)}</View>
