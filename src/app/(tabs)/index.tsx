@@ -34,7 +34,7 @@ export default function HomeScreen() {
   return (
     <Screen wide={wide}
       action={stack ? undefined : <Image source={require('@/assets/brand/tile-light.png')} style={styles.logo} />}
-      subtitle={stack ? undefined : 'Your aquarium, understood.'}
+      subtitle="Your aquarium, understood."
       title="Overview">
       {loading ? <LoadingState /> : null}
 

@@ -18,7 +18,6 @@ export function Screen({ title, subtitle, action, wide, children }: ScreenProps)
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, wide && { maxWidth: 1120 }]} showsVerticalScrollIndicator={false}>
-        <TankMenu/>
         <View style={[styles.header, stack && { flexDirection: 'column', alignItems: 'flex-start' }]}>
           <View style={stack ? { width: '100%' } : styles.headerText}>
             {!stack && <Text style={styles.eyebrow}>BATTLEREEF</Text>}
@@ -27,6 +26,7 @@ export function Screen({ title, subtitle, action, wide, children }: ScreenProps)
           </View>
           {action}
         </View>
+        <TankMenu />
         {children}
       </ScrollView>
     </SafeAreaView>
