@@ -39,11 +39,16 @@ test('reminders respect denial, create the Android channel first and skip comple
     dueAt: new Date(Date.now() + 3600000).toISOString(),
   };
   assert.equal(await reminders.scheduleTaskReminder(task), null);
-  assert.deepEqual(calls, ['battlereef-reminders', 'request']);
+  assert.deepEqual(calls, ['battlereef-reminders-v2-quiet', 'request']);
   allowed = true;
   assert.equal(await reminders.scheduleTaskReminder(task), 'os-id');
-  assert.equal(calls.at(-1).trigger.channelId, 'battlereef-reminders');
+  assert.equal(calls.at(-1).trigger.channelId, 'battlereef-reminders-v2-quiet');
   assert.equal(calls.at(-1).content.data.aquariumId, 'a');
+  assert.equal(calls.at(-1).content.sound, false);
+  await reminders.scheduleTaskReminder({...task, sound:true});
+  assert.equal(calls.at(-1).trigger.channelId, 'battlereef-reminders-v2');
+  assert.equal(calls.at(-1).content.sound, 'default');
+  assert.equal(calls.at(-1).trigger.date.toISOString(), task.dueAt);
   await reminders.cancelTaskReminder('os-id');
   assert.equal(calls.at(-1), 'os-id');
   platform.OS = 'ios';
@@ -54,6 +59,9 @@ test('reminders respect denial, create the Android channel first and skip comple
   assert.equal(await reminders.scheduleTaskReminder(task), 'os-id');
   assert.equal(calls[0], 'request');
   assert.equal(calls.at(-1).trigger.channelId, undefined);
+  assert.equal(calls.at(-1).content.sound, false);
+  await reminders.scheduleTaskReminder({...task,sound:true});
+  assert.equal(calls.at(-1).content.sound,'default');
 });
 
 test('managed photo survives export and restore byte for byte, including cleanup on failure', async (t) => {
