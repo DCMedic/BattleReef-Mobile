@@ -1,6 +1,6 @@
 import type { AquariumType } from '../domain/models';
 import type { Animal } from './catalog';
-import { candidates } from './registry-edition';
+import { identityReviews } from './registry-edition';
 
 // Snapshot keyed by the exact supplier listing. No cross-variety or genus fallback.
 type Listing = [species: string, reef: 'Yes' | 'No' | 'With Caution' | 'Juvenile: Yes; Adult: No' | null,
@@ -591,7 +591,7 @@ export function tankAdvisory(item: Animal, tank?: AquariumType, volumeGallons?: 
   const fresh = tank === 'freshwater' || tank === 'planted' || tank === 'pond';
   const warnings: string[] = [];
   const notes: string[] = [];
-  const uncertain = !!candidates[item.species] || item.species === 'Astraea tecta' || item.species === 'Linckia teres';
+  const uncertain = !!identityReviews[item.species];
   if (uncertain) warnings.push('Confirm the species before relying on the supplier guidance.');
   const mismatch = (marine && item.habitat === 'Freshwater') || (fresh && item.habitat === 'Marine');
   if (item.species === 'Gobioides broussonnetii') {

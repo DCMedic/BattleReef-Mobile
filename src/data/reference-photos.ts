@@ -11,6 +11,361 @@ type Credit = {
 
 // Existing Commons thumbnails. No modifications to the photographs.
 export const photos: Partial<Record<string, Credit>> = {
+  'Acanthicus adonis': {
+    image: require('../../assets/reference/acanthicus-adonis-f.jpg'), ratio: 500/375,
+    title: "Acanthicus_adonis1.jpg", author: "Emőke Dénes",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acipenser ruthenus': {
+    image: require('../../assets/reference/acipenser-ruthenus-f.jpg'), ratio: 500/211,
+    title: "Acipenser_ruthenus_-_Sterlet.jpg", author: "5snake5",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Acropora efflorescens': {
+    image: require('../../assets/reference/acropora-efflorescens-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/614892073", author: "Jay Brasher",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Acropora formosa': {
+    image: require('../../assets/reference/acropora-formosa-f.jpg'), ratio: 500/359,
+    title: "Acropora_muricata.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acropora nobilis': {
+    image: require('../../assets/reference/acropora-nobilis-f.jpg'), ratio: 500/375,
+    title: "Acropora_robusta_Macro_Maldives.jpg", author: "MDC Seamarc Maldives",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Acropora paniculata': {
+    image: require('../../assets/reference/acropora-paniculata-f.jpg'), ratio: 500/375,
+    title: "Acropora_paniculata,_Mer.JPG", author: "Paul Muir",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Acropora plana': {
+    image: require('../../assets/reference/acropora-plana-f.jpg'), ratio: 500/333,
+    title: "Coral_(Acropora_tenuis),_Anilao,_Filipinas,_2023-08-21,_DD_04.jpg", author: "Diego Delso",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Actinia prasina': {
+    image: require('../../assets/reference/actinia-prasina-f.jpg'), ratio: 480/640,
+    title: "https://www.gbif.org/occurrence/6360113431", author: "Eabha Hughes",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Alpheus soror': {
+    image: require('../../assets/reference/alpheus-soror-f.jpg'), ratio: 500/333,
+    title: "Alpheus_soror_2.JPG", author: "Haplochromis",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Apteronotus albifrons': {
+    image: require('../../assets/reference/apteronotus-albifrons-f.jpg'), ratio: 500/324,
+    title: "Apteronotus_albifrons_Aquarium_tropical_du_Palais_de_la_Porte_Dorée_10_04_2016_1.jpg", author: "Vassil",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  'Astraea phoebia': {
+    image: require('../../assets/reference/astraea-phoebia-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/111705877", author: "Austin Smith",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Astraea tecta': {
+    image: require('../../assets/reference/astraea-tecta-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/259602903", author: "Diogo Luiz",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Betta splendens': {
+    image: require('../../assets/reference/betta-splendens-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/732172355", author: "Marcello Mastroianni Albuquerque Araújo",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Calophysus macropterus': {
+    image: require('../../assets/reference/calophysus-macropterus-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/9437742", author: "bewambay",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Carnegiella strigata': {
+    image: require('../../assets/reference/carnegiella-strigata-f.jpg'), ratio: 500/211,
+    title: "Carnegiella_strigata_lateral_view.jpg", author: "SOK, Sven Kullander",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Caulastrea curvata': {
+    image: require('../../assets/reference/caulastrea-curvata-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/558380157", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Caulastrea echinulata': {
+    image: require('../../assets/reference/caulastrea-echinulata-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/16303690", author: "Ryan McMinds",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Caulastrea furcata': {
+    image: require('../../assets/reference/caulastrea-furcata-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/598158185", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Centropyge ferrugata': {
+    image: require('../../assets/reference/centropyge-ferrugata-f.jpg'), ratio: 320/240,
+    title: "Centropyge_ferrugata.jpg", author: "Izuzuki diver",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Cerithium egenum': {
+    image: require('../../assets/reference/cerithium-egenum-f.jpg'), ratio: 500/889,
+    title: "Cerithium_egenum_-_Thomas_Irvine_-_515505766.jpeg", author: "Thomas Irvine",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Cerithium lutosum': {
+    image: require('../../assets/reference/cerithium-lutosum-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/246291932", author: "Jacob Malcom",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Cerithium nodulosum': {
+    image: require('../../assets/reference/cerithium-nodulosum-f.jpg'), ratio: 500/380,
+    title: "Cerithium_nodulosum_-_2.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Chalceus macrolepidotus': {
+    image: require('../../assets/reference/chalceus-macrolepidotus-f.jpg'), ratio: 500/500,
+    title: "Chalceus_macrolepidotus.jpg", author: "opencage",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Chindongo saulosi': {
+    image: require('../../assets/reference/chindongo-saulosi-f.jpg'), ratio: 500/353,
+    title: "Pseudotropheus_saulosi.jpg", author: "Gerard Delany",
+    license: 'CC BY-SA 2.5', terms: 'https://creativecommons.org/licenses/by-sa/2.5',
+  },
+  'Chromis acares': {
+    image: require('../../assets/reference/chromis-acares-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/331300367", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Chromis agilis': {
+    image: require('../../assets/reference/chromis-agilis-f.jpg'), ratio: 600/400,
+    title: "https://www.gbif.org/occurrence/1265259055", author: "John E. Randall",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Cinachyra alloclada': {
+    image: require('../../assets/reference/cinachyra-alloclada-f.jpg'), ratio: 500/469,
+    title: "https://www.inaturalist.org/photos/425253305", author: "Jim",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Cirrhilabrus bathyphilus': {
+    image: require('../../assets/reference/cirrhilabrus-bathyphilus-f.jpg'), ratio: 500/332,
+    title: "CirrhilabBathyphilHolotype.jpg", author: "Fenton Walsh",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Cypraea moneta': {
+    image: require('../../assets/reference/cypraea-moneta-f.jpg'), ratio: 500/359,
+    title: "Monetaria_moneta_-_2.jpg", author: "Philippe Bourjon",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Danio rerio': {
+    image: require('../../assets/reference/danio-rerio-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/756682887", author: "James-LaFontaine",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Devario auropurpureus': {
+    image: require('../../assets/reference/devario-auropurpureus-f.jpg'), ratio: 500/172,
+    title: "Devario_auropurpureus.jpg", author: "Rupert A. Collins",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Devario pathirana': {
+    image: require('../../assets/reference/devario-pathirana-f.jpg'), ratio: 500/250,
+    title: "Devario_pathirana.jpg", author: "Rupert A. Collins",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Eviota pellucida': {
+    image: require('../../assets/reference/eviota-pellucida-f.jpg'), ratio: 600/406,
+    title: "https://www.gbif.org/occurrence/1265260559", author: "John E. Randall",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Gastrodermus elegans': {
+    image: require('../../assets/reference/gastrodermus-elegans-f.jpg'), ratio: 500/334,
+    title: "Corydoras_elegans.jpg", author: "User:Toniher",
+    license: 'CC BY 2.5', terms: 'https://creativecommons.org/licenses/by/2.5',
+  },
+  'Gastrodermus pygmaeus': {
+    image: require('../../assets/reference/gastrodermus-pygmaeus-f.jpg'), ratio: 500/379,
+    title: "Corydoras_pygmaeus_carnat_joel_5.jpg", author: "Carnat Joel",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Gnathocharax steindachneri': {
+    image: require('../../assets/reference/gnathocharax-steindachneri-f.jpg'), ratio: 500/301,
+    title: "Gnathocharax_steindachneri.jpg", author: "Clinton & Charles Robertson",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Gratiola viscidula': {
+    image: require('../../assets/reference/gratiola-viscidula-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/298751260", author: "Chuck Wilson",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Hepsetus odoe': {
+    image: require('../../assets/reference/hepsetus-odoe-f.jpg'), ratio: 1710/1057,
+    title: "https://www.gbif.org/occurrence/1265259229", author: "P.H. Skelton",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Heterocentrotus mammilatus': {
+    image: require('../../assets/reference/heterocentrotus-mammilatus-f.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/222395981", author: "Susan Prior",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Hoplisoma loxozonum': {
+    image: require('../../assets/reference/hoplisoma-loxozonum-f.jpg'), ratio: 500/338,
+    title: "Corydoras_loxozonus_1.jpg", author: "Soulkeeper",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Hoplisoma melanistium': {
+    image: require('../../assets/reference/hoplisoma-melanistium-f.jpg'), ratio: 500/281,
+    title: "Corydoras_melanistius_32268928.jpg", author: "karsten_s",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Hoplisoma nattereri': {
+    image: require('../../assets/reference/hoplisoma-nattereri-f.jpg'), ratio: 500/375,
+    title: "Corydoras_nattereri_45975398.jpg", author: "Diogo Luiz",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hoplisoma trilineatum': {
+    image: require('../../assets/reference/hoplisoma-trilineatum-f.jpg'), ratio: 500/333,
+    title: "Corydoras_trilineatus,_2010.jpg", author: "Bob Jenkins",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Hymenocera elegans': {
+    image: require('../../assets/reference/hymenocera-elegans-f.jpg'), ratio: 500/375,
+    title: "Hymenocera_picta.jpg", author: "Steve Childs from Lancaster, UK",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Hyphessobrycon eques': {
+    image: require('../../assets/reference/hyphessobrycon-eques-f.jpg'), ratio: 500/359,
+    title: "Hyphessobrycon_eques_347048436.jpg", author: "Douglas Lopes",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Kottelatia brittani': {
+    image: require('../../assets/reference/kottelatia-brittani-f.jpg'), ratio: 500/223,
+    title: "Kottelatia_brittani.jpg", author: "Rupert A. Collins",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Leptoseris foliosa': {
+    image: require('../../assets/reference/leptoseris-foliosa-f.jpg'), ratio: 500/373,
+    title: "Leptoseris_foliosa.jpg", author: "Zarinah Waheed, Francesca Benzoni, Sancia E. T. van der Meij, Tullia Isotta Terraneo, Bert W. Hoeksema",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Megalamphodus megalopterus': {
+    image: require('../../assets/reference/megalamphodus-megalopterus-f.jpg'), ratio: 330/212,
+    title: "Hyphessobrycon_megalopterus_Porte_Doree.jpg", author: "© Citron",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Monetaria annulus': {
+    image: require('../../assets/reference/monetaria-annulus-f.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/249040133", author: "Takaaki Hattori",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Nannacara adoketa': {
+    image: require('../../assets/reference/nannacara-adoketa-f.jpg'), ratio: 500/336,
+    title: "Ivanacara_adoketa_par4932.jpg", author: "Birger A",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Ophiolepsis superba': {
+    image: require('../../assets/reference/ophiolepsis-superba-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/550869292", author: "Davis Damaledo",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Osteogaster rabauti': {
+    image: require('../../assets/reference/osteogaster-rabauti-f.jpg'), ratio: 330/220,
+    title: "Corydoras_rabauti.jpg", author: "Jörg Vierke",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Petrolisthes galathinus': {
+    image: require('../../assets/reference/petrolisthes-galathinus-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/724353027", author: "Marcello Mastroianni Albuquerque Araújo",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pogostemon helferi': {
+    image: require('../../assets/reference/pogostemon-helferi-f.jpg'), ratio: 500/333,
+    title: "https://www.inaturalist.org/photos/299100467", author: "Apichart Songsangchun",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pomacentrus smithi': {
+    image: require('../../assets/reference/pomacentrus-smithi-f.jpg'), ratio: 330/475,
+    title: "Pomacentrus_smithi1.jpg", author: "Anders Poulsen, Deep Blue (http://www.colours.dk/)",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Promantellum vigens': {
+    image: require('../../assets/reference/promantellum-vigens-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/107318010", author: "Stephen Thorpe",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pseudanthias pictilis': {
+    image: require('../../assets/reference/pseudanthias-pictilis-f.jpg'), ratio: 600/400,
+    title: "https://www.gbif.org/occurrence/1265260160", author: "John E. Randall",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pseudanthias pulcherrimus': {
+    image: require('../../assets/reference/pseudanthias-pulcherrimus-f.jpg'), ratio: 600/400,
+    title: "https://www.gbif.org/occurrence/1265260159", author: "John E. Randall",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pseudomugil gertrudae': {
+    image: require('../../assets/reference/pseudomugil-gertrudae-f.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/682650379", author: "Tom Ferguson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pusiostoma mendicaria': {
+    image: require('../../assets/reference/pusiostoma-mendicaria-f.jpg'), ratio: 477/500,
+    title: "https://www.inaturalist.org/photos/333899814", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Rhinogobius duospilus': {
+    image: require('../../assets/reference/rhinogobius-duospilus-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/159792336", author: "Toby Y",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Rhodactis mussoides': {
+    image: require('../../assets/reference/rhodactis-mussoides-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/322402112", author: "portioid",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Spirodela polyrrhiza': {
+    image: require('../../assets/reference/spirodela-polyrrhiza-f.jpg'), ratio: 500/400,
+    title: "Greater_Duckweed_(Spirodela_polyrhiza)_-_Kitchener,_Ontario_2026-08-09.jpg", author: "Ryan Hodnett",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Staurogyne repens': {
+    image: require('../../assets/reference/staurogyne-repens-f.jpg'), ratio: 500/375,
+    title: "S._repens_in_a_tank.jpg", author: "호로조",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Taxiphyllum alternans': {
+    image: require('../../assets/reference/taxiphyllum-alternans-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/472757488", author: "James Hardee",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Tectus fenestratus': {
+    image: require('../../assets/reference/tectus-fenestratus-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/14216184", author: "Greg III Espera",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Tinca tinca': {
+    image: require('../../assets/reference/tinca-tinca-f.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/526728465", author: "Ewout Knoester",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Trachyphyllia radiata': {
+    image: require('../../assets/reference/trachyphyllia-radiata-f.jpg'), ratio: 500/334,
+    title: "https://www.inaturalist.org/photos/294605396", author: "Georgina Jones",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  'Trochus maculatus': {
+    image: require('../../assets/reference/trochus-maculatus-f.jpg'), ratio: 500/333,
+    title: "https://www.inaturalist.org/photos/642774097", author: "Saryu Mae 前 朝琉",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Trochus radiatus': {
+    image: require('../../assets/reference/trochus-radiatus-f.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/21540945", author: "Shaunak Modi",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Turbo fluctuosa': {
+    image: require('../../assets/reference/turbo-fluctuosa-f.jpg'), ratio: 500/333,
+    title: "https://www.inaturalist.org/photos/463685259", author: "Parsa Fard",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
   'Acanthemblemaria macrospilus': {
     image: require('../../assets/reference/acanthemblemaria-macrospilus-e.jpg'), ratio: 500/493,
     title: "https://www.inaturalist.org/photos/609451667", author: "Alberto Alcalá",

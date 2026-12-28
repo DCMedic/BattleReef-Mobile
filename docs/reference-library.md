@@ -2,6 +2,12 @@
 
 From Inventory, open Add livestock or Add equipment. Type in the name field to search offline. Choose a result to fill the form, then review it before saving. To start from a custom name, choose Use custom name. Clearing the name also clears unchanged suggestions. Quantity and notes are personal fields and stay in the draft.
 
+## Edition 10 · Identity and image review
+
+71 new photographs illustrate 73 previously unillustrated profiles. The library now contains 1,304 distinct JPEGs covering 1,081 taxon labels and 1,137 of 1,500 livestock profiles. The 500 equipment profiles are unchanged. All 2,000 original identities remain intact. See [name decisions](reference-verification.md) and [363 open image requests](photo-review.md).
+
+Search either spelling of the Mexican Turbo Snail, Red Knob Sea Star and tiger serpent star or use Lithopoma tectum for the Astraea Turbo Snail. The original supplier labels remain visible. None of these spellings certify reef compatibility.
+
 ## Milestone E · Edition 9
 
 The 2,000 entries retain their original identifiers. Search either spelling of the Bella Goby. Each of the 113 outstanding profiles now includes an offline consideration. Read the [evidence scope](species-review.md) before relying on a note. Nine supplier names remain on hold.
@@ -54,7 +60,7 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 
 ## Photo credits
 
-1,233 Wikimedia Commons and iNaturalist JPEG thumbnails are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
+1,304 Wikimedia Commons, iNaturalist and GBIF-linked JPEG images are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
 
 
 - [Amphiprion clarkii](https://commons.wikimedia.org/wiki/File:Amphiprion_clarkii_Thailand.jpg) by Silke Baron · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
@@ -1313,3 +1319,77 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 - [Rhodactis inchoata](https://www.inaturalist.org/photos/356560801) by Pauline Walsh Jacobson · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/201941084)
 - [Stenorhynchus debilis](https://www.inaturalist.org/photos/775455088) by Tory Bush · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/420658361)
 - [Turbo castanea](https://www.inaturalist.org/photos/476760016) by Pauline Walsh Jacobson · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/265427465)
+
+## Edition 10 photograph credits
+
+- [Acanthicus adonis](https://commons.wikimedia.org/wiki/File:Acanthicus_adonis1.jpg) by Emőke Dénes · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [Acipenser ruthenus](https://commons.wikimedia.org/wiki/File:Acipenser_ruthenus_-_Sterlet.jpg) by 5snake5 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [Acropora efflorescens](https://www.inaturalist.org/photos/614892073) by Jay Brasher · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Acropora cytherea · [Observation](https://www.inaturalist.org/observations/338157163)
+- [Acropora formosa](https://commons.wikimedia.org/wiki/File:Acropora_muricata.jpg) by Philippe Bourjon · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · Photo record under Acropora muricata
+- [Acropora nobilis](https://commons.wikimedia.org/wiki/File:Acropora_robusta_Macro_Maldives.jpg) by MDC Seamarc Maldives · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Photo record under Acropora robusta
+- [Acropora paniculata](https://commons.wikimedia.org/wiki/File:Acropora_paniculata%2C_Mer.JPG) by Paul Muir · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Acropora plana](https://commons.wikimedia.org/wiki/File:Coral_%28Acropora_tenuis%29%2C_Anilao%2C_Filipinas%2C_2023-08-21%2C_DD_04.jpg) by Diego Delso · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Photo record under Acropora tenuis
+- [Actinia prasina](https://www.gbif.org/occurrence/6360113431) by Eabha Hughes · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Alpheus soror](https://commons.wikimedia.org/wiki/File:Alpheus_soror_2.JPG) by Haplochromis · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Apteronotus albifrons](https://commons.wikimedia.org/wiki/File:Apteronotus_albifrons_Aquarium_tropical_du_Palais_de_la_Porte_Dor%C3%A9e_10_04_2016_1.jpg) by Vassil · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- [Astraea phoebia](https://www.inaturalist.org/photos/111705877) by Austin Smith · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Lithopoma phoebium · [Observation](https://www.inaturalist.org/observations/68914540)
+- [Astraea tecta](https://www.inaturalist.org/photos/259602903) by Diogo Luiz · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Lithopoma tectum · [Observation](https://www.inaturalist.org/observations/150541698)
+- [Betta splendens](https://www.inaturalist.org/photos/732172355) by Marcello Mastroianni Albuquerque Araújo · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/399090452)
+- [Calophysus macropterus](https://www.inaturalist.org/photos/9437742) by bewambay · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/7294910)
+- [Carnegiella strigata](https://commons.wikimedia.org/wiki/File:Carnegiella_strigata_lateral_view.jpg) by SOK, Sven Kullander · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [Caulastrea curvata](https://www.inaturalist.org/photos/558380157) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Astraeosmilia curvata · [Observation](https://www.inaturalist.org/observations/309452340)
+- [Caulastrea echinulata](https://www.inaturalist.org/photos/16303690) by Ryan McMinds · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Caulastraea echinulata · [Observation](https://www.inaturalist.org/observations/11431566)
+- [Caulastrea furcata](https://www.inaturalist.org/photos/598158185) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Caulastraea furcata · [Observation](https://www.inaturalist.org/observations/329931622)
+- [Centropyge ferrugata](https://commons.wikimedia.org/wiki/File:Centropyge_ferrugata.jpg) by Izuzuki diver · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)
+- [Cerithium egenum](https://commons.wikimedia.org/wiki/File:Cerithium_egenum_-_Thomas_Irvine_-_515505766.jpeg) by Thomas Irvine · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Cerithium lutosum](https://www.inaturalist.org/photos/246291932) by Jacob Malcom · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Observation](https://www.inaturalist.org/observations/143596053)
+- [Cerithium nodulosum](https://commons.wikimedia.org/wiki/File:Cerithium_nodulosum_-_2.jpg) by Philippe Bourjon · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [Chalceus macrolepidotus](https://commons.wikimedia.org/wiki/File:Chalceus_macrolepidotus.jpg) by opencage · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)
+- [Chindongo saulosi](https://commons.wikimedia.org/wiki/File:Pseudotropheus_saulosi.jpg) by Gerard Delany · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) · Photo record under Pseudotropheus saulosi
+- [Chromis acares](https://www.inaturalist.org/photos/331300367) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Pycnochromis acares · [Observation](https://www.inaturalist.org/observations/189171011)
+- [Chromis agilis](https://www.gbif.org/occurrence/1265259055) by John E. Randall · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Cinachyra alloclada](https://www.inaturalist.org/photos/425253305) by Jim · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · Photo record under Cinachyrella alloclada · [Observation](https://www.inaturalist.org/observations/238829910)
+- [Cirrhilabrus bathyphilus](https://commons.wikimedia.org/wiki/File:CirrhilabBathyphilHolotype.jpg) by Fenton Walsh · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [Cypraea moneta](https://commons.wikimedia.org/wiki/File:Monetaria_moneta_-_2.jpg) by Philippe Bourjon · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Photo record under Monetaria moneta
+- [Danio rerio](https://www.inaturalist.org/photos/756682887) by James-LaFontaine · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/411333200)
+- [Devario auropurpureus](https://commons.wikimedia.org/wiki/File:Devario_auropurpureus.jpg) by Rupert A. Collins · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [Devario pathirana](https://commons.wikimedia.org/wiki/File:Devario_pathirana.jpg) by Rupert A. Collins · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [Eviota pellucida](https://www.gbif.org/occurrence/1265260559) by John E. Randall · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Gastrodermus elegans](https://commons.wikimedia.org/wiki/File:Corydoras_elegans.jpg) by User:Toniher · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) · Photo record under Corydoras elegans
+- [Gastrodermus pygmaeus](https://commons.wikimedia.org/wiki/File:Corydoras_pygmaeus_carnat_joel_5.jpg) by Carnat Joel · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · Photo record under Corydoras pygmaeus
+- [Gnathocharax steindachneri](https://commons.wikimedia.org/wiki/File:Gnathocharax_steindachneri.jpg) by Clinton & Charles Robertson · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- [Gratiola viscidula](https://www.inaturalist.org/photos/298751260) by Chuck Wilson · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [Observation](https://www.inaturalist.org/observations/172119295)
+- [Hepsetus odoe](https://www.gbif.org/occurrence/1265259229) by P.H. Skelton · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Heterocentrotus mammilatus](https://www.inaturalist.org/photos/222395981) by Susan Prior · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Heterocentrotus mamillatus · [Observation](https://www.inaturalist.org/observations/130744278)
+- [Hoplisoma loxozonum](https://commons.wikimedia.org/wiki/File:Corydoras_loxozonus_1.jpg) by Soulkeeper · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · Photo record under Corydoras loxozonus
+- [Hoplisoma melanistium](https://commons.wikimedia.org/wiki/File:Corydoras_melanistius_32268928.jpg) by karsten_s · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) · Photo record under Corydoras melanistius
+- [Hoplisoma nattereri](https://commons.wikimedia.org/wiki/File:Corydoras_nattereri_45975398.jpg) by Diogo Luiz · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Photo record under Corydoras nattereri
+- [Hoplisoma trilineatum](https://commons.wikimedia.org/wiki/File:Corydoras_trilineatus%2C_2010.jpg) by Bob Jenkins · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · Photo record under Corydoras trilineatus
+- [Hymenocera elegans](https://commons.wikimedia.org/wiki/File:Hymenocera_picta.jpg) by Steve Childs from Lancaster, UK · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) · Photo record under Hymenocera picta
+- [Hyphessobrycon eques](https://commons.wikimedia.org/wiki/File:Hyphessobrycon_eques_347048436.jpg) by Douglas Lopes · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Kottelatia brittani](https://commons.wikimedia.org/wiki/File:Kottelatia_brittani.jpg) by Rupert A. Collins · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [Leptoseris foliosa](https://commons.wikimedia.org/wiki/File:Leptoseris_foliosa.jpg) by Zarinah Waheed, Francesca Benzoni, Sancia E. T. van der Meij, Tullia Isotta Terraneo, Bert W. Hoeksema · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Megalamphodus megalopterus](https://commons.wikimedia.org/wiki/File:Hyphessobrycon_megalopterus_Porte_Doree.jpg) by © Citron · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · Photo record under Hyphessobrycon megalopterus
+- [Monetaria annulus](https://www.inaturalist.org/photos/249040133) by Takaaki Hattori · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/145024132)
+- [Nannacara adoketa](https://commons.wikimedia.org/wiki/File:Ivanacara_adoketa_par4932.jpg) by Birger A · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) · Photo record under Ivanacara adoketa
+- [Ophiolepsis superba](https://www.inaturalist.org/photos/550869292) by Davis Damaledo · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Ophiolepis superba · [Observation](https://www.inaturalist.org/observations/305519367)
+- [Osteogaster rabauti](https://commons.wikimedia.org/wiki/File:Corydoras_rabauti.jpg) by Jörg Vierke · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) · Photo record under Corydoras rabauti
+- [Petrolisthes galathinus](https://www.inaturalist.org/photos/724353027) by Marcello Mastroianni Albuquerque Araújo · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/395070465)
+- [Pogostemon helferi](https://www.inaturalist.org/photos/299100467) by Apichart Songsangchun · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/172302854)
+- [Pomacentrus smithi](https://commons.wikimedia.org/wiki/File:Pomacentrus_smithi1.jpg) by Anders Poulsen, Deep Blue (http://www.colours.dk/) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Promantellum vigens](https://www.inaturalist.org/photos/107318010) by Stephen Thorpe · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Limaria orientalis · [Observation](https://www.inaturalist.org/observations/66555163)
+- [Pseudanthias pictilis](https://www.gbif.org/occurrence/1265260160) by John E. Randall · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Pseudanthias pulcherrimus](https://www.gbif.org/occurrence/1265260159) by John E. Randall · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Pseudomugil gertrudae](https://www.inaturalist.org/photos/682650379) by Tom Ferguson · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/373527939)
+- [Pusiostoma mendicaria](https://www.inaturalist.org/photos/333899814) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Engina mendicaria · [Observation](https://www.inaturalist.org/observations/190469260)
+- [Rhinogobius duospilus](https://www.inaturalist.org/photos/159792336) by Toby Y · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/96201744)
+- [Rhodactis mussoides](https://www.inaturalist.org/photos/322402112) by portioid · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Platyzoanthus mussoides · [Observation](https://www.inaturalist.org/observations/184674792)
+- [Spirodela polyrrhiza](https://commons.wikimedia.org/wiki/File:Greater_Duckweed_%28Spirodela_polyrhiza%29_-_Kitchener%2C_Ontario_2026-08-09.jpg) by Ryan Hodnett · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) · Photo record under Spirodela polyrhiza
+- [Staurogyne repens](https://commons.wikimedia.org/wiki/File:S._repens_in_a_tank.jpg) by 호로조 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Taxiphyllum alternans](https://www.inaturalist.org/photos/472757488) by James Hardee · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/263182217)
+- [Tectus fenestratus](https://www.inaturalist.org/photos/14216184) by Greg III Espera · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/10270880)
+- [Tinca tinca](https://www.inaturalist.org/photos/526728465) by Ewout Knoester · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [Observation](https://www.inaturalist.org/observations/292686076)
+- [Trachyphyllia radiata](https://www.inaturalist.org/photos/294605396) by Georgina Jones · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · Photo record under Trachyphyllia geoffroyi · [Observation](https://www.inaturalist.org/observations/169902338)
+- [Trochus maculatus](https://www.inaturalist.org/photos/642774097) by Saryu Mae 前 朝琉 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/352358277)
+- [Trochus radiatus](https://www.inaturalist.org/photos/21540945) by Shaunak Modi · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Observation](https://www.inaturalist.org/observations/14472242)
+- [Turbo fluctuosa](https://www.inaturalist.org/photos/463685259) by Parsa Fard · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Photo record under Turbo fluctuosus · [Observation](https://www.inaturalist.org/observations/258440689)

@@ -1,5 +1,29 @@
 # Reference Library verification register
 
+## Edition 10 · 28 December 2026
+
+### Nine supplier labels
+
+Four nomenclature links are indexed. Four likely identifications and one conflicting description remain outside the alias index. All nine retain the warning and suppression of positive reef suitability. A name match does not identify an individual animal.
+
+| Original listing | Reference taxon | Finding | Evidence and next check |
+| --- | --- | --- | --- |
+| [Astraea tecta](https://www.liveaquaria.com/products/astraea-turbo-snail) | [Lithopoma tectum](https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=70119) | Synonym | ITIS lists this synonym. The GBIF backbone target is doubtful. Confirm the animal before stocking. [Evidence](https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=70119) |
+| [Turbo fluctuosa](https://www.liveaquaria.com/products/mexican-turbo-snail) | [Turbo fluctuosus](https://www.marinespecies.org/aphia.php?p=taxdetails&id=413380) | Spelling | The trade spelling is a documented error. Other snails may be sold under this name. [Evidence](https://doi.org/10.1371/journal.pone.0199516) |
+| [Ophiolepsis superba](https://www.liveaquaria.com/products/serpent-sea-star-fancy-tiger-striped) | [Ophiolepis superba](https://www.marinespecies.org/aphia.php?p=taxdetails&id=213464) | Spelling | A tiger serpent star listing uses both spellings. The registry uses Ophiolepis. Confirm the specimen separately. [Evidence](https://www.rockncritters.co.uk/critters/tiger-serpent-starfish/rnc-00643) |
+| [Paracentropyge colini](https://www.liveaquaria.com/products/colins-angelfish-expert-only) | [Centropyge colini](https://www.marinespecies.org/aphia.php?p=taxdetails&id=278832) | Likely | The yellow body and blue dorsal patch match Colin’s angelfish. The listed genus is unconfirmed. [Evidence](https://fishesofaustralia.net.au/Home/species/4836) |
+| [Paragobius lacunicolus](https://www.liveaquaria.com/products/panda-goby) | [Paragobiodon lacunicola](https://www.marinespecies.org/aphia.php?p=taxdetails&id=402893) | Likely | The coral host and color pattern fit. The older name uses Paragobiodon, not Paragobius. Confirm fin markings and origin. [Evidence](https://lifg.australian.museum/Group.html?groupId=LpR94HBF&hierarchyId=PVWrQCLG) |
+| [Protoreaster linckii](https://www.liveaquaria.com/products/red-knob-sea-star) | [Protoreaster lincki](https://www.marinespecies.org/aphia.php?p=taxdetails&id=213286) | Spelling | GBIF maps the double-i checklist entry to the single-i backbone name. Confirm collection region and markings. [Evidence](https://www.gbif.org/species/100350133) |
+| [Euphyllia parancora](https://www.liveaquaria.com/products/hammer-coral-branching) | [Fimbriaphyllia paraancora](https://www.marinespecies.org/aphia.php?p=taxdetails&id=1048076) | Likely | The registry recognizes the older combination Euphyllia paraancora. Check for separate branching heads as well as anchor tips. [Evidence](https://sealifebase.org/FieldGuide/FieldGuideSummary.php?GenusName=Fimbriaphyllia&SpeciesName=paraancora&print=&sps=) |
+| [Linckia teres](https://www.liveaquaria.com/products/linckia-sea-star-purple-expert-only) | [Leiaster teres](https://www.marinespecies.org/aphia.php?p=taxdetails&id=370924) | Likely | The supplier also calls it Leiaster. Purple coloration alone leaves the species uncertain. Verify origin and diagnostic details. [Evidence](https://www.qualitymarine.com/quality-marine/invertebrates/stars/leiaster/purple-linkia-59024/) |
+| [Pavona decussatus](https://www.liveaquaria.com/products/pavona-coral) | [Pavona decussata](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207320) | Conflict | The supplier describes thin plates. The reference describes thick upright plates or submassive growth. Check corallites before assigning a species. [Evidence](https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-decussata/) |
+
+[Trade misidentification study](https://doi.org/10.1371/journal.pone.0199516) documents why a spelling correction cannot assure snail identity. The [GBIF synonym](https://www.gbif.org/species/5190355) has a doubtful target, so the Astraea index follows ITIS. The [double-i checklist record](https://api.gbif.org/v1/species/100350133) explicitly references [backbone key 5187275](https://www.gbif.org/species/5187275). The source years differ. The [diagnostic pattern](https://escholarship.org/content/qt9hx8h1tk/qt9hx8h1tk.pdf) supports this spelling crosswalk. The Ophiolepis correction is a trade spelling cross-reference, not a scientific synonym. Confirm the remaining five against a corrected supplier record or a documented specimen identification. Do not transfer care parameters between candidates.
+
+### Photograph verification
+
+[Individual credits](reference-library.md) include the name used by the source when different. The alternative spellings of [greater duckweed](https://www.pnwherbaria.org/florapnw/checklist/checklist.php?ID=122862&Taxon=Spirodela+polyrhiza) are orthographic variants. For previously linked fish and marine synonyms see the original FishBase and WoRMS records. The six GBIF images use per-image CC BY 4.0 statements from occurrence metadata. An occurrence license on its own is insufficient. iNaturalist additions use research-grade observations, exact source taxon and an eligible photo license. The [remaining queue](photo-review.md) tracks required evidence.
+
 ## Edition 9 · Milestone E · 28 December 2026
 
 ### Identity review

@@ -266,34 +266,59 @@ export const registry: RecordRow[] = [
   ["Actinia timida", "invertebrate", "Actiniidae", "Actiniaria", 854437],
 ];
 
-// Similar spellings are review leads. Never resolve inventory identities from these.
-export const candidates: Partial<Record<string, [string, number]>> = {
-  "Euphyllia parancora": [
-    "Fimbriaphyllia paraancora",
-    1048076
-  ],
-  "Ophiolepsis superba": [
-    "Ophiolepis superba",
-    213464
-  ],
-  "Paracentropyge colini": [
-    "Centropyge colini",
-    278832
-  ],
-  "Paragobius lacunicolus": [
-    "Paragobiodon lacunicola",
-    402893
-  ],
-  "Pavona decussatus": [
-    "Pavona decussata",
-    207320
-  ],
-  "Protoreaster linckii": [
-    "Protoreaster lincki",
-    213286
-  ],
-  "Turbo fluctuosa": [
-    "Turbo fluctuosus",
-    413380
-  ],
+// A reference name is not a specimen identification. Keep all nine advisory holds.
+type IdentityReview = {
+  reference: string;
+  status: 'synonym' | 'spelling' | 'likely' | 'conflict';
+  basis: string;
+  source: string;
+  aphia?: number;
+};
+
+export const identityReviews: Partial<Record<string, IdentityReview>> = {
+  "Astraea tecta": {
+    reference: "Lithopoma tectum", status: 'synonym',
+    basis: "ITIS lists this synonym. The GBIF backbone target is doubtful. Confirm the animal before stocking.",
+    source: "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=70119",
+  },
+  "Turbo fluctuosa": {
+    reference: "Turbo fluctuosus", status: 'spelling', aphia: 413380,
+    basis: "The trade spelling is a documented error. Other snails may be sold under this name.",
+    source: "https://doi.org/10.1371/journal.pone.0199516",
+  },
+  "Ophiolepsis superba": {
+    reference: "Ophiolepis superba", status: 'spelling', aphia: 213464,
+    basis: "A tiger serpent star listing uses both spellings. The registry uses Ophiolepis. Confirm the specimen separately.",
+    source: "https://www.rockncritters.co.uk/critters/tiger-serpent-starfish/rnc-00643",
+  },
+  "Paracentropyge colini": {
+    reference: "Centropyge colini", status: 'likely', aphia: 278832,
+    basis: "The yellow body and blue dorsal patch match Colin’s angelfish. The listed genus is unconfirmed.",
+    source: "https://fishesofaustralia.net.au/Home/species/4836",
+  },
+  "Paragobius lacunicolus": {
+    reference: "Paragobiodon lacunicola", status: 'likely', aphia: 402893,
+    basis: "The coral host and color pattern fit. The older name uses Paragobiodon, not Paragobius. Confirm fin markings and origin.",
+    source: "https://lifg.australian.museum/Group.html?groupId=LpR94HBF&hierarchyId=PVWrQCLG",
+  },
+  "Protoreaster linckii": {
+    reference: "Protoreaster lincki", status: 'spelling', aphia: 213286,
+    basis: "GBIF maps the double-i checklist entry to the single-i backbone name. Confirm collection region and markings.",
+    source: "https://www.gbif.org/species/100350133",
+  },
+  "Euphyllia parancora": {
+    reference: "Fimbriaphyllia paraancora", status: 'likely', aphia: 1048076,
+    basis: "The registry recognizes the older combination Euphyllia paraancora. Check for separate branching heads as well as anchor tips.",
+    source: "https://sealifebase.org/FieldGuide/FieldGuideSummary.php?GenusName=Fimbriaphyllia&SpeciesName=paraancora&print=&sps=",
+  },
+  "Linckia teres": {
+    reference: "Leiaster teres", status: 'likely', aphia: 370924,
+    basis: "The supplier also calls it Leiaster. Purple coloration alone leaves the species uncertain. Verify origin and diagnostic details.",
+    source: "https://www.qualitymarine.com/quality-marine/invertebrates/stars/leiaster/purple-linkia-59024/",
+  },
+  "Pavona decussatus": {
+    reference: "Pavona decussata", status: 'conflict', aphia: 207320,
+    basis: "The supplier describes thin plates. The reference describes thick upright plates or submassive growth. Check corallites before assigning a species.",
+    source: "https://www.coralsoftheworld.org/species_factsheets/species_factsheet_summary/pavona-decussata/",
+  },
 };

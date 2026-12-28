@@ -3,6 +3,7 @@ import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-
 
 import { Brand } from '@/constants/theme';
 import { tankAdvisory } from '@/data/compatibility';
+import { identityReviews } from '@/data/registry-edition';
 import { speciesEvidence } from '@/data/species-evidence';
 import { careContext } from '@/data/care-context';
 import type { AquariumType } from '@/domain/models';
@@ -31,6 +32,8 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
   const care = item.category === 'livestock' ? item.care : undefined;
   const views = item.category === 'livestock' ? viewsFor(item.species) : [];
   const photo = views[view];
+  const review = item.category === 'livestock' ? identityReviews[item.species] : undefined;
+  const gbif = photo?.title.startsWith('https://www.gbif.org/occurrence/');
   const naturalist = photo?.title.startsWith('https://www.inaturalist.org/photos/');
   const equipmentLabel = item.source.startsWith('https://www.bulkreefsupply.com/')
     ? 'Retailer specifications' : 'Manufacturer specifications';
@@ -50,7 +53,7 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
         <Image source={photo.image} accessible accessibilityLabel={(item.category === 'livestock' ? item.species : item.name) + ' reference photograph'}
         resizeMode="contain" style={{ width: '100%', height: '100%', borderRadius: 12 }} />
       </View>
-      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · {naturalist ? 'iNaturalist' : 'Wikimedia Commons'}</Text>
+      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · {gbif ? 'GBIF' : naturalist ? 'iNaturalist' : 'Wikimedia Commons'}</Text>
     </>}
     <Text accessibilityRole="header" style={styles.heading}>
       {item.category === 'equipment' ? equipmentLabel : care?.scope ?? 'Identification'}
@@ -86,13 +89,15 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
         <Source url="https://www.marinespecies.org/aphia.php?p=taxdetails&id=277028" label="WoRMS spelling" />}
       {item.category === 'livestock' && item.species === 'Astraea tecta' &&
         <Source url="https://www.dutchcaribbeanspecies.org/linnaeus_ng/app/views/species/name.php?id=99437" label="Dutch Caribbean register" />}
+      {review && <Source url={review.source} label="Name evidence" />}
+      {review?.aphia && <Source url={'https://www.marinespecies.org/aphia.php?p=taxdetails&id=' + review.aphia} label="WoRMS reference" />}
       {context && <Source url={context.url} label={context.scope + ' guide'} />}
       {item.category === 'livestock' && item.species === 'Echinaster echinophorus' &&
         <Source url="https://www.gbif.org/species/2273630" label="GBIF identity" />}
       {care && care.url !== item.source && <Source url={care.url} label="Care / safety source" />}
       {item.category === 'equipment' && item.manufacturerSource && <Source url={item.manufacturerSource} label="Manufacturer source" />}
       {photo && <>
-        <Source url={naturalist ? photo.title : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
+        <Source url={gbif || naturalist ? photo.title : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
         <Source url={photo.terms} label={photo.license} />
       </>}
     </View>

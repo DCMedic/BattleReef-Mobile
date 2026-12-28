@@ -264,6 +264,25 @@ const { chromium } = require('playwright');
     await p.getByText('Species photo by portioid · iNaturalist',{exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
     await show('chart-library-butterfly');
     await click('Hide profile');
+    await fish.fill('Turbo fluctuosus');
+    await wait('Mexican Turbo Snail');
+    await click('View profile');
+    await wait('Name evidence ↗');
+    await wait('WoRMS reference ↗');
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText(/Reference name · Turbo fluctuosus/).first().evaluate(el => el.scrollIntoView({block:'center'}));
+      await show('chart-library-name-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Hide profile');
+    await p.setViewportSize({width:390,height:844});
+    await fish.fill('Pseudanthias pictilis');
+    await click('View profile');
+    await wait('Species photo by John E. Randall · GBIF');
+    await p.getByText('Species photo by John E. Randall · GBIF',{exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-gbif');
+    await click('Hide profile');
     await fish.fill('Panda Goby');
     await click('View profile');
     await p.getByText(/Confirm the species before relying/).first().waitFor();

@@ -126,8 +126,8 @@ test('2,000-row scale exercise uses three parameters and indexed category reads'
   t.diagnostic(`2,000-row catalog seed: ${seeded.toFixed(1)}ms; search max: ${Math.max(...times).toFixed(1)}ms on host (not device SLA)`);
 });
 
-test('edition 9 identifies measurements, source scope and synonyms without hiding exact names', () => {
-  assert.equal(edition,9);
+test('edition 10 identifies measurements, source scope and synonyms without hiding exact names', () => {
+  assert.equal(edition,10);
   const normalized = catalog.map(p => p.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,''));
   assert.equal(new Set(normalized).size,2000);
   const records = catalog.filter(p => p.care?.scope === 'FishBase species record');
@@ -145,7 +145,7 @@ test('edition 9 identifies measurements, source scope and synonyms without hidin
   assert.match(matches(catalog,'HI782')[0].manufacturerSource,/hannainst\.com/);
 });
 
-test('edition 9 taxonomy, manufacturer and supplier evidence stays scoped', () => {
+test('edition 10 taxonomy, manufacturer and supplier evidence stays scoped', () => {
   const { compatibilityFacts } = require('../src/data/compatibility.ts');
   const animals = catalog.filter(p => p.category === 'livestock');
   for (const [kind, count] of Object.entries({fish:700,coral:350,invertebrate:250,plant:200}))
@@ -153,7 +153,7 @@ test('edition 9 taxonomy, manufacturer and supplier evidence stays scoped', () =
   const taxa = animals.filter(p => p.care.scope === 'WoRMS identification');
   assert.equal(new Set(taxa.map(p => p.source)).size,263);
   assert.ok(taxa.every(p => !compatibilityFacts(p)));
-  assert.equal(animals.filter(p => p.care.text.includes('Possible registry match')).length,7);
+  assert.equal(animals.filter(p => p.care.text.includes('Possible registry match')).length,4);
   const hardware = catalog.filter(p => p.manufacturer === 'EHEIM');
   assert.equal(new Set(hardware.map(p => p.source)).size,126);
   assert.ok(hardware.every(p => p.source.startsWith('https://eheim.com/') && p.specification));
@@ -208,7 +208,7 @@ test('care evidence distinguishes group advice, environment, diet and registry i
   assert.match(stock.find(p => p.species === 'Linckia teres').care.text,/uncertain/);
 });
 
-test('edition 9 uses exact species links and keeps unconfirmed names out of positive advice', () => {
+test('edition 10 uses exact species links and keeps unconfirmed names out of positive advice', () => {
   const { speciesEvidence } = require('../src/data/species-evidence.ts');
   const { tankAdvisory } = require('../src/data/compatibility.ts');
   const stock = catalog.filter(p => p.category === 'livestock');
@@ -243,7 +243,22 @@ test('edition 9 uses exact species links and keeps unconfirmed names out of posi
   assert.equal(urchin.species,'Heterocentrotus mammilatus');
   assert.match(urchin.care.text,/SeaLifeBase accepted name/);
   assert.match(tankAdvisory(urchin,'reef',75).text,/unsuitable/);
-  const held = stock.filter(p => /Possible registry match|Name under review/.test(p.care.text));
+  const { identityReviews } = require('../src/data/registry-edition.ts');
+  const held = stock.filter(p => identityReviews[p.species]);
+  assert.equal(held.filter(p => p.care.text.includes('Reference name ·')).length,4);
+  assert.equal(held.filter(p => p.care.text.includes('Conflicting identification')).length,1);
+  for (const item of held) {
+    const review = identityReviews[item.species];
+    assert.equal(new URL(review.source).protocol,'https:');
+    assert.ok(item.care.text.includes(review.basis) && item.care.text.includes(review.reference));
+    assert.ok(matches(stock,item.species).includes(item));
+    if (['spelling','synonym'].includes(review.status)) {
+      assert.ok(matches(stock,review.reference).includes(item));
+    } else {
+      assert.ok(!item.aliases.includes(review.reference));
+    }
+    assert.doesNotMatch(tankAdvisory(item,'reef',500).text,/lists this animal as reef compatible/);
+  }
   assert.equal(held.length,9);
   for (const item of held) {
     const a = tankAdvisory(item,'reef',5);
