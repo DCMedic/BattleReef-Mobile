@@ -184,6 +184,260 @@ const { chromium } = require('playwright');
     await click('Insights');
     await wait('7 of 8 within current target');
     await show('chartInsights');
+    await click('Inventory');
+    await click('Add livestock');
+    const fish = p.getByPlaceholder('e.g. Yellow Tang');
+    await fish.waitFor();
+    // The web preview serves bundled static assets over localhost.
+    await fish.fill('Abramites hypselonotus');
+    await wait('Marbled headstander');
+    await click('View profile');
+    await wait('FishBase species record');
+    await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 330 && img.naturalHeight === 329));
+    await show('chart-library-fishbase');
+    await p.getByText('Use this profile',{exact:true}).scrollIntoViewIfNeeded();
+    await show('chart-library-fishbase-credit');
+    await p.getByText(/Wild diet examples/).first().waitFor();
+    await p.getByText(/Freshwater profile in a marine aquarium/).first().waitFor();
+    await click('Hide profile');
+    await fish.fill('Acropora anthocercis');
+    await click('View profile');
+    await wait('Group care');
+    await p.getByText('Group care',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-context');
+    await click('Hide profile');
+    await fish.fill('Red Thorny Sea Star');
+    await click('View profile');
+    await wait('GBIF identity ↗');
+    await p.getByText('GBIF identity ↗',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-identity');
+    await click('Hide profile');
+    await fish.fill('Phenacogrammus interruptus');
+    await click('View profile');
+    await wait('Supplier care example');
+    await wait('Aquatic Arts listing ↗');
+    await wait('Seriously Fish profile ↗');
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1024,768],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText('Supplier care example',{exact:true}).evaluate(el => el.scrollIntoView({block:'start'}));
+      await show('chart-library-supplier-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.setViewportSize({width:320,height:700});
+    const supplierHeader = p.getByText('Supplier care example',{exact:true});
+    await supplierHeader.evaluate(el => {
+      for (const node of el.parentElement.querySelectorAll('[dir="auto"]')) {
+        if (!node.children.length) node.style.fontSize = (parseFloat(getComputedStyle(node).fontSize) * 2) + 'px';
+      }
+      el.scrollIntoView({block:'start'});
+    });
+    await show('chart-library-supplier-enlarged');
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await click('Hide profile');
+    await p.setViewportSize({width:390,height:844});
+    await fish.fill('Heterocentrotus mamillatus');
+    await wait('Pencil Urchin, Red Slate');
+    await click('View profile');
+    await wait('SeaLifeBase synonym ↗');
+    await p.getByText('SeaLifeBase synonym ↗',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-synonym');
+    await click('Hide profile');
+    await fish.fill('Valenciennea bella');
+    await wait('Bella Goby');
+    await click('View profile');
+    await wait('WoRMS spelling ↗');
+    await click('Hide profile');
+    await fish.fill('Acanthastrea brevis');
+    await click('View profile');
+    await wait('Tidal Gardens profile ↗');
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText(/^Group guidance · Watch for tentacle/).first().evaluate(el => el.scrollIntoView({block:'center'}));
+      await show('chart-library-care-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Hide profile');
+    await p.setViewportSize({width:390,height:844});
+    await fish.fill('Chelmon rostratus');
+    await click('View profile');
+    await wait('Species photo by portioid · iNaturalist');
+    await p.getByText('Species photo by portioid · iNaturalist',{exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-butterfly');
+    await click('Hide profile');
+    await fish.fill('Turbo fluctuosus');
+    await wait('Mexican Turbo Snail');
+    await click('View profile');
+    await wait('Name evidence ↗');
+    await wait('WoRMS reference ↗');
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText(/Reference name · Turbo fluctuosus/).first().evaluate(el => el.scrollIntoView({block:'center'}));
+      await show('chart-library-name-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Hide profile');
+    await p.setViewportSize({width:390,height:844});
+    await fish.fill('Cryptocoryne parva');
+    await click('View profile');
+    const plantCredit = 'Species photo by Fiala06 · AquariumPlantDB';
+    await wait(plantCredit);
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText(plantCredit,{exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
+      await show('chart-library-plant-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Hide profile');
+    await p.setViewportSize({width:390,height:844});
+    await fish.fill('Symphysodon aequifasciatus');
+    await click('View profile');
+    const discusCredit = 'Species photo by Brian Gratwicke · Flickr';
+    await wait(discusCredit);
+    await p.getByText(discusCredit,{exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-flickr');
+    await click('Hide profile');
+    await fish.fill('Pseudanthias pictilis');
+    await click('View profile');
+    await wait('Species photo by John E. Randall · GBIF');
+    await p.getByText('Species photo by John E. Randall · GBIF',{exact:true}).first().evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-gbif');
+    await click('Hide profile');
+    await fish.fill('Panda Goby');
+    await click('View profile');
+    await p.getByText(/Confirm the species before relying/).first().waitFor();
+    await show('chart-library-uncertain');
+    await click('Hide profile');
+    await fish.fill('Acanthastrea pachysepta');
+    await click('View profile');
+    await wait('Species photo by Debra Baker · iNaturalist');
+    await p.getByText('Species photo by Debra Baker · iNaturalist',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-naturalist');
+    await click('Hide profile');
+    await fish.fill('Ctenoides scaber');
+    await wait('Flame Scallop');
+    await click('View profile');
+    await p.getByText(/WoRMS accepted name · Ctenoides scaber/).first().waitFor();
+    await show('chart-library-worms');
+    await click('Hide profile');
+    await fish.fill('Amphiprion frenatus');
+    await wait('Tomato Clownfish');
+    await click('View profile');
+    await wait('Species photo by Lonnie Huffman · Wikimedia Commons');
+    await click('Next photo · 1 of 2');
+    await wait('Species photo by Brian Gratwicke · Wikimedia Commons');
+    await wait('CC BY 2.0 ↗');
+    await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500 && img.naturalHeight === 356));
+    for (const [width, height] of [[320,568],[390,844],[768,1024],[844,390],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText('Next photo · 2 of 2',{exact:true}).evaluate(el => el.scrollIntoView({block:'start'}));
+      await show('chart-library-gallery-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.setViewportSize({width:390,height:844});
+    await click('Next photo · 2 of 2');
+    await wait('Species photo by Lonnie Huffman · Wikimedia Commons');
+    await click('Hide profile');
+    await fish.fill('Achilles Tang');
+    await wait('Achilles Tang');
+    await click('View profile');
+    await wait('Supplier guidance');
+    await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500));
+    await p.getByText(/below the supplier minimum of 180 US gal/).first().waitFor();
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1024,768],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText('Check before adding',{exact:true}).evaluate(el => el.scrollIntoView({block:'start'}));
+      await show('chart-library-advisory-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.setViewportSize({width:390,height:844});
+    await show('chart-library-achilles');
+    await p.setViewportSize({width:320,height:700});
+    const header = p.getByText('Check before adding',{exact:true});
+    await header.evaluate(el => {
+      for (const node of el.parentElement.children) {
+        node.style.fontSize = (2 * parseFloat(getComputedStyle(node).fontSize)) + 'px';
+      }
+      el.scrollIntoView({block:'start'});
+    });
+    await show('chart-library-advisory-enlarged');
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await header.evaluate(el => {
+      for (const node of el.parentElement.children) node.style.removeProperty('font-size');
+    });
+    await p.setViewportSize({width:390,height:844});
+    await click('Hide profile');
+    await fish.fill('Clark');
+    await click('View profile');
+    await wait('Group guidance');
+    await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500));
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-photo-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.getByText('Use this profile',{exact:true}).scrollIntoViewIfNeeded();
+    await show('chart-library-credit');
+    await click('Hide profile');
+    await p.context().setOffline(true);
+    await fish.fill('Clark');
+    await wait('Clarkii Clownfish');
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-fish-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('View profile');
+    await wait('Group guidance');
+    await click('Use this profile');
+    assert.equal(await p.getByPlaceholder('Scientific name').inputValue(),'Amphiprion clarkii');
+    await p.getByRole('button',{name:'Add livestock',exact:true}).last().click();
+    await wait('Clarkii Clownfish');
+    await p.context().setOffline(false);
+    await click('Add equipment');
+    const gear = p.getByPlaceholder('e.g. Return Pump');
+    await gear.waitFor();
+    await p.context().setOffline(true);
+    await gear.fill('Orbit 4 Cross-Flow Pump');
+    await wait('AquaIllumination Orbit 4 Cross-Flow Pump');
+    await click('View profile');
+    await wait('Retailer specifications');
+    await wait('Flow Rate · Up to 4000 GPH (Approx.)');
+    await p.getByRole('link', { name: /Manufacturer source/ }).waitFor();
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-retailer-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Hide profile');
+    await gear.fill('MP-40');
+    await wait('EcoTech Marine VorTech MP40 QD');
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await show('chart-library-gear-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('View profile');
+    await wait('Manufacturer specifications');
+    await wait('Reference library · 1 match');
+    await show('chart-library-specs');
+    await click('Use this profile');
+    assert.equal(await p.getByPlaceholder('Manufacturer',{exact:true}).inputValue(),'EcoTech Marine');
+    assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'VorTech MP40 QD');
+    await show('chart-library-selected');
+    await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
+    await wait('EcoTech Marine VorTech MP40 QD');
+    await click('Add equipment');
+    await gear.fill('MP40');
+    await p.getByRole('button',{name:/^Use EcoTech Marine VorTech MP40 QD/}).click();
+    await p.getByPlaceholder('Manufacturer',{exact:true}).fill('Workshop');
+    await gear.fill('Custom manifold');
+    await wait('No library matches');
+    await show('chart-library-custom');
+    await click('Use custom name');
+    assert.equal(await p.getByPlaceholder('Manufacturer',{exact:true}).inputValue(),'Workshop');
+    assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'');
+    await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
+    await wait('Custom manifold');
     assert.deepEqual(errors, []);
     console.log('PASS');
   } finally {
