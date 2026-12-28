@@ -1,0 +1,56 @@
+import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { Brand } from '@/constants/theme';
+import { reviewed, type Profile } from '@/data/catalog';
+import { photos } from '@/data/reference-photos';
+
+function Source({ url, label }: { url: string; label: string }) {
+  return <Pressable accessibilityRole="link" accessibilityHint="Opens an external website"
+    style={styles.link} onPress={() => void Linking.openURL(url).catch(() =>
+      Alert.alert('Unable to open source', 'Check your connection and try again.'))}>
+    <Text style={styles.anchor}>{label} ↗</Text>
+  </Pressable>;
+}
+
+export function ReferenceProfile({ item }: { item: Profile }) {
+  const care = item.category === 'livestock' ? item.care : undefined;
+  const photo = item.category === 'livestock' ? photos[item.species] : undefined;
+  const domain = item.source.split('/')[2].replace(/^www\./, '');
+  return <View style={styles.card}>
+    {photo && <>
+      <Image source={photo.image} accessible accessibilityLabel={item.name + ' identification photograph'}
+        resizeMode="contain" style={{ width: '100%', aspectRatio: photo.ratio, borderRadius: 12 }} />
+      <Text style={styles.small}>Photo by {photo.author} · Wikimedia Commons</Text>
+    </>}
+    <Text accessibilityRole="header" style={styles.heading}>
+      {item.category === 'equipment' ? 'Manufacturer specifications' : care?.scope ?? 'Identification'}
+    </Text>
+    {item.category === 'equipment' ? <>
+      <Text style={styles.body}>{item.manufacturer} · {item.model}</Text>
+      <Text style={styles.body}>{item.detail}</Text>
+      {item.specification && <Text style={styles.body}>{item.specification}</Text>}
+    </> : <>
+      <Text style={styles.body}>{item.habitat} · {item.kind}</Text>
+      <Text style={styles.body}>{care?.text ?? 'Care guidance is not yet available for this entry.'}</Text>
+    </>}
+    <Text style={styles.small}>Sources · {reviewed} · Links require internet</Text>
+    <View style={styles.links}>
+      <Source url={item.source} label={domain} />
+      {care && care.url !== item.source && <Source url={care.url} label="Care guide" />}
+      {photo && <>
+        <Source url={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
+        <Source url={photo.terms} label={photo.license} />
+      </>}
+    </View>
+  </View>;
+}
+
+const styles = StyleSheet.create({
+  card: { gap: 8, paddingBottom: 8 },
+  heading: { color: Brand.text, fontSize: 17, fontWeight: '800', marginTop: 4 },
+  body: { color: Brand.text, fontSize: 16 },
+  small: { color: Brand.textMuted, fontSize: 14 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16 },
+  link: { minHeight: 44, justifyContent: 'center', maxWidth: '100%' },
+  anchor: { fontSize: 15, color: Brand.cyan, textDecorationLine: 'underline' },
+});

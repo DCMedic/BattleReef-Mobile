@@ -1,27 +1,55 @@
 import type { EquipmentKind, LivestockKind } from '../domain/models';
 
-export const edition = 1;
+import { fish, guidance, plants, type Care } from './reference-edition';
+
+export const edition = 2;
 export const reviewed = '2026-12-27';
 
 type Identity = { name: string; aliases: string; source: string };
 export type Animal = Identity & {
-  category: 'livestock'; species: string; kind: LivestockKind; habitat: 'Marine' | 'Freshwater';
+  category: 'livestock'; species: string; kind: LivestockKind; habitat: 'Marine' | 'Freshwater'; care?: Care;
 };
 export type Hardware = Identity & {
-  category: 'equipment'; manufacturer: string; model: string; kind: EquipmentKind; detail: string;
+  category: 'equipment'; manufacturer: string; model: string; kind: EquipmentKind; detail: string; specification?: string;
 };
 export type Profile = Animal | Hardware;
 
+const husbandry: Partial<Record<string, Care>> = {
+  'Amphiprion clarkii': guidance.clown,
+  'Amphiprion percula': guidance.clown,
+  'Amphiprion ocellaris': guidance.clown,
+  'Zebrasoma flavescens': guidance.yellow,
+  'Paracanthurus hepatus': guidance.blue,
+  'Paracheirodon innesi': guidance.tetra,
+  'Paracheirodon axelrodi': guidance.tetra,
+  'Betta splendens': guidance.betta,
+  'Poecilia reticulata': guidance.live,
+  'Trichopodus leerii': guidance.pearl,
+  'Danio rerio': guidance.zebra,
+  'Lysmata amboinensis': guidance.cleaner,
+  'Nemateleotris magnifica': guidance.fire,
+  'Synchiropus splendidus': guidance.mandarin,
+};
+
 function stock(name: string, species: string, aliases: string, habitat: Animal['habitat'],
-  kind: LivestockKind, source: string): Animal {
-  return { category: 'livestock', name, species, aliases, habitat, kind, source };
+  kind: LivestockKind, source: string, care = husbandry[species]): Animal {
+  return { category: 'livestock', name, species, aliases, habitat, kind, source, ...(care ? { care } : {}) };
 }
 
 const eco = 'EcoTech Marine';
 function gear(manufacturer: string, model: string, kind: EquipmentKind, detail: string,
-  aliases: string, source: string): Hardware {
-  return { category: 'equipment', name: manufacturer + ' ' + model, manufacturer, model, kind, detail, aliases, source };
+  aliases: string, source: string, specification?: string): Hardware {
+  return { category: 'equipment', name: manufacturer + ' ' + model, manufacturer, model, kind, detail, aliases, source, ...(specification ? { specification } : {}) };
 }
+
+const fluval = 'https://fluvalaquatics.com/us/shop/product/';
+const watts = [50, 100, 150, 200, 300];
+const plantNames: Partial<Record<string, string>> = {
+  'Ceratophyllum demersum': 'hornwort', 'Echinodorus grisebachii': 'amazon sword',
+  'Hygrophila difformis': 'water wisteria', 'Microsorum pteropus': 'java fern',
+  'Taxiphyllum barbieri': 'java moss', 'Phyllanthus fluitans': 'red root floater',
+  'Limnobium laevigatum': 'amazon frogbit', 'Sagittaria subulata': 'dwarf sag',
+};
 
 export const catalog: readonly Profile[] = [
   stock("Clarkii Clownfish", "Amphiprion clarkii", "Clark's anemonefish yellowtail clownfish", "Marine", "fish", "https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?c_code=585&genusname=Amphiprion&speciesname=clarkii"),
@@ -56,14 +84,44 @@ export const catalog: readonly Profile[] = [
   stock("Java Fern", "Microsorum pteropus", "windelov", "Freshwater", "plant", "https://tropica.com/products/microsorum-pteropus-windelv-008b"),
   stock("Straight Vallisneria", "Vallisneria spiralis", "tape grass", "Freshwater", "plant", "https://tropica.com/products/vallisneria-spiralis-tiger?variant=53816301584722"),
   stock("Wendt's Water Trumpet", "Cryptocoryne wendtii", "crypt", "Freshwater", "plant", "https://tropica.com/collections/all-products/products/cryptocoryne-wendtii-tropica-109e"),
-  ...['MP10', 'MP40', 'MP60'].map(m => gear(eco, 'VorTech ' + m + ' QD', 'pump',
-    'Circulation pump · QuietDrive', m + 'wQD wavemaker powerhead', 'https://ecotechmarine.com/vortech')),
-  ...['3.0', '6.0', '7.0', '9.0'].map(m => gear('Sicce', 'Syncra SDC ' + m, 'pump',
-    'Wi-Fi return pump', 'return multipurpose', 'https://www.sicce.com/en/products/multifunction-pumps/syncra-sdc.html')),
+  ...['MP10', 'MP40', 'MP60'].map((m,i) => gear(eco, 'VorTech ' + m + ' QD', 'pump',
+    'Circulation pump · QuietDrive', m + 'wQD ' + m + 'mQD wavemaker powerhead', 'https://ecotechmarine.com/vortech',
+    m + 'mQD rated flow · ' + [2500,5000,9000][i] + ' US gal/h. Check the model suffix before comparing earlier versions.')),
+  ...['3.0', '6.0', '7.0', '9.0'].map((m,i) => gear('Sicce', 'Syncra SDC ' + m, 'pump',
+    'Wi-Fi return pump', 'return multipurpose', 'https://www.sicce.com/en/products/multifunction-pumps/syncra-sdc.html',
+    'Rated maximum flow · ' + [3000,5500,7000,9000][i] + ' L/h')),
   ...['10–30', '20–45', '40–70', '50–100'].map((range, i) => gear('Fluval', (i + 1) + '07', 'filtration',
     'Canister filter · ' + range + ' US gal', 'external canister filter', 'https://fluvalaquatics.com/us/shop/product/07-series')),
   ...['Blue', 'Pro'].flatMap(color => ['XR15', 'XR30'].map(size => gear(eco, 'Radion ' + size + ' G6 ' + color,
     'lighting', size === 'XR15' ? 'LED · 95 W' : 'LED · 215 W', 'LED light', 'https://ecotechmarine.com/radion'))),
   ...['Prime 16HD', 'Hydra 32HD', 'Hydra 64HD'].map(m => gear('AquaIllumination', m,
     'lighting', 'LED light', 'AI LED reef', 'https://support.aquaillumination.com/hc/en-us/articles/40562411067927-AI-Lens-Prime-16HD-32HD-64HD-Installation')),
+
+  ...fish.map(([name, species, url, marine, key]) =>
+    stock(name, species, '', marine ? 'Marine' : 'Freshwater', 'fish', url, key ? guidance[key] : undefined)),
+  ...plants.map(([name, growth, light, carbon, url]) => {
+    const species = name.split(" '")[0];
+    return stock(name, species, plantNames[species] ?? '', 'Freshwater', 'plant', url, {
+      scope: 'Plant requirements', text: 'Light demand · ' + light + '\nCO₂ demand · ' + carbon + '\nGrowth rate · ' + growth, url,
+    });
+  }),
+  ...watts.map((w,i) => gear('Aqueon', 'Pro Adjustable Heater ' + w + 'W', 'heater',
+    w + ' W · up to ' + [20,40,55,75,100][i] + ' US gal', 'submersible thermostat',
+    'https://www.aqueon.com/products/heating/pro-adjustable-aquarium-heater')),
+  ...watts.map(w => gear('Fluval', 'M' + w, 'heater', w + ' W · adjustable 66–86 °F',
+    'submersible M series', fluval + 'm-series-heaters')),
+  ...[100,200,300].map((w,i) => gear('Fluval', 'E' + w, 'heater',
+    w + ' W · up to ' + [30,65,100][i] + ' US gal', 'electronic E series', fluval + 'e-series-heaters')),
+  ...[15,30,40,65].map((v,i) => gear('Fluval', 'U' + (i + 1), 'filtration',
+    'Underwater filter · up to ' + v + ' US gal', 'internal filter', fluval + 'u-series-underwater-filters')),
+  ...[175,250,400].map((v,i) => gear('Fluval', 'FX' + (i + 1) * 2, 'filtration',
+    'Canister filter · up to ' + v + ' US gal', 'external filter', fluval + 'fx-series-canister-filters')),
+  ...[20,30,50,70,110].map((v,i) => gear('Fluval', 'AquaClear AC' + v, 'filtration',
+    'Power filter · ' + [5,10,20,40,60][i] + '–' + v + ' US gal', 'hang on back HOB', fluval + 'aquaclear')),
+  ...[22,32,46,59].map((w,i) => gear('Fluval', 'Plant 3.0 ' + w + 'W', 'lighting',
+    'LED · ' + w + ' W · ' + ['15–24','24–34','36–46','48–60'][i] + ' in', 'planted LED', fluval + 'plant-3-0')),
+  ...[265,425,740,1375].map((v,i) => gear('Fluval', 'CP' + (i+1), 'pump',
+    'Circulation · ' + v + ' US gal/h', 'wavemaker', 'https://fluvalaquatics.com/es/en/product/cp4-circulation-pump/')),
+  ...['S2','M2','L2'].map((m,i) => gear(eco, 'Vectra ' + m, 'pump',
+    'Return pump · ' + [1400,2000,3100][i] + ' US gal/h', 'DC return', 'https://ecotechmarine.com/vectra')),
 ];

@@ -15,7 +15,7 @@ test('offline seed is repeatable, repairs missing entries and keeps inventory se
   sql.exec("CREATE TABLE livestock(name TEXT); INSERT INTO livestock VALUES ('My fish'); PRAGMA user_version = 11");
   for (const category of ['livestock', 'equipment']) {
     const first = await loadProfiles(db,category);
-    assert.equal(first.length,category === 'livestock' ? 32 : 18);
+    assert.equal(first.length,category === 'livestock' ? 196 : 54);
     assert.ok(first.every(p => p.category === category && p.source.startsWith('https://')));
     assert.deepEqual(await loadProfiles(db,category),first);
     sql.prepare('DELETE FROM reference_profiles WHERE name = ?').run(first[0].name);
@@ -38,4 +38,18 @@ test('scientific names, aliases, punctuation, typos and model fragments', () => 
   for (const term of ['mp41','zzz',' %_ ', 'clownfish']) assert.deepEqual(matches(gear,term),[]);
   assert.deepEqual(matches(stock,'MP40'),[]);
   for (const item of catalog) assert.equal(matches(catalog,item.name)[0],item);
+});
+
+test('source coverage, plant cultivars and model-specific ratings', () => {
+  const find = name => catalog.find(p => p.name === name);
+  assert.equal(new Set(catalog.map(p => p.name)).size,250);
+  for (const item of catalog) {
+    assert.equal(new URL(item.source).protocol,'https:');
+    if (item.care) assert.equal(new URL(item.care.url).protocol,'https:');
+  }
+  assert.equal(find('Clarkii Clownfish').care.scope,'Group guidance');
+  assert.match(find("Anubias barteri 'Petite'").care.text,/Light demand · Low/);
+  assert.match(find('Sicce Syncra SDC 9.0').specification,/9000 L\/h/);
+  assert.match(find('EcoTech Marine VorTech MP40 QD').specification,/MP40mQD.*5000/);
+  assert.equal(matches(catalog,'FX6')[0].model,'FX6');
 });

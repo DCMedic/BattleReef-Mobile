@@ -188,6 +188,13 @@ const { chromium } = require('playwright');
     await click('Add livestock');
     const fish = p.getByPlaceholder('e.g. Yellow Tang');
     await fish.waitFor();
+    // The web preview serves bundled static assets over localhost.
+    await fish.fill('Clark');
+    await click('View profile');
+    await wait('Group guidance');
+    await p.waitForFunction(() => Array.from(document.images).some(img => img.naturalWidth === 500));
+    await show('chart-library-photo');
+    await click('Hide profile');
     await p.context().setOffline(true);
     await fish.fill('Clark');
     await wait('Clarkii Clownfish');
@@ -196,7 +203,9 @@ const { chromium } = require('playwright');
       await show('chart-library-fish-' + width);
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
-    await click('Clarkii Clownfish');
+    await click('View profile');
+    await wait('Group guidance');
+    await click('Use this profile');
     assert.equal(await p.getByPlaceholder('Scientific name').inputValue(),'Amphiprion clarkii');
     await p.getByRole('button',{name:'Add livestock',exact:true}).last().click();
     await wait('Clarkii Clownfish');
@@ -212,7 +221,10 @@ const { chromium } = require('playwright');
       await show('chart-library-gear-' + width);
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
-    await p.getByRole('button',{name:/^Use EcoTech Marine VorTech MP40 QD/}).click();
+    await click('View profile');
+    await wait('Manufacturer specifications');
+    await show('chart-library-specs');
+    await click('Use this profile');
     assert.equal(await p.getByPlaceholder('Manufacturer',{exact:true}).inputValue(),'EcoTech Marine');
     assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'VorTech MP40 QD');
     await show('chart-library-selected');
