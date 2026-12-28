@@ -9,6 +9,9 @@ import { parameterCatalog, type ParameterKey } from '@/domain/models';
 import { useAppData } from '@/providers/app-data-provider';
 
 export default function TargetsScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const { selectedAquarium, targetOverrides, saveTargetOverride, resetTargetOverride } = useAppData();
   const parameters = selectedAquarium ? getApplicableParameters(selectedAquarium.type) : [];
   const [selected, setSelected] = useState<ParameterKey>(parameters[0] ?? 'temperature');

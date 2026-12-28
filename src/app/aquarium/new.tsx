@@ -21,6 +21,9 @@ const typeLabels: Record<AquariumType, string> = {
 };
 
 export default function NewAquariumScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const router = useRouter();
   const { addAquarium } = useAppData();
   const [name, setName] = useState('');

@@ -1,3 +1,4 @@
+import { useTimestamp } from '@/components/app/date-controls';
 import * as ImagePicker from 'expo-image-picker';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -11,12 +12,15 @@ import { useAppData } from '@/providers/app-data-provider';
 import { deleteManagedMedia, importPhotoToManagedStorage } from '@/services/media-storage';
 
 export default function NewPhotoScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const router = useRouter();
   const params = useLocalSearchParams<{ livestockId?: string }>();
   const { addPhoto, livestock, photos, selectedAquarium } = useAppData();
   const [uri, setUri] = useState('');
   const [caption, setCaption] = useState('');
-  const [linkedLivestockId, setLinkedLivestockId] = useState<string | null>(params.livestockId ?? null);
+  const [linkedLivestockId, setLinkedLivestockId] = useState<string | null>(livestock.find(l=>l.id===params.livestockId)?.id ?? null);
   const [saving, setSaving] = useState(false);
   const [guidedCapture, setGuidedCapture] = useState(true);
   const [viewpoint, setViewpoint] = useState<PhotoViewpoint>('front');
@@ -58,14 +62,16 @@ export default function NewPhotoScreen() {
     if (!result.canceled) setUri(result.assets[0]?.uri ?? '');
   }
 
+  const stamp = useTimestamp('Captured');
   async function save() {
+    if (!stamp.valid) return;
     if (!uri || !selectedAquarium || saving) return;
     setSaving(true);
     let managedUri = '';
     try {
       const managed = await importPhotoToManagedStorage(uri);
       managedUri = managed.uri;
-      await addPhoto({
+      await addPhoto({ capturedAt: stamp.iso,
         uri: managed.uri,
         storageKey: managed.storageKey,
         mediaState: 'managed',
@@ -156,7 +162,8 @@ export default function NewPhotoScreen() {
       ) : null}
 
       <Text style={styles.note}>Photos are copied into BattleReef-managed local storage on this device. Cloud media sync is not enabled in this beta.</Text>
-      <PrimaryButton disabled={!uri || saving} label={saving ? 'Saving…' : 'Save to photo timeline'} onPress={() => void save()} />
+      {stamp.control}
+      <PrimaryButton disabled={!stamp.valid || !uri || saving} label={saving ? 'Saving…' : 'Save to photo timeline'} onPress={() => void save()} />
     </Screen>
   );
 }

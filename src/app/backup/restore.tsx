@@ -23,7 +23,7 @@ async function readPickedFile(uri: string) {
 
 export default function RestoreBackupScreen() {
   const router = useRouter();
-  const { restoreBackupArchive } = useAppData();
+  const { restoreBackupArchive, repairMedia, selectedAquarium } = useAppData();
   const [backup, setBackup] = useState<BattleReefBackup | null>(null);
   const [preview, setPreview] = useState<RestorePreview | null>(null);
   const [filename, setFilename] = useState('');
@@ -48,6 +48,7 @@ export default function RestoreBackupScreen() {
       }
       const raw = await readPickedFile(asset.uri);
       const parsed = parseAndValidateBackup(raw);
+      report('');
       setBackup(parsed);
       setPreview(previewBackup(parsed));
       setFilename(asset.name);
@@ -61,6 +62,17 @@ export default function RestoreBackupScreen() {
     } finally {
       setChoosing(false);
     }
+  }
+
+  const [repairResult,report]=useState('');
+  async function repair() {
+    if (!backup || restoring) return;
+    setRestoring(true);
+    try {
+      const count=await repairMedia(backup);
+      report(count ? 'Reconnected '+count+' photo file(s). Check Photos.' : 'No matching missing files to repair.');
+    } catch {report('Could not finish repair. Keep your backup and retry.');}
+    finally {setRestoring(false);}
   }
 
   async function restore() {
@@ -144,6 +156,11 @@ export default function RestoreBackupScreen() {
           <Text style={styles.safety}>
             Existing aquariums are never overwritten. Record identifiers are remapped, stale notification IDs are discarded, and failed restores roll back automatically.
           </Text>
+          {backup && selectedAquarium?.id===backup.data.aquarium.id && preview.mediaFiles>0 && Platform.OS!=='web' && <>
+            <Text style={{color:Brand.textMuted}}>Recover matching missing photos in {selectedAquarium.name} without creating another aquarium or changing tasks.</Text>
+            <PrimaryButton disabled={choosing||restoring} label="Repair missing photos" onPress={()=>void repair()}/>
+            {!!repairResult&&<Text accessibilityRole="alert" style={{color:Brand.text}}>{repairResult}</Text>}
+          </>}
           <PrimaryButton disabled={choosing || restoring} label={restoring ? 'Restoring…' : 'Restore as new aquarium'} onPress={() => void restore()} />
 
           <Pressable accessibilityRole="button" disabled={restoring} onPress={() => { setBackup(null); setPreview(null); setFilename(''); }} style={styles.clear}>

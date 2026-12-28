@@ -7,8 +7,8 @@ import { Brand } from '@/constants/theme';
 import { chartReadings, listAllHusbandryEvents } from '@/data/repository';
 import { chartWindow, envelope, type Sample } from '@/domain/chart-window';
 import { getEffectiveTargetRange, type TargetRange } from '@/domain/context';
-import { parameterCatalog, type Aquarium, type ParameterKey, type ParameterReading } from '@/domain/models';
-import { calculateStabilityScore } from '@/domain/stability';
+import { parameterCatalog, type Aquarium, type ParameterKey } from '@/domain/models';
+import { stabilityTracker } from '@/domain/stability';
 import { useAppData } from '@/providers/app-data-provider';
 
 export function Choices({ label, options, value, select }: {
@@ -60,15 +60,15 @@ export function TimelineCharts({ aquarium, insights }: { aquarium: Aquarium; ins
         listAllHusbandryEvents(db, aquarium.id),
       ]);
       const points: Sample[] = [];
-      const latest = new Map<ParameterKey, ParameterReading>();
+      const history = stabilityTracker(aquarium,targetOverrides);
       for (const row of rows) {
         const at = Date.parse(row.recordedAt);
         if (metric !== 'stability') {
           points.push({ at, value: row.value, note: row.note });
         } else {
-          latest.set(row.parameter, row);
+          history.add(row);
           if (at < left) continue;
-          const score = calculateStabilityScore(aquarium, Array.from(latest.values()), targetOverrides);
+          const score = history.read(at);
           if (score.score !== null) points.push({ at, value: score.score, note: score.explanation });
         }
       }
@@ -98,13 +98,13 @@ export function TimelineCharts({ aquarium, insights }: { aquarium: Aquarium; ins
       <Field label="From" placeholder="YYYY-MM-DD" value={from} onChangeText={setFrom} maxLength={10} />
       <Field label="Through" placeholder="YYYY-MM-DD" value={to} onChangeText={setTo} maxLength={10} />
     </>}
-    {metric === 'stability' && <Text style={s.text}>Recalculated from readings using current targets. A score requires two measured parameters with targets.</Text>}
+    {metric === 'stability' && <Text style={s.text}>Recalculated from readings using current targets. Requires 3 sampling days for at least 2 targeted parameters in 30 days.</Text>}
     {!period ? <Text style={s.text}>Enter valid dates in YYYY-MM-DD order, earliest first.</Text> :
       result?.query !== query ? <Text style={s.text}>Loading readings…</Text> :
       result.failed ? <Text accessibilityRole="alert" style={s.text}>History unavailable. Reopen Charts to try again.</Text> :
       !result.points.length ? <Text style={s.text}>No {name} data in this period. Try All or choose another parameter.</Text> :
       <>
-        {!insights && <Choices label="Chart" options={['Line','Bar']} value={kind} select={setKind} />}
+        {!insights && result.points.length>1 && <Choices label="Chart" options={['Line','Bar']} value={kind} select={setKind} />}
         <Series key={query} name={name} unit={metric === 'stability' ? 'points' : parameterCatalog[metric].unit}
           points={result.points} events={result.events} target={target} kind={kind} insights={insights} />
       </>}
@@ -136,9 +136,13 @@ function Series({ name, unit, points, events, target, kind, insights }: {
   const summary = points.length === 1 ? '1 sample · ' + first.value + ' ' + unit : points.length + ' samples · Low ' + min + ' · Mean ' + Number(average.toFixed(3)) + ' · High ' + max + ' ' + unit;
   return <View style={s.card}>
     <Text accessibilityRole="header" style={s.title}>{name}</Text>
-    <Text style={s.text}>{summary}</Text>
+    {points.length>1&&<Text style={s.text}>{summary}</Text>}
     {target && <Text style={s.text}>Current target · {target.min}–{target.max} {unit}</Text>}
-    {insights ? <>
+    {points.length===1 ? <View style={{gap:8}}>
+      <Text style={[s.title,{color:Brand.cyan}]}>{first.value} {unit} · {status(first.value)||'Snapshot'}</Text>
+      <Text style={s.text}>{new Date(first.at).toLocaleString()}</Text>
+      <Text style={s.text}>One sample. No change to compare.</Text>
+    </View> : insights ? <>
       <Text style={s.title}>{last.value} {unit} · Latest</Text>
       <Text style={s.text}>{points.length < 2 ? 'One sample. No change to compare.' :
         'First to latest change ' + Number((last.value-first.value).toFixed(4)) + ' ' + unit}</Text>

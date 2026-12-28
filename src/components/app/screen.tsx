@@ -1,3 +1,4 @@
+import { TankMenu } from './tank-menu';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,6 +18,7 @@ export function Screen({ title, subtitle, action, wide, children }: ScreenProps)
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, wide && { maxWidth: 1120 }]} showsVerticalScrollIndicator={false}>
+        <TankMenu/>
         <View style={[styles.header, stack && { flexDirection: 'column', alignItems: 'flex-start' }]}>
           <View style={stack ? { width: '100%' } : styles.headerText}>
             {!stack && <Text style={styles.eyebrow}>BATTLEREEF</Text>}

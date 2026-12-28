@@ -1,3 +1,4 @@
+import { canUndo } from '@/data/corrections';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -61,14 +62,14 @@ export default function TasksScreen() {
       ) : null}
       {tasks.map((task) => {
         const completed = Boolean(task.completedAt);
-        const locked = completed && task.recurrence !== 'none';
+        const locked = completed && !canUndo(task,tasks);
         const dueState = getTaskDueState(task);
         const dueColor = dueState === 'overdue' ? Brand.red : dueState === 'due_today' ? Brand.amber : Brand.textMuted;
         return (
           <Pressable
             disabled={busy || locked}
-            accessibilityHint={locked ? 'The next occurrence is listed separately.' : completed ? 'Reopens this maintenance task when supported.' : 'Marks this maintenance task complete.'}
-            accessibilityLabel={`${task.title}. ${task.notificationId && task.dueAt ? new Date(task.dueAt).toLocaleString() : ''} . ${completed ? 'Completed' : dueState === 'overdue' ? 'Overdue' : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}`}
+            accessibilityHint={locked ? 'Undo the latest completion first.' : completed ? 'Reopens this maintenance task when supported.' : 'Marks this maintenance task complete.'}
+            accessibilityLabel={`${task.title}. ${task.notificationId && task.dueAt ? new Date(task.dueAt).toLocaleString() : ''} . ${completed ? (locked ? 'Completed · History' : 'Completed · Undo') : dueState === 'overdue' ? 'Overdue' : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}`}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: completed, disabled: busy || locked }}
             key={task.id}
@@ -85,8 +86,10 @@ export default function TasksScreen() {
                 ) : null}
               </View>
               <Text style={[styles.due, { color: dueColor }]}>
-                {completed ? 'Completed' : dueState === 'overdue' ? `Overdue · ${formatDueDate(task.dueAt)}` : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}
+                {completed ? (locked ? 'Completed · History' : 'Completed · Undo') : dueState === 'overdue' ? `Overdue · ${formatDueDate(task.dueAt)}` : dueState === 'due_today' ? 'Due today' : formatDueDate(task.dueAt)}
               </Text>
+              {completed && task.dueAt && <Text style={{color:Brand.textMuted}}>Due {formatDueDate(task.dueAt)}</Text>}
+              {completed && !locked && task.recurrence!=='none' && <Text style={{color:Brand.cyan}}>Undo will replace the next occurrence.</Text>}
               {!completed && task.notificationId ? <Text style={styles.reminder}>{task.dueAt && new Date(task.dueAt).getTime() <= clock ? 'Reminder time passed' : 'Local reminder scheduled'}{task.dueAt ? ' · ' + new Date(task.dueAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : ''} · {task.sound ? 'Sound on' : 'Silent'}</Text> : null}
             </View>
           </Pressable>
@@ -98,7 +101,7 @@ export default function TasksScreen() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 13, backgroundColor: Brand.surface, borderColor: Brand.border, borderWidth: 1, borderRadius: 17, padding: 15 },
-  completedRow: { opacity: 0.62 },
+  completedRow: { opacity: 0.94 },
   overdueRow: { borderColor: '#713338' },
   check: { width: 28, height: 28, borderRadius: 9, borderWidth: 2, borderColor: Brand.cyan, alignItems: 'center', justifyContent: 'center' },
   checked: { backgroundColor: Brand.green, borderColor: Brand.green },

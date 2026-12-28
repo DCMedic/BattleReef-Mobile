@@ -231,3 +231,93 @@ test('charts isolate tanks and query beyond the latest 250 readings',async t=>{
   assert.equal((await repo.chartReadings(db,a.id,'ph',Date.UTC(2025,0,1),Date.UTC(2025,0,8))).length,7);
   assert.equal((await repo.chartReadings(db,a.id,'ammonia',0,Date.UTC(2026,0,1))).length,0);
 });
+
+const {undoCompletion,canUndo,deleteItem}=require('../src/data/corrections.ts');
+const {repairPhotos}=require('../src/services/photo-repair.ts');
+const {calculateStabilityScore}=require('../src/domain/stability.ts');
+
+test('undo January reinstates its date and sound, yields February reminder and protects December',async t=>{
+  const db=await database(t),{id}=await repo.createAquarium(db,tank);
+  const due='2027-01-10T18:00:00.000Z';
+  const first=await repo.createTask(db,id,{title:'Change',recurrence:'monthly',dueAt:'2026-12-10T18:00:00.000Z',sound:true});
+  const jan=await repo.completeTask(db,first,due);
+  const feb=await repo.completeTask(db,jan,'2027-02-10T18:00:00.000Z');
+  await repo.setTaskNotificationId(db,feb.id,'next');
+  const rows=await repo.listTasks(db,id), prior=rows.find(x=>x.id===first.id),done=rows.find(x=>x.id===jan.id);
+  assert.equal(canUndo(prior,rows),false);
+  await assert.rejects(undoCompletion(db,prior));
+  assert.equal(await undoCompletion(db,done),'next');
+  await assert.rejects(undoCompletion(db,done));
+  const after=await repo.listTasks(db,id);
+  assert.equal(after.length,2);
+  assert.equal(after.find(x=>!x.completedAt).dueAt,due);
+  assert.equal(after.find(x=>!x.completedAt).sound,true);
+  assert.ok(after.find(x=>x.id===first.id).completedAt);
+});
+
+test('one loss preserves the surviving fish and deletion retains unlinked photo',async t=>{
+  const db=await database(t),{id}=await repo.createAquarium(db,tank);
+  const item=await repo.createLivestock(db,id,{name:'Clownfish',kind:'fish',quantity:2,status:'active',acquiredAt:null});
+  await repo.updateLivestockStatus(db,item,'deceased','Possible cause of death: unknown',1);
+  const fish=await repo.listLivestock(db,id);
+  assert.equal(fish.length,2);
+  assert.equal(fish.find(x=>x.status==='active').quantity,1);
+  assert.match((await repo.listInventoryEvents(db,id))[0].note,/unknown/);
+  await repo.createPhotoRecord(db,id,{uri:'file:///test.jpg',storageKey:'photo_test.jpg',mediaState:'managed',linkedLivestockId:item.id,viewpoint:null,lightingProfile:null,caption:null,guidedCapture:false});
+  await assert.rejects(deleteItem(db,'wrong','livestock',item.id));
+  await deleteItem(db,id,'livestock',item.id);
+  assert.equal((await repo.listPhotos(db,id))[0].linkedLivestockId,null);
+  const pump=await repo.createEquipment(db,id,{name:'Return',kind:'pump',status:'active',installedAt:null,warrantyEndsAt:null});
+  await repo.recordEquipmentService(db,pump,'cleaned');
+  await deleteItem(db,id,'equipment',pump.id);
+  assert.equal((await repo.listEquipment(db,id)).length,0);
+  assert.equal((await repo.listInventoryEvents(db,id)).length,1);
+});
+
+test('rebase missing media across sandbox moves then repair a lost file without importing another aquarium',async t=>{
+  const db=await database(t),b=await archive(db,0,1),id=b.data.aquarium.id;
+  const photo=b.data.photos[0],key='photo_test.jpg';
+  photo.storageKey=key;
+  await db.runAsync("UPDATE photo_records SET storage_key=?, media_state='missing' WHERE id=?",key,photo.id);
+  const store={managedMediaExists:async uri=>uri==='new/'+key,restoreManagedMediaBase64:async()=>({uri:'repaired',storageKey:'restore_test.jpg'})};
+  assert.equal(await repairPhotos(db,id,'new',store),1);
+  assert.equal((await repo.listPhotos(db,id))[0].uri,'new/'+key);
+  b.media=[{photoId:photo.id,storageKey:key,base64:'YQ=='}];
+  await assert.rejects(repairPhotos(db,'wrong','moved',store,b));
+  assert.equal(await repairPhotos(db,id,'moved',store,b),1);
+  assert.equal((await repo.listPhotos(db,id))[0].uri,'repaired');
+  assert.equal((await repo.listAquariums(db)).length,1);
+});
+
+test('target compliance and 5/9 coverage do not imply stability on one sampling day',()=>{
+  const a={...tank,id:'t'},start=Date.parse('2026-12-01T12:00:00Z');
+  const sample=day=>Object.entries({temperature:78.8,ph:8.3,ammonia:0,nitrate:0.5,calcium:435}).map(([parameter,value])=>({parameter,value,aquariumId:'t',recordedAt:new Date(start+86400000*day).toISOString()}));
+  const measure=rows=>calculateStabilityScore(a,rows,[{aquariumId:'t',parameter:'nitrate',min:0,max:10}],start+86400000*3);
+  const one=measure(sample(0));
+  assert.equal(one.inRange,5);assert.equal(one.coverage,56);
+  assert.equal(measure([...sample(0),...sample(0),...sample(1)]).score,null);
+  const rows=[...sample(0),...sample(1),...sample(2)];
+  assert.equal(measure(rows).score,100);
+  rows[0].value=89;assert.ok(measure(rows).score<100);
+  assert.equal(calculateStabilityScore(a,rows,[],start+86400000*40).score,null);
+});
+
+test('one-off undo preserves a silent task without a due date', async t => {
+  const db = await database(t), { id } = await repo.createAquarium(db, tank);
+  const task = await repo.createTask(db, id, { title: 'Inspect', recurrence: 'none', dueAt: null, sound: false });
+  await repo.completeTask(db, task, null);
+  const [done] = await repo.listTasks(db, id);
+  assert.equal(canUndo(done, [done]), true);
+  assert.equal(await undoCompletion(db, done), null);
+  assert.deepEqual(await repo.listTasks(db, id), [task]);
+});
+
+test('daily coverage includes sparse measurements beyond the feed limit', async t => {
+  const db = await database(t), { id } = await repo.createAquarium(db, tank);
+  await repo.createReading(db,id,{parameter:'ph', value:8.2, recordedAt:new Date(Date.now()-86400000).toISOString()});
+  for (let i=0; i<260; i++) await repo.createReading(db,id,{parameter:'temperature',value:78});
+  assert.equal((await repo.listReadings(db,id)).some(r=>r.parameter==='ph'),false);
+  const days = await repo.listStabilityReadings(db,id);
+  assert.ok(days.some(r=>r.parameter==='ph'));
+  assert.ok(days.some(r=>r.parameter==='temperature'));
+});

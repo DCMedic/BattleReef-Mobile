@@ -96,3 +96,9 @@ export async function deleteAquariumImage(uri: string, key: string) {
     await deleteManagedMedia(uri);
   }
 }
+
+export async function reconnectPhotos(db: import('expo-sqlite').SQLiteDatabase, id: string, backup?: import('./backup-format').BattleReefBackup) {
+  if (!FileSystem.documentDirectory) return 0;
+  const { repairPhotos } = await import('./photo-repair');
+  return repairPhotos(db,id,ROOT_DIRECTORY,{managedMediaExists,restoreManagedMediaBase64,deleteManagedMedia},backup);
+}

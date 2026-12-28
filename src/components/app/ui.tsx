@@ -1,3 +1,4 @@
+import { Picker } from './date-controls';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, type TextInputProps, TextInput, View } from 'react-native';
@@ -65,6 +66,8 @@ export function Field({ label, hint, style, ...props }: TextInputProps & { label
         style={[styles.input, style]}
         {...props}
       />
+      {(props.placeholder === 'YYYY-MM-DD' || label === 'Reminder time') && props.onChangeText &&
+        <Picker label={label} time={label==='Reminder time'} value={props.value ?? ''} change={props.onChangeText}/>}
       {hint ? <Text style={styles.hint}>{hint}</Text> : null}
     </View>
   );

@@ -1,3 +1,4 @@
+import { useTimestamp } from '@/components/app/date-controls';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -12,6 +13,9 @@ import { validateReading } from '@/domain/validation';
 import { useAppData } from '@/providers/app-data-provider';
 
 export default function NewReadingScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const { width, fontScale } = useWindowDimensions();
   const router = useRouter();
   const { addReading, selectedAquarium, targetOverrides } = useAppData();
@@ -38,12 +42,14 @@ export default function NewReadingScreen() {
   const definition = parameterCatalog[selectedParameter];
   const target = selectedAquarium ? getEffectiveTargetRange(selectedAquarium.id, selectedAquarium.type, selectedParameter, targetOverrides) : null;
 
+  const stamp = useTimestamp('Measured');
   async function save() {
+    if (!stamp.valid) return;
     if (!valid || saving) return;
     setSaving(true);
     setError('');
     try {
-      await addReading(draft);
+      await addReading({...draft, recordedAt:stamp.iso});
       router.replace('/logbook');
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not save the reading.');
@@ -99,7 +105,8 @@ export default function NewReadingScreen() {
         <Ionicons color={Brand.green} name="person-circle-outline" size={18} />
         <Text style={styles.provenanceText}>Source: Manual entry · Confirmed by you</Text>
       </View>
-      <PrimaryButton disabled={!valid || saving} label={saving ? 'Saving…' : 'Save & view timeline'} onPress={() => void save()} />
+      {stamp.control}
+      <PrimaryButton disabled={!stamp.valid || !valid || saving} label={saving ? 'Saving…' : 'Save & view timeline'} onPress={() => void save()} />
     </FormScreen>
   );
 }

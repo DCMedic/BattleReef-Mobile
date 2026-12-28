@@ -75,8 +75,8 @@ export const Brand = {
   amber: '#F6B94A',
   red: '#FF6B6B',
   text: '#F3FAFD',
-  textMuted: '#98B3C2',
-  textFaint: '#668394',
+  textMuted: '#BCD1DD',
+  textFaint: '#9CB8C8',
 } as const;
 
 export const Layout = {

@@ -77,7 +77,7 @@ export default function SettingsScreen() {
   return (
     <Screen subtitle={stack ? undefined : 'Aquariums, backups and beta information'} title="More">
       <Card>
-        <View style={styles.brandRow}><Image source={require('@/assets/brand/battlereef-mark.webp')} accessibilityLabel="BattleReef" style={styles.mark} /></View>
+        <View style={styles.brandRow}><Image source={require('@/assets/brand/tile-light.png')} accessibilityLabel="BattleReef" style={styles.mark} /></View>
         <View style={[styles.planRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
           <View><Text style={styles.planLabel}>CURRENT PLAN</Text><Text style={styles.planName}>Basic</Text></View>
           <View style={[styles.badge, stack && { alignSelf: 'flex-start' }]}><Text style={styles.badgeText}>BETA</Text></View>
@@ -156,7 +156,7 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   brandRow: { alignItems: 'center', paddingVertical: 8 },
-  mark: { width: 72, height: 72, resizeMode: 'contain' },
+  mark: { width: 72, height: 72, resizeMode: 'contain', borderRadius: 16 },
   planRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 },
   planLabel: { color: Brand.textFaint, fontSize: 10, fontWeight: '900', letterSpacing: 1.5 },
   planName: { color: Brand.text, fontSize: 22, fontWeight: '900', marginTop: 3 },

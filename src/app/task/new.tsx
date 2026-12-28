@@ -9,6 +9,9 @@ import { taskRecurrences, type TaskRecurrence } from '@/domain/models';
 import { useAppData } from '@/providers/app-data-provider';
 
 export default function NewTaskScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const router = useRouter();
   const { addTask, selectedAquarium } = useAppData();
   const [title, setTitle] = useState('');

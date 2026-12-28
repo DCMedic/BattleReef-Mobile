@@ -1,3 +1,4 @@
+import { RemoveRecord } from '@/components/app/remove-record';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -10,6 +11,9 @@ import { useAppData } from '@/providers/app-data-provider';
 import { formatWhen } from '@/utils/format';
 
 export default function EquipmentDetailScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const params = useLocalSearchParams<{ id?: string }>();
   const { addEquipmentService, equipment, setEquipmentStatus } = useAppData();
   const item = equipment.find((entry) => entry.id === params.id);
@@ -65,6 +69,7 @@ export default function EquipmentDetailScreen() {
       />
       {message ? <Text style={styles.message}>{message}</Text> : null}
       <PrimaryButton disabled={serviceNote.trim().length < 2} label="Record service" onPress={() => void addService()} />
+    <RemoveRecord kind="equipment" item={item}/>
     </Screen>
   );
 }

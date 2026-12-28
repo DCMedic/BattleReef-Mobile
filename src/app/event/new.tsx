@@ -1,3 +1,4 @@
+import { useTimestamp } from '@/components/app/date-controls';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -16,6 +17,9 @@ const labels: Record<HusbandryEventKind, string> = {
 };
 
 export default function NewHusbandryEventScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const router = useRouter();
   const { addHusbandryEvent, selectedAquarium } = useAppData();
   const [kind, setKind] = useState<HusbandryEventKind>('water_change');
@@ -28,12 +32,14 @@ export default function NewHusbandryEventScreen() {
 
   const parsedAmount = amount.trim() === '' ? null : Number(amount);
 
+  const stamp = useTimestamp('Occurred');
   async function save() {
+    if (!stamp.valid) return;
     if (!selectedAquarium || saving) return;
     setSaving(true);
     setError('');
     try {
-      await addHusbandryEvent({
+      await addHusbandryEvent({ occurredAt:stamp.iso,
         kind,
         amount: parsedAmount,
         unit: kind === 'water_change' ? unit : (parsedAmount === null ? null : unit.trim() || null),
@@ -103,7 +109,8 @@ export default function NewHusbandryEventScreen() {
       />
 
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-      <PrimaryButton disabled={!selectedAquarium || saving} label={saving ? 'Saving…' : 'Save to timeline'} onPress={() => void save()} />
+      {stamp.control}
+      <PrimaryButton disabled={!stamp.valid || !selectedAquarium || saving} label={saving ? 'Saving…' : 'Save to timeline'} onPress={() => void save()} />
     </FormScreen>
   );
 }

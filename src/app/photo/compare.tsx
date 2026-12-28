@@ -32,6 +32,9 @@ function PhotoPanel({ label, photo, livestockName }: { label: string; photo: Pho
 }
 
 export default function PhotoComparisonScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const router = useRouter();
   const params = useLocalSearchParams<{ before?: string; after?: string }>();
   const { livestock, photos, selectedAquarium } = useAppData();

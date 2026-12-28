@@ -14,6 +14,9 @@ export default function InventoryScreen() {
   const router = useRouter();
   const { equipment, livestock, selectedAquarium } = useAppData();
 
+  const active=livestock.filter(item=>item.status==='active');
+  const quantity=active.reduce((n,item)=>n+item.quantity,0);
+  const unit=active.every(item=>item.kind==='fish') ? (quantity===1?'animal':'animals') : (quantity===1?'individual':'individuals');
   return (
     <Screen subtitle={selectedAquarium ? selectedAquarium.name : 'Tank assets and inhabitants'} title="Inventory">
       {!selectedAquarium ? (
@@ -25,7 +28,7 @@ export default function InventoryScreen() {
             <PrimaryButton icon="hardware-chip-outline" label="Add equipment" onPress={() => router.push('/equipment/new')} />
           </View>
 
-          <View style={[styles.sectionHeader, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}><Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>Livestock</Text><Text style={styles.count}>{livestock.length} {livestock.length === 1 ? 'record' : 'records'} · {livestock.filter(item => item.status === 'active').reduce((sum, item) => sum + item.quantity, 0)} active</Text></View>
+          <View style={[styles.sectionHeader, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}><Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>Livestock</Text><Text style={[styles.count,{flexShrink:1}]}>{livestock.length} livestock {livestock.length===1?'record':'records'} · {quantity} active {unit}</Text></View>
           {livestock.length === 0 ? <EmptyState body="Track fish, coral, invertebrates, plants, and other inhabitants." icon="fish-outline" title="No livestock yet" /> :
             livestock.map((item) => (
               <Pressable accessibilityRole="button" key={item.id} onPress={() => router.push({ pathname: '/livestock/[id]', params: { id: item.id } })} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>

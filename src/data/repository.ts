@@ -120,6 +120,20 @@ export async function listReadings(db: SQLiteDatabase, aquariumId: string) {
   return rows.map(mapReading);
 }
 
+// Keep the activity feed bounded without losing sparse parameters behind frequent readings.
+export async function listStabilityReadings(db: SQLiteDatabase, aquariumId: string) {
+  const rows = await db.getAllAsync<ReadingRow>(
+    `WITH daily AS (
+       SELECT *, ROW_NUMBER() OVER (
+         PARTITION BY parameter, date(recorded_at, 'localtime') ORDER BY recorded_at DESC, rowid DESC
+       ) AS position FROM parameter_readings
+       WHERE aquarium_id = ? AND recorded_at BETWEEN ? AND ?
+     ) SELECT * FROM daily WHERE position = 1 ORDER BY recorded_at DESC`,
+    aquariumId, new Date(Date.now() - 30 * 86400000).toISOString(), new Date().toISOString(),
+  );
+  return rows.map(mapReading);
+}
+
 export async function listAllReadings(db: SQLiteDatabase, aquariumId: string) {
   const rows = await db.getAllAsync<ReadingRow>('SELECT * FROM parameter_readings WHERE aquarium_id = ? ORDER BY recorded_at DESC', aquariumId);
   return rows.map(mapReading);
@@ -474,11 +488,17 @@ export async function updateLivestockStatus(
   item: Livestock,
   status: LivestockStatus,
   note?: string,
+  quantity = item.quantity,
 ) {
   if (item.status === status) return;
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > item.quantity) throw Error('Invalid quantity.');
   await db.withTransactionAsync(async () => {
-    await db.runAsync('UPDATE livestock SET status = ? WHERE id = ?', status, item.id);
-    await recordInventoryEvent(db, item.aquariumId, 'livestock', item.id, 'status_change', item.status, status, note ?? null);
+    const partial = quantity < item.quantity;
+    const result = await db.runAsync('UPDATE livestock SET quantity=?, status=? WHERE id=? AND aquarium_id=? AND quantity=? AND status=?',
+      partial ? item.quantity-quantity : quantity,partial ? item.status : status,item.id,item.aquariumId,item.quantity,item.status);
+    if (result.changes!==1) throw Error('Inventory changed. Reopen this item.');
+    const affected = partial ? await createLivestock(db,item.aquariumId,{...item,quantity,status}) : item;
+    await recordInventoryEvent(db,item.aquariumId,'livestock',affected.id,'status_change',item.status,status,note ?? null);
   });
 }
 

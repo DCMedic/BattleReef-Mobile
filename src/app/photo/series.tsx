@@ -9,6 +9,9 @@ import { useAppData } from '@/providers/app-data-provider';
 import { formatWhen } from '@/utils/format';
 
 export default function SubjectPhotoSeriesScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const router = useRouter();
   const params = useLocalSearchParams<{ livestockId?: string }>();
   const { livestock, markPhotoMissing, photos, selectedAquarium } = useAppData();

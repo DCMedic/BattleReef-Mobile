@@ -1,10 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+
 import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
-import { Card, EmptyState, IconButton, LoadingState, PrimaryButton } from '@/components/app/ui';
+import { Card, EmptyState, LoadingState, PrimaryButton } from '@/components/app/ui';
 import { Brand } from '@/constants/theme';
 import { getDelta, getEffectiveTargetRange, getPreviousReading, getRangeStatusForTarget } from '@/domain/context';
 import { buildAdvisories } from '@/domain/advisories';
@@ -20,36 +20,20 @@ export default function HomeScreen() {
   const stack = width < 360 || fontScale > 1.3;
   const wide = width >= 760 && fontScale <= 1.2;
   const router = useRouter();
-  const { aquariums, dataError, husbandryEvents, loading, readings, selectedAquarium, selectAquarium, targetOverrides, tasks } = useAppData();
-
-  const [expanded, setExpanded] = useState(false);
-  const [switching, setSwitching] = useState(false);
-  const [switchError, setSwitchError] = useState('');
-  async function switchTank(id: string) {
-    setSwitching(true);
-    setSwitchError('');
-    try {
-      await selectAquarium(id);
-      setExpanded(false);
-    } catch {
-      setSwitchError('Could not switch aquariums. Please try again.');
-    } finally {
-      setSwitching(false);
-    }
-  }
+  const { dataError, husbandryEvents, loading, readings, stabilityReadings, selectedAquarium, targetOverrides, tasks } = useAppData();
 
   const latest = readings.reduce<Partial<Record<ParameterKey, (typeof readings)[number]>>>((result, reading) => {
     if (!result[reading.parameter]) result[reading.parameter] = reading;
     return result;
   }, {});
   const openTasks = tasks.filter((task) => !task.completedAt).length;
-  const stability = selectedAquarium ? calculateStabilityScore(selectedAquarium, readings, targetOverrides) : null;
+  const stability = selectedAquarium ? calculateStabilityScore(selectedAquarium, stabilityReadings, targetOverrides) : null;
   const materialChanges = findMaterialChanges(readings, husbandryEvents, tasks);
   const advisories = selectedAquarium ? buildAdvisories(selectedAquarium, readings, targetOverrides) : [];
 
   return (
     <Screen wide={wide}
-      action={stack ? undefined : <Image source={require('@/assets/brand/battlereef-mark.webp')} style={styles.logo} />}
+      action={stack ? undefined : <Image source={require('@/assets/brand/tile-light.png')} style={styles.logo} />}
       subtitle={stack ? undefined : 'Your aquarium, understood.'}
       title="Overview">
       {loading ? <LoadingState /> : null}
@@ -73,33 +57,6 @@ export default function HomeScreen() {
 
       {selectedAquarium ? (
         <>
-          <View style={[styles.aquariumRow, stack && { flexDirection: 'column', alignItems: 'stretch' }]}>
-            <View style={[styles.selectorWrap, stack && { flex: 0 }]}>
-              {aquariums.length > 2 ? (
-                <Pressable accessibilityRole="button" accessibilityState={{ expanded }}
-                  style={styles.chip} onPress={() => setExpanded(!expanded)}>
-                  <Text style={styles.chipText}>{expanded ? 'Close list' : 'Switch aquarium'} · {aquariums.length}</Text>
-                </Pressable>
-              ) : <Text style={styles.sectionLabel}>ACTIVE AQUARIUM</Text>}
-              <View style={[styles.chips, stack && { flexDirection: 'column' }]}>
-                {(expanded || aquariums.length <= 2) && aquariums.map((aquarium) => {
-                  const active = aquarium.id === selectedAquarium.id;
-                  return (
-                    <Pressable
-                      key={aquarium.id}
-                      accessibilityRole="button" accessibilityState={{ selected: active, disabled: switching }}
-                      disabled={switching} onPress={() => void switchTank(aquarium.id)}
-                      style={[styles.chip, stack && { width: '100%' }, active && styles.chipActive]}>
-                      <Text style={[styles.chipText, active && styles.chipTextActive]}>{aquarium.name}</Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </View>
-            <IconButton icon="add" label="Add aquarium" onPress={() => router.push('/aquarium/new')} />
-          </View>
-
-          {switchError ? <Text accessibilityRole="alert" style={{ color: Brand.red }}>{switchError}</Text> : null}
           <View style={{ flexDirection: wide ? 'row' : 'column', gap: 18 }}>
           <View style={wide && { flex: 1 }}>
           <Card>
@@ -136,19 +93,17 @@ export default function HomeScreen() {
           {stability ? (
             <View style={wide && { flex: 1 }}>
             <Card>
-              <View style={[styles.stabilityRow, stack && { flexDirection: 'column', alignItems: 'stretch' }]}>
-                <View>
-                  <Text style={styles.sectionLabel}>STABILITY SCORE</Text>
-                  <View accessible accessibilityLabel={stability.score === null ? 'Insufficient data' : `${stability.score} out of 100`} style={[styles.scoreLine, stack && { flexDirection: 'column', alignItems: 'flex-start' }]}>
-                    <Text style={[styles.scoreValue, stack && { fontSize: 26 }]}>{stability.score ?? '—'}</Text>
-                    <Text style={styles.scoreSuffix}>{stability.score === null ? '' : stack ? 'out of 100' : '/100'}</Text>
-                  </View>
-                  <Text style={styles.scoreLabel}>{stability.label}</Text>
-                </View>
-                <View style={[styles.scoreDetails, stack && { flex: 0 }]}>
-                  <Text style={styles.scoreExplanation}>{stability.explanation}</Text>
+              <View style={{gap:12}}>
+                <Text style={styles.sectionLabel}>WATER QUALITY · 30 DAYS</Text>
+                <Text style={styles.scoreExplanation}>Latest within target</Text>
+                <Text style={styles.tankName}>{stability.evaluated ? Math.round(100*stability.inRange/stability.evaluated)+'% · '+stability.inRange+' of '+stability.evaluated : 'No targeted readings'}</Text>
+                <Text style={styles.scoreExplanation}>Measurement coverage · {stability.measured} of {stability.total} ({stability.coverage}%)</Text>
+                <View style={{backgroundColor:Brand.border,borderRadius:4,height:8}}><View style={{width:(stability.coverage+'%') as `${number}%`,height:8,borderRadius:4,backgroundColor:Brand.cyan}}/></View>
+                {!!stability.missing&&<Text style={styles.scoreExplanation}>{stability.missing} {stability.missing===1?'parameter has':'parameters have'} no reading in this window.</Text>}
+                <Text style={styles.sectionLabel}>HISTORICAL STABILITY</Text>
+                <Text style={styles.scoreLabel}>{stability.score===null?'':stability.score+'/100 · '}{stability.confidence}</Text>
+                <Text style={styles.scoreExplanation}>{stability.explanation}</Text>
                   <Pressable accessibilityRole="button" onPress={() => router.push('/targets')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={styles.link}>Adjust targets</Text></Pressable>
-                </View>
               </View>
             </Card>
             </View>
@@ -302,7 +257,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  logo: { width: 58, height: 58, resizeMode: 'contain' },
+  logo: { width: 58, height: 58, resizeMode: 'contain', borderRadius: 16 },
   aquariumRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
   selectorWrap: { flex: 1, gap: 8 },
   sectionLabel: { color: Brand.textFaint, fontSize: 10, fontWeight: '900', letterSpacing: 1.6 },

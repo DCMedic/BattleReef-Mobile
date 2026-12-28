@@ -1,3 +1,4 @@
+import { RemoveRecord } from '@/components/app/remove-record';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -8,6 +9,9 @@ import { livestockStatuses, type LivestockStatus } from '@/domain/models';
 import { useAppData } from '@/providers/app-data-provider';
 
 export default function LivestockDetailScreen() {
+  return <TankContent key={useAppData().selectedAquarium?.id}/>;
+}
+function TankContent() {
   const router = useRouter();
   const params = useLocalSearchParams<{ id?: string }>();
   const { livestock, photos, setLivestockStatus } = useAppData();
@@ -37,7 +41,7 @@ export default function LivestockDetailScreen() {
 
       <Text style={styles.section}>Lifecycle</Text>
       <View style={styles.options}>
-        {livestockStatuses.map((status) => (
+        {livestockStatuses.filter(x=>x!=='deceased' && x!=='removed').map((status) => (
           <Pressable
             key={status}
             disabled={status === item.status}
@@ -48,7 +52,8 @@ export default function LivestockDetailScreen() {
         ))}
       </View>
 
-      <Pressable onPress={() => router.back()} style={styles.back}><Text style={styles.backText}>Done</Text></Pressable>
+<RemoveRecord kind="livestock" item={item}/>
+            <Pressable onPress={() => router.back()} style={styles.back}><Text style={styles.backText}>Done</Text></Pressable>
     </Screen>
   );
 }

@@ -21,6 +21,9 @@ export default function PhotosScreen() {
       ) : undefined}
       subtitle={selectedAquarium ? `${selectedAquarium.name} · visual history` : 'Aquarium visual history'}
       title="Photos">
+      {photos.some(photo => photo.mediaState === 'missing' && photo.storageKey) && (
+        <PrimaryButton label="Repair from a matching backup" onPress={() => router.push('/backup/restore')} />
+      )}
       {selectedAquarium && photos.filter((photo) => photo.mediaState !== 'missing').length >= 2 ? (
         <Pressable onPress={() => router.push('/photo/compare')} style={styles.compareAction}>
           <View style={styles.compareIcon}><Ionicons color={Brand.cyan} name="git-compare-outline" size={21} /></View>

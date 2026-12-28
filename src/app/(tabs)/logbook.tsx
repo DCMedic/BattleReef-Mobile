@@ -156,7 +156,7 @@ export default function LogbookScreen() {
               ? `${event.entityType === 'livestock' ? 'Livestock' : 'Equipment'} status changed`
               : 'Inventory note';
           const detail = event.kind === 'status_change'
-            ? `${entity?.name ?? 'Inventory item'} · ${event.fromStatus ?? 'unknown'} → ${event.toStatus ?? 'unknown'}`
+            ? `${entity?.name ?? 'Inventory item'} · ${event.fromStatus ?? 'unknown'} → ${event.toStatus ?? 'unknown'}${event.note ? ' · '+event.note : ''}`
             : `${entity?.name ?? 'Inventory item'}${event.note ? ` · ${event.note}` : ''}`;
           return (
             <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
