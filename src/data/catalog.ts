@@ -8,7 +8,7 @@ import { retail } from './retail-edition';
 import { candidates, registry } from './registry-edition';
 import { cultivars, eheim } from './supplier-edition';
 
-export const edition = 7;
+export const edition = 8;
 export const reviewed = '2026-12-28';
 
 type Identity = { name: string; aliases: string; source: string };
@@ -254,7 +254,10 @@ export const catalog: readonly Profile[] = [
     const accepted = acceptedNames[species];
     const care = marineCare(species, kind, text, url);
     const candidate = candidates[species];
-    if (species === 'Echinaster echinophorus') {
+    const synonym = species === 'Heterocentrotus mammilatus' ? 'Heterocentrotus mamillatus' : undefined;
+    if (synonym) {
+      care.text += '\nSeaLifeBase accepted name · ' + synonym;
+    } else if (species === 'Echinaster echinophorus') {
       care.text += '\nGBIF accepted name · Echinaster echinophorus';
     } else if (species === 'Astraea tecta') {
       care.text += '\nName under review · GBIF links this label to a doubtful record. Verify the snail’s identity.';
@@ -262,7 +265,7 @@ export const catalog: readonly Profile[] = [
       care.text += '\nName under review · Species identity remains uncertain.';
     } else if (candidate) care.text += '\nPossible registry match · ' + candidate[0] + ' (unconfirmed)';
     if (accepted) care.text += '\nWoRMS accepted name · ' + accepted;
-    return stock(name, species, accepted ?? '', 'Marine', kind, url, care);
+    return stock(name, species, synonym ?? accepted ?? '', 'Marine', kind, url, care);
   }),
   ...registry.map(([species, kind, family, order, id]) => {
     const url = 'https://www.marinespecies.org/aphia.php?p=taxdetails&id=' + id;

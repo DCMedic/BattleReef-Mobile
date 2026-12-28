@@ -2,6 +2,12 @@
 
 From Inventory, open Add livestock or Add equipment. Type in the name field to search offline. Choose a result to fill the form, then review it before saving. To start from a custom name, choose Use custom name. Clearing the name also clears unchanged suggestions. Quantity and notes are personal fields and stay in the draft.
 
+## Milestone D · Edition 8
+
+From Inventory, expand a livestock profile. Supplier examples describe an individual commercial listing. Check the variety, adult size, local conditions and source before acting. Separate reading links open only on request. They do not populate aquarium settings. An uncertain identity suppresses positive reef guidance while preserving cautions and volume warnings.
+
+All 2,000 profile identities remain intact. The library now has 1,204 photographs across 981 taxon labels, illustrating 1,029 of 1,500 livestock entries. The 47 additions include 33 iNaturalist photos and 14 Commons files. Each new image is a first view. See the [review queue](species-review.md) and [verification register](reference-verification.md).
+
 ## Milestone C · Edition 7
 
 In Add livestock, open a profile to check the selected aquarium. Habitat conflicts appear first. A reef label applies only to a reef aquarium and keeps any supplier caution or juvenile/adult distinction. A supplier volume is compared to the recorded US gallons, without estimating displacement or filtration. The comparison cannot establish suitability. Change aquarium and reopen to review a different tank. Saving remains an explicit user action.
@@ -42,7 +48,7 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 
 ## Photo credits
 
-1,157 Wikimedia Commons JPEG thumbnails are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
+1,204 Wikimedia Commons and iNaturalist JPEG thumbnails are bundled without edits. Species photos illustrate the taxon, not an exact trade variant. Individual photographs retain their respective licenses, including share-alike where marked. The app exposes author, source and license in each expanded profile. Asset references live in src/data/reference-photos.ts. Keep these credits with redistributed images.
 
 
 - [Amphiprion clarkii](https://commons.wikimedia.org/wiki/File:Amphiprion_clarkii_Thailand.jpg) by Silke Baron · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
@@ -1207,6 +1213,54 @@ Only standard editable inventory fields are saved. User edits, backups and resto
 - [Trigonostigma hengeli](https://commons.wikimedia.org/wiki/File:Cyprinidae_Trigonostigma_hengeli_1.jpg) by NasserHalaweh · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - [Urobatis pardalis](https://commons.wikimedia.org/wiki/File:Urobatis_pardalis.jpg) by LASZLO ILYES from Cleveland, Ohio, USA · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 - [Utricularia graminifolia](https://commons.wikimedia.org/wiki/File:Utricularia_graminifolia_by_KENPEI_01.jpg) by KENPEI · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+
+- [Chlamydogobius eremius](https://commons.wikimedia.org/wiki/File:Male_desert_goby_%28Chlamydogobius_eremius%29_courting_a_female_1471-2148-11-233-1.jpeg) by Lehtonen T, Svensson P, Wong B · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Danio albolineatus](https://commons.wikimedia.org/wiki/File:Danio_albolineatus_254555018.jpg) by Павлик Лисицын · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Datnioides campbelli](https://commons.wikimedia.org/wiki/File:New_Guinea_Tigerfish_%28Datnioides_campbelli%29_-_GRB.JPG) by George Berninger Jr. · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [Hydrocotyle leucocephala](https://commons.wikimedia.org/wiki/File:Hydrocotyle_leucocephala_B.jpg) by Wouter Hagens · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Acanthastrea pachysepta](https://www.inaturalist.org/photos/558361358) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Acropora spathulata](https://www.inaturalist.org/photos/712901585) by Martin Rady · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Actinia ebhayiensis](https://www.inaturalist.org/photos/654945401) by Vladislav Isaev · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Actinia nigropunctata](https://www.inaturalist.org/photos/581020023) by Ben Jobson · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Actinia tabella](https://www.inaturalist.org/photos/94948121) by Lucy Keith-Diagne · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Aphyocharax anisitsi](https://www.inaturalist.org/photos/63954585) by demianlescano · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Bacopa salzmannii](https://www.inaturalist.org/photos/523049642) by Nicolas Olejnik · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Parupeneus barberinoides](https://commons.wikimedia.org/wiki/File:Bicolor_goatfish_%28Parupeneus_barberinoides%29_%2835883319404%29.jpg) by Rickard Zerpe · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+- [Chromis atripectoralis](https://www.inaturalist.org/photos/607585394) by cello caruso-turiello · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Cirrhitichthys aureus](https://www.inaturalist.org/photos/683254480) by 呂一起(Lyu yi-chi) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Cyphastrea ocellina](https://www.inaturalist.org/photos/516018569) by Damien Wallace · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Desmopuntius hexazona](https://www.inaturalist.org/photos/250949112) by Zakqary Roy · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Ecsenius opsifrontalis](https://www.inaturalist.org/photos/348346484) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Elacatinus prochilos](https://www.inaturalist.org/photos/504325744) by Pauline Walsh Jacobson · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Haliotis asinina](https://www.inaturalist.org/photos/578761685) by Daniel Eisenhauer · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Haliotis ovina](https://www.inaturalist.org/photos/527007067) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Homophyllia australis](https://www.inaturalist.org/photos/608768202) by Susan Prior · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Isaurus tuberculatus](https://www.inaturalist.org/photos/739787252) by Damien Wallace · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Juncus repens](https://www.inaturalist.org/photos/645851552) by Amber M. King · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Lepisosteus platyrhincus](https://www.inaturalist.org/photos/606793553) by Angelica Burgos-Peraza · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Limulus polyphemus](https://www.inaturalist.org/photos/605081296) by Nick Tobler (Cowturtle) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Abalistes stellatus](https://commons.wikimedia.org/wiki/File:AbalistStellatusorangkucing_%281%29.jpg) by orangkucing · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Betta albimarginata](https://commons.wikimedia.org/wiki/File:Whiteseam_betta.jpg) by User:JayWalsh · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Chromis margaritifer](https://commons.wikimedia.org/wiki/File:ShikokuSD.jpg) by Izuzuki · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [Lobophyllia vitiensis](https://www.inaturalist.org/photos/627942782) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Manucomplanus varians](https://www.inaturalist.org/photos/237472342) by Andrew McKinlay · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Margarites pupillus](https://www.inaturalist.org/photos/604777681) by Guerric Haché · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Merulina ampliata](https://www.inaturalist.org/photos/616191833) by Debra Baker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Micromussa lordhowensis](https://www.inaturalist.org/photos/608769891) by Susan Prior · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Mycedium robokaki](https://www.inaturalist.org/photos/655353744) by Ben Costamagna · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Nerita polita](https://www.inaturalist.org/photos/611293752) by Thomas Irvine · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Ogilbyina novaehollandiae](https://www.inaturalist.org/photos/768906225) by Jan Ebr & Ivana Ebrová · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Paracheilinus octotaenia](https://www.inaturalist.org/photos/284160751) by Julien Renoult · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Pictocolumbella ocellata](https://www.inaturalist.org/photos/354354899) by Zoltán Stekkelpak · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Pomacentrus moluccensis](https://www.inaturalist.org/photos/610776447) by Luke Lythgoe · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Strombus pugilis](https://www.inaturalist.org/photos/605573486) by Ashwin Srinivasan · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Thalassoma lutescens](https://www.inaturalist.org/photos/608768889) by Susan Prior · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Enoplometopus daumi](https://commons.wikimedia.org/wiki/File:Enoplometopus.jpg) by User:Dawson · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [Littorella uniflora](https://commons.wikimedia.org/wiki/File:LittorellaUniflora.jpg) by Christian Fischer · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [Pseudanthias bicolor](https://commons.wikimedia.org/wiki/File:HutairoHG.jpg) by Izuzuki · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Ptereleotris grammica](https://commons.wikimedia.org/wiki/File:SujiKYHya.jpg) by Izuzuki · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Rhodactis indosinensis](https://commons.wikimedia.org/wiki/File:Mushroom_Coral_Morning.jpg) by RevolverOcelot · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- [Valenciennea sexguttata](https://commons.wikimedia.org/wiki/File:Valencienneasexguttata.jpg) by Citron · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 
 ## Acceptance
 

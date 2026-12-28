@@ -1,5 +1,6 @@
 import type { AquariumType } from '../domain/models';
 import type { Animal } from './catalog';
+import { candidates } from './registry-edition';
 
 // Snapshot keyed by the exact supplier listing. No cross-variety or genus fallback.
 type Listing = [species: string, reef: 'Yes' | 'No' | 'With Caution' | 'Juvenile: Yes; Adult: No' | null,
@@ -590,8 +591,13 @@ export function tankAdvisory(item: Animal, tank?: AquariumType, volumeGallons?: 
   const fresh = tank === 'freshwater' || tank === 'planted' || tank === 'pond';
   const warnings: string[] = [];
   const notes: string[] = [];
+  const uncertain = !!candidates[item.species] || item.species === 'Astraea tecta' || item.species === 'Linckia teres';
+  if (uncertain) warnings.push('Confirm the species before relying on the supplier guidance.');
   const mismatch = (marine && item.habitat === 'Freshwater') || (fresh && item.habitat === 'Marine');
-  if (mismatch) {
+  if (item.species === 'Gobioides broussonnetii') {
+    warnings.push('The violet goby occurs across salinities. Confirm its current water conditions before transfer.');
+  }
+  if (mismatch && item.species !== 'Gobioides broussonnetii') {
     warnings.push(item.habitat + ' profile in a ' + (marine ? 'marine' : 'freshwater') + ' aquarium. Verify the habitat.');
   } else {
     if (!marine && !fresh) notes.push('Check water type. This aquarium category does not specify salinity.');
@@ -600,7 +606,9 @@ export function tankAdvisory(item: Animal, tank?: AquariumType, volumeGallons?: 
         case 'No': warnings.push('The supplier lists this animal as unsuitable for reefs.'); break;
         case 'With Caution': warnings.push('The supplier advises caution in reefs. Check the corals and invertebrates at risk.'); break;
         case 'Juvenile: Yes; Adult: No': warnings.push('The supplier lists juveniles as reef compatible and adults as unsuitable.'); break;
-        case 'Yes': notes.push('The supplier lists this animal as reef compatible.'); break;
+        case 'Yes':
+          if (!uncertain) notes.push('The supplier lists this animal as reef compatible.');
+          break;
         default: notes.push('Reef suitability is unverified for this profile.');
       }
     }

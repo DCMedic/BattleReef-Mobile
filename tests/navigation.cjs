@@ -212,6 +212,47 @@ const { chromium } = require('playwright');
     await p.getByText('GBIF identity ↗',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
     await show('chart-library-identity');
     await click('Hide profile');
+    await fish.fill('Phenacogrammus interruptus');
+    await click('View profile');
+    await wait('Supplier care example');
+    await wait('Aquatic Arts listing ↗');
+    await wait('Seriously Fish profile ↗');
+    for (const [width,height] of [[320,700],[390,844],[768,1024],[844,390],[1024,768],[1440,900]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText('Supplier care example',{exact:true}).evaluate(el => el.scrollIntoView({block:'start'}));
+      await show('chart-library-supplier-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.setViewportSize({width:320,height:700});
+    const supplierHeader = p.getByText('Supplier care example',{exact:true});
+    await supplierHeader.evaluate(el => {
+      for (const node of el.parentElement.querySelectorAll('[dir="auto"]')) {
+        if (!node.children.length) node.style.fontSize = (parseFloat(getComputedStyle(node).fontSize) * 2) + 'px';
+      }
+      el.scrollIntoView({block:'start'});
+    });
+    await show('chart-library-supplier-enlarged');
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await click('Hide profile');
+    await p.setViewportSize({width:390,height:844});
+    await fish.fill('Heterocentrotus mamillatus');
+    await wait('Pencil Urchin, Red Slate');
+    await click('View profile');
+    await wait('SeaLifeBase synonym ↗');
+    await p.getByText('SeaLifeBase synonym ↗',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-synonym');
+    await click('Hide profile');
+    await fish.fill('Panda Goby');
+    await click('View profile');
+    await p.getByText(/Confirm the species before relying/).first().waitFor();
+    await show('chart-library-uncertain');
+    await click('Hide profile');
+    await fish.fill('Acanthastrea pachysepta');
+    await click('View profile');
+    await wait('Species photo by Debra Baker · iNaturalist');
+    await p.getByText('Species photo by Debra Baker · iNaturalist',{exact:true}).evaluate(el => el.scrollIntoView({block:'center'}));
+    await show('chart-library-naturalist');
+    await click('Hide profile');
     await fish.fill('Ctenoides scaber');
     await wait('Flame Scallop');
     await click('View profile');

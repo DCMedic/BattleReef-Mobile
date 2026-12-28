@@ -13,6 +13,8 @@ Record tester, date, commit, build ID, device model, OS, orientation, appearance
 | Open Marbled headstander, Acropora anthocercis and Red Thorny Sea Star | Distinguish wild diet and environmental data, group guidance and registry evidence. Verify each source link online. | Pending | Pending |
 | Rotate, resize on iPad and enlarge text to accessibility maximum | Warning, credits, source links and Use this profile remain reachable with keyboard open. Check both appearances. | Pending | Pending |
 | Use VoiceOver and hardware keyboard | Read warning before photo and profile. Verify focus, units, navigation, dismissal and editing. | Pending | Pending |
+| Compare Panda Goby and the Red Slate Pencil Urchin on a reef | Unconfirmed goby identity blocks a positive reef statement. Both urchin spellings open the same entry and retain the reef warning. | Pending | Pending |
+| Open Congo tetra and Acanthastrea pachysepta offline | Supplier example and image credit are available. On reconnect verify the linked listing, source photograph and license. | Pending | Pending |
 | Save only by explicit action, relaunch and restore a private test backup | Correct aquarium, names, quantity, notes and media survive. Check denial and retry. No equipment command occurs. | Pending | Pending |
 
 Release owner must hold distribution for data loss, cross-tank leakage, missing warnings, inaccessible actions, broken restore or unexpected control. Reproduce, assign, correct and repeat failed rows on the exact replacement candidate. Existing native, TV, privacy and signing checks still apply.

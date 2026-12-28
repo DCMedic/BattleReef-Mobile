@@ -272,10 +272,6 @@ export const candidates: Partial<Record<string, [string, number]>> = {
     "Fimbriaphyllia paraancora",
     1048076
   ],
-  "Heterocentrotus mammilatus": [
-    "Heterocentrotus mamillatus",
-    568045
-  ],
   "Ophiolepsis superba": [
     "Ophiolepis superba",
     213464

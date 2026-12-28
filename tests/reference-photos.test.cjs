@@ -10,11 +10,11 @@ test('all bundled reference photos exist, have unique content, supported license
   const source = fs.readFileSync(path.join(root, 'src/data/reference-photos.ts'), 'utf8');
   const doc = fs.readFileSync(path.join(root, 'docs/reference-library.md'), 'utf8');
   const records = [...source.matchAll(/^  '([^']+)': \{\n\s+image: require\('\.\.\/\.\.\/([^']+)'\), ratio: (\d+)\/(\d+),\n\s+title: (.+), author: (.+),\n\s+license: '([^']+)', terms: '([^']+)',/gm)];
-  assert.equal(records.length, 1157);
+  assert.equal(records.length, 1204);
   const taxa = new Set(catalog.filter(p => p.category === 'livestock').map(p => p.species));
   const illustrated = new Set(records.map(row => row[1]));
-  assert.equal(illustrated.size, 934);
-  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,978);
+  assert.equal(illustrated.size, 981);
+  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,1029);
   const hashes = new Set(), files = new Set();
   for (const [, taxon, file, width, height, title, author, license, terms] of records) {
     assert.ok(taxa.has(taxon), taxon);
@@ -28,6 +28,11 @@ test('all bundled reference photos exist, have unique content, supported license
     assert.equal(bytes.subarray(0, 2).toString('hex'), 'ffd8', file);
     const digest = crypto.createHash('sha256').update(bytes).digest('hex');
     assert.ok(!hashes.has(digest), file); hashes.add(digest);
+    if (title.startsWith('"https:')) {
+      const url = JSON.parse(title);
+      assert.match(url,/^https:\/\/www\.inaturalist\.org\/photos\/\d+$/);
+      assert.ok(doc.includes('[' + taxon + '](' + url + ')'));
+    }
     assert.ok(doc.includes(`[${taxon}]`), `No documentation credit: ${taxon}`);
   }
 });

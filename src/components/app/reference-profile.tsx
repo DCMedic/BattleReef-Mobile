@@ -3,6 +3,7 @@ import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-
 
 import { Brand } from '@/constants/theme';
 import { tankAdvisory } from '@/data/compatibility';
+import { speciesEvidence } from '@/data/species-evidence';
 import { careContext } from '@/data/care-context';
 import type { AquariumType } from '@/domain/models';
 import { reviewed, type Profile } from '@/data/catalog';
@@ -24,11 +25,13 @@ export function ReferenceProfile(props: Props) {
 
 function ProfileDetails({ item, tank, volumeGallons }: Props) {
   const advisory = item.category === 'livestock' ? tankAdvisory(item, tank, volumeGallons) : null;
+  const evidence = item.category === 'livestock' ? speciesEvidence(item) : undefined;
   const context = item.category === 'livestock' ? careContext(item) : null;
   const [view, setView] = useState(0);
   const care = item.category === 'livestock' ? item.care : undefined;
   const views = item.category === 'livestock' ? viewsFor(item.species) : [];
   const photo = views[view];
+  const naturalist = photo?.title.startsWith('https://www.inaturalist.org/photos/');
   const equipmentLabel = item.source.startsWith('https://www.bulkreefsupply.com/')
     ? 'Retailer specifications' : 'Manufacturer specifications';
   const domain = item.source.split('/')[2].replace(/^www\./, '');
@@ -47,7 +50,7 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
         <Image source={photo.image} accessible accessibilityLabel={(item.category === 'livestock' ? item.species : item.name) + ' reference photograph'}
         resizeMode="contain" style={{ width: '100%', height: '100%', borderRadius: 12 }} />
       </View>
-      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · Wikimedia Commons</Text>
+      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · {naturalist ? 'iNaturalist' : 'Wikimedia Commons'}</Text>
     </>}
     <Text accessibilityRole="header" style={styles.heading}>
       {item.category === 'equipment' ? equipmentLabel : care?.scope ?? 'Identification'}
@@ -60,8 +63,14 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
       <Text style={styles.body}>{item.habitat} · {item.kind}</Text>
       <Text style={styles.body}>{care?.text ?? 'Care guidance is not yet available for this entry.'}</Text>
     </>}
+    {evidence?.note && <Text style={styles.body}>{evidence.note}</Text>}
+    {evidence?.example && <>
+      <Text accessibilityRole="header" style={styles.heading}>Supplier care example</Text>
+      <Text style={styles.body}>{evidence.example}</Text>
+      <Text style={styles.small}>From {evidence.supplier}. Check the exact variety and conditions before changing your tank.</Text>
+    </>}
     {context && <>
-      <Text accessibilityRole="header" style={styles.heading}>{context.scope}</Text>
+      <Text accessibilityRole="header" style={styles.heading}>{context.scope === 'Water quality only' && evidence?.example ? 'Water quality' : context.scope}</Text>
       <Text style={styles.body}>{context.text}</Text>
       {context.diet && <Text style={styles.body}>Wild diet examples · {context.diet}. Confirm a captive diet separately.</Text>}
       {context.environment && <Text style={styles.small}>FishBase environment · {context.environment}{'\n'}Reported observations only. Do not use as tank settings.</Text>}
@@ -69,13 +78,17 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
     <Text style={styles.small}>Sources · {reviewed} · Links require internet</Text>
     <View style={styles.links}>
       <Source url={item.source} label={domain} />
+      {evidence?.listingUrl && <Source url={evidence.listingUrl} label={evidence.supplier + ' listing'} />}
+      {evidence?.guideUrl && <Source url={evidence.guideUrl} label={evidence.guide + ' profile'} />}
+      {item.category === 'livestock' && item.species === 'Heterocentrotus mammilatus' &&
+        <Source url="https://sealifebase.org/Nomenclature/SynonymsList.php?genusname=Heterocentrotus&id=50330&lang=spanish&speciesname=mamillatus&syncode=198769" label="SeaLifeBase synonym" />}
       {context && <Source url={context.url} label={context.scope + ' guide'} />}
       {item.category === 'livestock' && item.species === 'Echinaster echinophorus' &&
         <Source url="https://www.gbif.org/species/2273630" label="GBIF identity" />}
       {care && care.url !== item.source && <Source url={care.url} label="Care / safety source" />}
       {item.category === 'equipment' && item.manufacturerSource && <Source url={item.manufacturerSource} label="Manufacturer source" />}
       {photo && <>
-        <Source url={'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
+        <Source url={naturalist ? photo.title : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(photo.title)} label="Photo source" />
         <Source url={photo.terms} label={photo.license} />
       </>}
     </View>

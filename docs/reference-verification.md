@@ -1,5 +1,13 @@
 # Reference Library verification register
 
+## Edition 8 · Milestone D · 28 December 2026
+
+[SeaLifeBase](https://sealifebase.org/Nomenclature/SynonymsList.php?genusname=Heterocentrotus&id=50330&lang=spanish&speciesname=mamillatus&syncode=198769) explicitly lists Heterocentrotus mammilatus as a synonym of [Heterocentrotus mamillatus](https://www.marinespecies.org/aphia.php?p=taxdetails&id=568045). Both spellings find the same original supplier entry. Of the initial 12 disputed labels, this synonym and the previously accepted sea star name have direct support. The ten other names in the previous review remain open. Eight have candidate names, one a doubtful target and one no established match. Do not promote a fuzzy result or an alternative combination without a direct source.
+
+[Species evidence](../src/data/species-evidence.ts) adds 67 Aquatic Arts and 28 LiveAquaria listing examples. Values are limited to a single listing per species. Commercial varieties can vary. No ranges are merged, applied to controls, or used as aquarium targets. The 245 Seriously Fish and 74 Reef App links are external reading references only. They contribute no copied care data or images. Three Animal Diversity Web profiles add wild feeding context. Two Tropical Fish Hobbyist articles support species notes. Across these sources, 332 identification profiles have additional evidence. Of the 142 original water-quality-only profiles, 29 gained supplier examples and 113 remain without specific offline recommendations.
+
+iNaturalist photos were located using GBIF occurrence metadata and checked against the respective research-grade observation, current taxon name, photo ID and commercial-use-compatible license. The displayed photographer is the recorded creator. The other new files use Wikimedia Commons metadata. All are bundled unedited with individual author, source and terms. No equipment image rights are implied.
+
 ## Edition 7 · 28 December 2026 · Milestone C
 
 The [care lookup](../src/data/care-context.ts) supplements the 403 FishBase and 263 WoRMS identification records. It uses 42 group guides and two system guides. Group notes apply to 524 entries. The other 142 receive water quality information only. Neither category establishes species-level husbandry. Check exact diet, salinity, temperature, adult size, social requirements and acquisition suitability before stocking. Environment ranges on 351 fish and diet examples on 106 come from the linked FishBase summaries. The values are reported observations, never tank targets or feeding schedules. These counts overlap.

@@ -4681,6 +4681,241 @@ export const photos: Partial<Record<string, Credit>> = {
     title: "Utricularia_graminifolia_by_KENPEI_01.jpg", author: "KENPEI",
     license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
   },
+  'Chlamydogobius eremius': {
+    image: require('../../assets/reference/chlamydogobius-eremius-d.jpg'), ratio: 500/358,
+    title: "Male_desert_goby_(Chlamydogobius_eremius)_courting_a_female_1471-2148-11-233-1.jpeg", author: "Lehtonen T, Svensson P, Wong B",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Danio albolineatus': {
+    image: require('../../assets/reference/danio-albolineatus-d.jpg'), ratio: 500/281,
+    title: "Danio_albolineatus_254555018.jpg", author: "Павлик Лисицын",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0',
+  },
+  'Datnioides campbelli': {
+    image: require('../../assets/reference/datnioides-campbelli-d.jpg'), ratio: 500/350,
+    title: "New_Guinea_Tigerfish_(Datnioides_campbelli)_-_GRB.JPG", author: "George Berninger Jr.",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Hydrocotyle leucocephala': {
+    image: require('../../assets/reference/hydrocotyle-leucocephala-d.jpg'), ratio: 500/332,
+    title: "Hydrocotyle_leucocephala_B.jpg", author: "Wouter Hagens",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Acanthastrea pachysepta': {
+    image: require('../../assets/reference/acanthastrea-pachysepta-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/558361358", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Acropora spathulata': {
+    image: require('../../assets/reference/acropora-spathulata-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/712901585", author: "Martin Rady",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Actinia ebhayiensis': {
+    image: require('../../assets/reference/actinia-ebhayiensis-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/654945401", author: "Vladislav Isaev",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Actinia nigropunctata': {
+    image: require('../../assets/reference/actinia-nigropunctata-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/581020023", author: "Ben Jobson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Actinia tabella': {
+    image: require('../../assets/reference/actinia-tabella-d.jpg'), ratio: 500/383,
+    title: "https://www.inaturalist.org/photos/94948121", author: "Lucy Keith-Diagne",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Aphyocharax anisitsi': {
+    image: require('../../assets/reference/aphyocharax-anisitsi-d.jpg'), ratio: 500/281,
+    title: "https://www.inaturalist.org/photos/63954585", author: "demianlescano",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Bacopa salzmannii': {
+    image: require('../../assets/reference/bacopa-salzmannii-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/523049642", author: "Nicolas Olejnik",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Parupeneus barberinoides': {
+    image: require('../../assets/reference/parupeneus-barberinoides-d.jpg'), ratio: 500/375,
+    title: "Bicolor_goatfish_(Parupeneus_barberinoides)_(35883319404).jpg", author: "Rickard Zerpe",
+    license: 'CC BY 2.0', terms: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  'Chromis atripectoralis': {
+    image: require('../../assets/reference/chromis-atripectoralis-d.jpg'), ratio: 500/333,
+    title: "https://www.inaturalist.org/photos/607585394", author: "cello caruso-turiello",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Cirrhitichthys aureus': {
+    image: require('../../assets/reference/cirrhitichthys-aureus-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/683254480", author: "呂一起(Lyu yi-chi)",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Cyphastrea ocellina': {
+    image: require('../../assets/reference/cyphastrea-ocellina-d.jpg'), ratio: 500/376,
+    title: "https://www.inaturalist.org/photos/516018569", author: "Damien Wallace",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Desmopuntius hexazona': {
+    image: require('../../assets/reference/desmopuntius-hexazona-d.jpg'), ratio: 500/380,
+    title: "https://www.inaturalist.org/photos/250949112", author: "Zakqary Roy",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Ecsenius opsifrontalis': {
+    image: require('../../assets/reference/ecsenius-opsifrontalis-d.jpg'), ratio: 500/416,
+    title: "https://www.inaturalist.org/photos/348346484", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Elacatinus prochilos': {
+    image: require('../../assets/reference/elacatinus-prochilos-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/504325744", author: "Pauline Walsh Jacobson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Haliotis asinina': {
+    image: require('../../assets/reference/haliotis-asinina-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/578761685", author: "Daniel Eisenhauer",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Haliotis ovina': {
+    image: require('../../assets/reference/haliotis-ovina-d.jpg'), ratio: 500/429,
+    title: "https://www.inaturalist.org/photos/527007067", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Homophyllia australis': {
+    image: require('../../assets/reference/homophyllia-australis-d.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/608768202", author: "Susan Prior",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Isaurus tuberculatus': {
+    image: require('../../assets/reference/isaurus-tuberculatus-d.jpg'), ratio: 500/376,
+    title: "https://www.inaturalist.org/photos/739787252", author: "Damien Wallace",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Juncus repens': {
+    image: require('../../assets/reference/juncus-repens-d.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/645851552", author: "Amber M. King",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Lepisosteus platyrhincus': {
+    image: require('../../assets/reference/lepisosteus-platyrhincus-d.jpg'), ratio: 500/231,
+    title: "https://www.inaturalist.org/photos/606793553", author: "Angelica Burgos-Peraza",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Limulus polyphemus': {
+    image: require('../../assets/reference/limulus-polyphemus-d.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/605081296", author: "Nick Tobler (Cowturtle)",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Abalistes stellatus': {
+    image: require('../../assets/reference/abalistes-stellatus-d.jpg'), ratio: 500/332,
+    title: "AbalistStellatusorangkucing_(1).jpg", author: "orangkucing",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Betta albimarginata': {
+    image: require('../../assets/reference/betta-albimarginata-d.jpg'), ratio: 500/517,
+    title: "Whiteseam_betta.jpg", author: "User:JayWalsh",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Chromis margaritifer': {
+    image: require('../../assets/reference/chromis-margaritifer-d.jpg'), ratio: 500/375,
+    title: "ShikokuSD.jpg", author: "Izuzuki",
+    license: 'CC BY 3.0', terms: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  'Lobophyllia vitiensis': {
+    image: require('../../assets/reference/lobophyllia-vitiensis-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/627942782", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Manucomplanus varians': {
+    image: require('../../assets/reference/manucomplanus-varians-d.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/237472342", author: "Andrew McKinlay",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Margarites pupillus': {
+    image: require('../../assets/reference/margarites-pupillus-d.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/604777681", author: "Guerric Haché",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Merulina ampliata': {
+    image: require('../../assets/reference/merulina-ampliata-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/616191833", author: "Debra Baker",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Micromussa lordhowensis': {
+    image: require('../../assets/reference/micromussa-lordhowensis-d.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/608769891", author: "Susan Prior",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Mycedium robokaki': {
+    image: require('../../assets/reference/mycedium-robokaki-d.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/655353744", author: "Ben Costamagna",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Nerita polita': {
+    image: require('../../assets/reference/nerita-polita-d.jpg'), ratio: 500/357,
+    title: "https://www.inaturalist.org/photos/611293752", author: "Thomas Irvine",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Ogilbyina novaehollandiae': {
+    image: require('../../assets/reference/ogilbyina-novaehollandiae-d.jpg'), ratio: 296/500,
+    title: "https://www.inaturalist.org/photos/768906225", author: "Jan Ebr & Ivana Ebrová",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Paracheilinus octotaenia': {
+    image: require('../../assets/reference/paracheilinus-octotaenia-d.jpg'), ratio: 500/334,
+    title: "https://www.inaturalist.org/photos/284160751", author: "Julien Renoult",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Pictocolumbella ocellata': {
+    image: require('../../assets/reference/pictocolumbella-ocellata-d.jpg'), ratio: 500/376,
+    title: "https://www.inaturalist.org/photos/354354899", author: "Zoltán Stekkelpak",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Pomacentrus moluccensis': {
+    image: require('../../assets/reference/pomacentrus-moluccensis-d.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/610776447", author: "Luke Lythgoe",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Strombus pugilis': {
+    image: require('../../assets/reference/strombus-pugilis-d.jpg'), ratio: 500/460,
+    title: "https://www.inaturalist.org/photos/605573486", author: "Ashwin Srinivasan",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Thalassoma lutescens': {
+    image: require('../../assets/reference/thalassoma-lutescens-d.jpg'), ratio: 500/500,
+    title: "https://www.inaturalist.org/photos/608768889", author: "Susan Prior",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Enoplometopus daumi': {
+    image: require('../../assets/reference/enoplometopus-daumi-d.jpg'), ratio: 500/387,
+    title: "Enoplometopus.jpg", author: "User:Dawson",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  'Littorella uniflora': {
+    image: require('../../assets/reference/littorella-uniflora-d.jpg'), ratio: 500/333,
+    title: "LittorellaUniflora.jpg", author: "Christian Fischer",
+    license: 'CC BY-SA 4.0', terms: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  'Pseudanthias bicolor': {
+    image: require('../../assets/reference/pseudanthias-bicolor-d.jpg'), ratio: 500/375,
+    title: "HutairoHG.jpg", author: "Izuzuki",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Ptereleotris grammica': {
+    image: require('../../assets/reference/ptereleotris-grammica-d.jpg'), ratio: 500/375,
+    title: "SujiKYHya.jpg", author: "Izuzuki",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Rhodactis indosinensis': {
+    image: require('../../assets/reference/rhodactis-indosinensis-d.jpg'), ratio: 500/375,
+    title: "Mushroom_Coral_Morning.jpg", author: "RevolverOcelot",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  'Valenciennea sexguttata': {
+    image: require('../../assets/reference/valenciennea-sexguttata-d.jpg'), ratio: 500/294,
+    title: "Valencienneasexguttata.jpg", author: "Citron",
+    license: 'CC BY-SA 3.0', terms: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
 };
 
 const additionalViews: Partial<Record<string, Credit>>[] = [
