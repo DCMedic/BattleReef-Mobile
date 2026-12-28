@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { FormScreen } from '@/components/app/form-screen';
@@ -17,6 +17,11 @@ export default function NewTaskScreen() {
   const [recurrence, setRecurrence] = useState<TaskRecurrence>('none');
   const [error, setError] = useState('');
 
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setClock(Date.now()), 15000);
+    return () => clearInterval(timer);
+  }, []);
   const [time, setTime] = useState('12:00');
   const [sound, setSound] = useState(false);
   const timeValid = /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
@@ -26,7 +31,8 @@ export default function NewTaskScreen() {
     parsedDue.getMonth() + 1 === Number(dueDate.trim().slice(5, 7)) &&
     parsedDue.getDate() === Number(dueDate.trim().slice(-2))
   );
-  const valid = Boolean(selectedAquarium) && title.trim().length >= 2 && dueValid && (!parsedDue || timeValid) && (recurrence === 'none' || Boolean(parsedDue));
+  const localTimeExists = !parsedDue || !dueValid || (parsedDue.getHours() === Number(time.slice(0,2)) && parsedDue.getMinutes() === Number(time.slice(-2)));
+  const valid = localTimeExists && Boolean(selectedAquarium) && title.trim().length >= 2 && dueValid && (!parsedDue || timeValid) && (recurrence === 'none' || Boolean(parsedDue));
 
   async function save() {
     if (!valid || saving) return;
@@ -68,7 +74,8 @@ export default function NewTaskScreen() {
           <Field label="Reminder time" hint="Local time, 24-hour format (HH:MM)" value={time}
             maxLength={5} onChangeText={setTime} keyboardType="numbers-and-punctuation" />
           {!timeValid ? <Text accessibilityRole="alert" style={styles.error}>Enter a time from 00:00 to 23:59.</Text> :
-            parsedDue.getTime() <= Date.now() ? <Text style={styles.hint}>This time has passed. No reminder will fire.</Text> : null}
+            !localTimeExists ? <Text accessibilityRole="alert" style={styles.error}>This time does not exist on that date. Choose another time.</Text> :
+            parsedDue.getTime() <= clock ? <Text style={styles.hint}>This time has passed. No reminder will fire.</Text> : null}
           <Pressable accessibilityRole="switch" accessibilityState={{ checked: sound }}
             style={[styles.chip, { minHeight: 48, justifyContent: 'center' }, sound && styles.active]}
             onPress={() => setSound(!sound)}>

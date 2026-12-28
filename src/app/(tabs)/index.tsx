@@ -22,6 +22,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const { aquariums, dataError, husbandryEvents, loading, readings, selectedAquarium, selectAquarium, targetOverrides, tasks } = useAppData();
 
+  const [expanded, setExpanded] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [switchError, setSwitchError] = useState('');
   async function switchTank(id: string) {
@@ -29,6 +30,7 @@ export default function HomeScreen() {
     setSwitchError('');
     try {
       await selectAquarium(id);
+      setExpanded(false);
     } catch {
       setSwitchError('Could not switch aquariums. Please try again.');
     } finally {
@@ -73,16 +75,21 @@ export default function HomeScreen() {
         <>
           <View style={[styles.aquariumRow, stack && { flexDirection: 'column', alignItems: 'stretch' }]}>
             <View style={[styles.selectorWrap, stack && { flex: 0 }]}>
-              <Text style={styles.sectionLabel}>ACTIVE AQUARIUM</Text>
+              {aquariums.length > 2 ? (
+                <Pressable accessibilityRole="button" accessibilityState={{ expanded }}
+                  style={styles.chip} onPress={() => setExpanded(!expanded)}>
+                  <Text style={styles.chipText}>{expanded ? 'Close list' : 'Switch aquarium'} · {aquariums.length}</Text>
+                </Pressable>
+              ) : <Text style={styles.sectionLabel}>ACTIVE AQUARIUM</Text>}
               <View style={[styles.chips, stack && { flexDirection: 'column' }]}>
-                {aquariums.map((aquarium) => {
+                {(expanded || aquariums.length <= 2) && aquariums.map((aquarium) => {
                   const active = aquarium.id === selectedAquarium.id;
                   return (
                     <Pressable
                       key={aquarium.id}
                       accessibilityRole="button" accessibilityState={{ selected: active, disabled: switching }}
                       disabled={switching} onPress={() => void switchTank(aquarium.id)}
-                      style={[styles.chip, active && styles.chipActive]}>
+                      style={[styles.chip, stack && { width: '100%' }, active && styles.chipActive]}>
                       <Text style={[styles.chipText, active && styles.chipTextActive]}>{aquarium.name}</Text>
                     </Pressable>
                   );

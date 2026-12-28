@@ -57,6 +57,22 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:browser
 
+      - name: Retain synthetic browser checks for layout review
+        uses: actions/upload-artifact@v4
+        with:
+          name: build3-layout
+          retention-days: 1
+          path: |
+            /tmp/chart*.png
+            /tmp/created.png
+            /tmp/readingForm.png
+            /tmp/taskform.png
+            /tmp/tasks.png
+            /tmp/more.png
+            /tmp/timeline.png
+            /tmp/home*.png
+            /tmp/tablet.png
+
       - name: Validate TV prebuild and dashboard
         env:
           EXPO_TV: '1'

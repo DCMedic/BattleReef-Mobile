@@ -25,7 +25,7 @@ export default function InventoryScreen() {
             <PrimaryButton icon="hardware-chip-outline" label="Add equipment" onPress={() => router.push('/equipment/new')} />
           </View>
 
-          <View style={[styles.sectionHeader, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}><Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>Livestock</Text><Text style={styles.count}>{livestock.length} {livestock.length === 1 ? 'record' : 'records'} · {livestock.reduce((sum, item) => sum + item.quantity, 0)} total</Text></View>
+          <View style={[styles.sectionHeader, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}><Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>Livestock</Text><Text style={styles.count}>{livestock.length} {livestock.length === 1 ? 'record' : 'records'} · {livestock.filter(item => item.status === 'active').reduce((sum, item) => sum + item.quantity, 0)} active</Text></View>
           {livestock.length === 0 ? <EmptyState body="Track fish, coral, invertebrates, plants, and other inhabitants." icon="fish-outline" title="No livestock yet" /> :
             livestock.map((item) => (
               <Pressable accessibilityRole="button" key={item.id} onPress={() => router.push({ pathname: '/livestock/[id]', params: { id: item.id } })} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
