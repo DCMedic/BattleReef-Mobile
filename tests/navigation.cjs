@@ -156,6 +156,9 @@ const { chromium } = require('playwright');
     await click('More');
     await click('Delete aquarium');
     await wait('Create your first aquarium');
+    // Start a fresh tab stack after deletion so hidden screen titles cannot match the navigation tabs.
+    await p.reload({waitUntil:'networkidle'});
+    await wait('Create your first aquarium');
     const series = structuredClone(backup);
     series.data.readings = [77.1, 77.8, 78.4, 77.5, 79.4, 80.4, 79.1, 78.2].map((value,i) => ({
       ...backup.data.readings[0],value,id:'reading_'+i,recordedAt:new Date(Date.now()-(7-i)*86400000).toISOString(),
