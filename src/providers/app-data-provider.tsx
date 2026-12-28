@@ -107,7 +107,7 @@ type AppDataValue = {
   toggleTask: (task: MaintenanceTask) => Promise<void>;
   saveTargetOverride: (parameter: ParameterKey, min: number, max: number) => Promise<void>;
   resetTargetOverride: (parameter: ParameterKey) => Promise<void>;
-  restoreBackupArchive: (backup: BattleReefBackup) => Promise<void>;
+  restoreBackupArchive: (backup: BattleReefBackup, name: string) => Promise<void>;
   getSelectedAquariumExportData: () => Promise<AquariumExportData>;
 };
 
@@ -522,8 +522,8 @@ export function AppDataProvider({ children }: PropsWithChildren) {
   }, [aquariums, db, selectedAquariumId]);
 
   const restoreBackupArchive = useCallback(
-    async (backup: BattleReefBackup) => {
-      const restoredAquariumId = await restoreBackup(db, backup);
+    async (backup: BattleReefBackup, name: string) => {
+      const restoredAquariumId = await restoreBackup(db, backup, undefined, name);
       const restoredTasks = await listTasks(db, restoredAquariumId);
 
       for (const task of restoredTasks) {

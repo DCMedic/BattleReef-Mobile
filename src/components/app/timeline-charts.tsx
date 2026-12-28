@@ -105,14 +105,14 @@ export function TimelineCharts({ aquarium, insights }: { aquarium: Aquarium; ins
       !result.points.length ? <Text style={s.text}>No {name} data in this period. Try All or choose another parameter.</Text> :
       <>
         {!insights && result.points.length>1 && <Choices label="Chart" options={['Line','Bar']} value={kind} select={setKind} />}
-        <Series key={query} name={name} unit={metric === 'stability' ? 'points' : parameterCatalog[metric].unit}
+        <Series decimals={metric === 'stability' ? 0 : parameterCatalog[metric].decimals} key={query} name={name} unit={metric === 'stability' ? 'points' : parameterCatalog[metric].unit}
           points={result.points} events={result.events} target={target} kind={kind} insights={insights} />
       </>}
   </>;
 }
 
-function Series({ name, unit, points, events, target, kind, insights }: {
-  name: string; unit: string; points: Sample[]; events: Marker[]; target: TargetRange | null; kind: string; insights: boolean;
+function Series({ decimals, name, unit, points, events, target, kind, insights }: {
+  decimals: number; name: string; unit: string; points: Sample[]; events: Marker[]; target: TargetRange | null; kind: string; insights: boolean;
 }) {
   const [cursor, setCursor] = useState(points.length - 1);
   const [width, setWidth] = useState(0);
@@ -124,8 +124,11 @@ function Series({ name, unit, points, events, target, kind, insights }: {
   const min = points.reduce((v,p) => Math.min(v,p.value), first.value);
   const max = points.reduce((v,p) => Math.max(v,p.value), first.value);
   const average = points.reduce((v,p) => v + p.value, 0) / points.length;
-  const low = Math.min(min, target?.min ?? min, kind === 'Bar' ? 0 : min);
-  const high = Math.max(max, target?.max ?? max);
+  const [scale, setScale] = useState('From zero');
+  const focused = kind === 'Bar' && scale === 'Focused';
+  const low = Math.min(min, target?.min ?? min, kind === 'Bar' && !focused ? 0 : min);
+  const upper = Math.max(max, target?.max ?? max);
+  const high = kind === 'Bar' && upper === low ? low + 1 : upper;
   const left = Math.min(first.at, events[0]?.at ?? first.at);
   const right = Math.max(last.at, events[events.length-1]?.at ?? last.at);
   const span = Math.max(1,right-left);
@@ -133,7 +136,7 @@ function Series({ name, unit, points, events, target, kind, insights }: {
   const y = (v: number) => high === low ? 95 : 178 - 164*(v-low)/(high-low);
   const indexes = envelope(points, left, span);
   const status = (v: number) => !target ? '' : v < target.min ? 'Below target' : v > target.max ? 'Above target' : 'In range';
-  const summary = points.length === 1 ? '1 sample · ' + first.value + ' ' + unit : points.length + ' samples · Low ' + min + ' · Mean ' + Number(average.toFixed(3)) + ' · High ' + max + ' ' + unit;
+  const summary = points.length === 1 ? '1 sample · ' + first.value + ' ' + unit : points.length + ' samples · Low ' + min + ' · Mean ' + average.toFixed(decimals) + ' · High ' + max + ' ' + unit;
   return <View style={s.card}>
     <Text accessibilityRole="header" style={s.title}>{name}</Text>
     {points.length>1&&<Text style={s.text}>{summary}</Text>}
@@ -148,6 +151,10 @@ function Series({ name, unit, points, events, target, kind, insights }: {
         'First to latest change ' + Number((last.value-first.value).toFixed(4)) + ' ' + unit}</Text>
       {target && <Text style={s.text}>{points.filter(p => status(p.value) === 'In range').length} of {points.length} within current target</Text>}
     </> : <>
+      {kind === 'Bar' && <>
+        <Choices label="Bar scale" options={['From zero', 'Focused']} value={scale} select={setScale} />
+        <Text style={s.text}>{focused ? 'Focused scale' : 'Full scale'} · {low}–{high} {unit}</Text>
+      </>}
       <Pressable accessible={false} onLayout={e => setWidth(e.nativeEvent.layout.width)}
         onPress={e => {
           const tap = e.nativeEvent.locationX, height = e.nativeEvent.locationY;

@@ -5,10 +5,10 @@ import { useState } from 'react';
 import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/app/screen';
-import { Card, PrimaryButton } from '@/components/app/ui';
+import { Card, Field, PrimaryButton } from '@/components/app/ui';
 import { Brand } from '@/constants/theme';
 import { useAppData } from '@/providers/app-data-provider';
-import { parseAndValidateBackup, previewBackup, type RestorePreview } from '@/services/data-restore';
+import { parseAndValidateBackup, previewBackup, restoreNameError, type RestorePreview } from '@/services/data-restore';
 import type { BattleReefBackup } from '@/services/data-export';
 
 async function readPickedFile(uri: string) {
@@ -23,9 +23,11 @@ async function readPickedFile(uri: string) {
 
 export default function RestoreBackupScreen() {
   const router = useRouter();
-  const { restoreBackupArchive, repairMedia, selectedAquarium } = useAppData();
+  const { aquariums, restoreBackupArchive, repairMedia, selectedAquarium } = useAppData();
   const [backup, setBackup] = useState<BattleReefBackup | null>(null);
   const [preview, setPreview] = useState<RestorePreview | null>(null);
+  const [newName, setNewName] = useState('');
+  const nameError = restoreNameError(newName, aquariums);
   const [filename, setFilename] = useState('');
   const [restoring, setRestoring] = useState(false);
   const [choosing, setChoosing] = useState(false);
@@ -50,6 +52,8 @@ export default function RestoreBackupScreen() {
       const parsed = parseAndValidateBackup(raw);
       report('');
       setBackup(parsed);
+      setNewName(parsed.data.aquarium.name);
+      report('');
       setPreview(previewBackup(parsed));
       setFilename(asset.name);
     } catch (caught) {
@@ -76,13 +80,13 @@ export default function RestoreBackupScreen() {
   }
 
   async function restore() {
-    if (!backup || !preview || restoring) return;
+    if (!backup || !preview || restoring || nameError) return;
 
-    const message = `Import "${preview.aquariumName}" as a new aquarium? Existing aquariums will be preserved.`;
+    const message = `Create "${newName.trim()}" from the "${preview.aquariumName}" backup? Existing aquariums will be preserved.`;
     const apply = async () => {
       setRestoring(true);
       try {
-        await restoreBackupArchive(backup);
+        await restoreBackupArchive(backup, newName.trim());
         router.replace('/');
       } catch (caught) {
         const detail = caught instanceof Error ? caught.message : 'Could not finish the restore.';
@@ -161,7 +165,11 @@ export default function RestoreBackupScreen() {
             <PrimaryButton disabled={choosing||restoring} label="Repair missing photos" onPress={()=>void repair()}/>
             {!!repairResult&&<Text accessibilityRole="alert" style={{color:Brand.text}}>{repairResult}</Text>}
           </>}
-          <PrimaryButton disabled={choosing || restoring} label={restoring ? 'Restoring…' : 'Restore as new aquarium'} onPress={() => void restore()} />
+          <Field label="New aquarium name" value={newName} onChangeText={setNewName}
+            editable={!restoring && !choosing} autoCorrect={false} returnKeyType="done"
+            hint="Edit the name before restoring. The original aquarium stays unchanged." />
+          {!!nameError && <Text accessibilityRole="alert" style={{color: Brand.amber}}>{nameError}</Text>}
+          <PrimaryButton disabled={choosing || restoring || !!nameError} label={restoring ? 'Restoring…' : 'Restore as new aquarium'} onPress={() => void restore()} />
 
           <Pressable accessibilityRole="button" disabled={restoring} onPress={() => { setBackup(null); setPreview(null); setFilename(''); }} style={styles.clear}>
             <Text style={styles.clearText}>Choose a different file</Text>

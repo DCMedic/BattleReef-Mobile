@@ -174,9 +174,24 @@ function restoredId(prefix: string, original: string) {
   return `${prefix}_restore_${Date.now()}_${Math.random().toString(36).slice(2,8)}_${fragment}`;
 }
 
+export function restoreNameError(input: string, existing: { name: string }[]) {
+  const name = input.trim();
+  if (name.length < 2 || name.length > 60) return 'Enter a name with 2 to 60 characters.';
+  if (existing.some(a => a.name.trim().normalize().toLowerCase() === name.normalize().toLowerCase())) {
+    return 'This name is already in use. Choose another name for the new aquarium.';
+  }
+  return '';
+}
+
 export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup,
-  storage?: Pick<typeof import('./media-storage'), 'restoreManagedMediaBase64' | 'deleteManagedMedia'>) {
+  storage?: Pick<typeof import('./media-storage'), 'restoreManagedMediaBase64' | 'deleteManagedMedia'>, requestedName?: string) {
   const source = backup.data;
+  const name = (requestedName ?? source.aquarium.name).trim();
+  async function checkName() {
+    const error = restoreNameError(name, await db.getAllAsync<{ name: string }>('SELECT name FROM aquariums'));
+    if (error) throw new Error(error);
+  }
+  if (requestedName !== undefined) await checkName();
   const aquariumId = restoredId('aq', source.aquarium.id);
   const livestockIds = new Map(source.livestock.map((item) => [item.id, restoredId('livestock', item.id)]));
   const equipmentIds = new Map(source.equipment.map((item) => [item.id, restoredId('equipment', item.id)]));
@@ -197,10 +212,11 @@ export async function restoreBackup(db: SQLiteDatabase, backup: BattleReefBackup
     }
 
     await db.withTransactionAsync(async () => {
+    if (requestedName !== undefined) await checkName();
 
     await db.runAsync(
       'INSERT INTO aquariums (id, name, type, volume_gallons, created_at) VALUES (?, ?, ?, ?, ?)',
-      aquariumId, `${source.aquarium.name} (Restored)`, source.aquarium.type, source.aquarium.volumeGallons, source.aquarium.createdAt,
+      aquariumId, name, source.aquarium.type, source.aquarium.volumeGallons, source.aquarium.createdAt,
     );
 
     // Stay under SQLite's older 999-variable limit and bound bridge allocations.

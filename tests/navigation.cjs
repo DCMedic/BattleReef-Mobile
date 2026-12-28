@@ -137,9 +137,23 @@ const { chromium } = require('playwright');
     await click('Choose BattleReef backup');
     await (await chooser).setFiles('/tmp/tank.json');
     await wait('Restore as new aquarium');
+    const nameField = p.getByLabel('New aquarium name',{exact:true});
+    assert.equal(await nameField.inputValue(),backup.data.aquarium.name);
+    await nameField.fill(' ');
+    await wait('Enter a name with 2 to 60 characters.');
+    await nameField.scrollIntoViewIfNeeded();
+    await show('restoreError');
+    await nameField.fill('  Nursery reef  ');
+    for (const [width,height] of [[390,844],[844,390],[768,1024],[1440,900],[320,740]]) {
+      await p.setViewportSize({width,height});
+      await nameField.evaluate(el=>el.scrollIntoView({block:'center'}));
+      await show('restore'+width);
+      assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    }
     await show('restore');
     await click('Restore as new aquarium');
     await wait('Log water test');
+    await wait('Nursery reef');
     await show('restored');
     assert.match(await p.locator('body').innerText(), /78.2/);
     await p.setViewportSize({ width: 768, height: 1024 });
@@ -192,6 +206,19 @@ const { chromium } = require('playwright');
     await p.getByText(/79.1 °F In range/).first().waitFor();
     await show('chartSeries');
     await click('Next');
+    await click('Bar');
+    await wait('Full scale · 0–80.4 °F');
+    await click('Focused');
+    await wait('Focused scale · 76–80.4 °F');
+    await p.getByText(/Mean 78.5 · High/).first().waitFor();
+    for (const [width,height] of [[320,740],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText('Focused scale · 76–80.4 °F',{exact:true}).evaluate(el=>el.scrollIntoView({block:'center'}));
+      await show('focused'+width);
+      assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    }
+    await click('From zero');
+    await wait('Full scale · 0–80.4 °F');
     await show('chartBars');
     await click('Insights');
     await wait('7 of 8 within current target');

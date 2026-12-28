@@ -321,3 +321,17 @@ test('daily coverage includes sparse measurements beyond the feed limit', async 
   assert.ok(days.some(r=>r.parameter==='ph'));
   assert.ok(days.some(r=>r.parameter==='temperature'));
 });
+
+test('restore honors a chosen name, protects existing tanks and rejects invalid names', async t => {
+  const db = await database(t);
+  const backup = await archive(db, 1, 0);
+  const original = backup.data.aquarium.name;
+  for (const invalid of [' ', 'x', 'a'.repeat(61), original.toUpperCase()]) {
+    await assert.rejects(restoreBackup(db, backup, undefined, invalid), /name/);
+  }
+  const id = await restoreBackup(db, backup, undefined, '  Nursery reef  ');
+  assert.equal(backup.data.aquarium.name, original);
+  assert.equal((await repo.listAquariums(db)).find(a => a.id === id).name, 'Nursery reef');
+  await assert.rejects(restoreBackup(db, backup, undefined, 'nursery REEF'), /already in use/);
+  assert.equal((await repo.listAquariums(db)).length, 2);
+});
