@@ -488,6 +488,33 @@ const { chromium } = require('playwright');
     assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'');
     await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
     await wait('Custom manifold');
+    // A warning must work without opening View profile, including exact typed names.
+    for (const [action, name, input, reason] of [
+      ['Add livestock', 'Achilles Tang', fish, /below the supplier minimum of 180 US gal/],
+      ['Add equipment', 'Fluval 107', gear, /listed range is 10–30 US gal/],
+    ]) {
+      const submit = () => p.getByRole('button', { name: action, exact: true }).last().click();
+      await click(action);
+      await input.fill(name);
+      await p.getByRole('button', { name: 'Use ' + name + ',' }).first().click();
+      await submit();
+      await wait('Add Anyway');
+      await p.getByText(reason).filter({ visible: true }).first().waitFor();
+      await click('Keep Editing');
+      assert.equal(await input.inputValue(), name);
+      await submit();
+      await click('Discard');
+      await wait('Inventory');
+      await input.waitFor({state:'hidden'});
+      assert.equal(await p.getByText(name, { exact: true }).filter({visible:true}).count(), 0);
+      await click(action);
+      await input.fill(name);
+      await submit();
+      await click('Add Anyway');
+      await input.waitFor({state:'hidden'});
+      await wait(name);
+      assert.equal(await p.getByText(name, { exact: true }).filter({visible:true}).count(), 1);
+    }
     assert.deepEqual(errors, []);
     console.log('PASS');
   } finally {

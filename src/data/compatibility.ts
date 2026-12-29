@@ -620,6 +620,6 @@ export function tankAdvisory(item: Animal, tank?: AquariumType, volumeGallons?: 
     else if (item.kind === 'fish') notes.push('No minimum volume has been verified.');
   }
   if (!warnings.length && !notes.length) return null;
-  return { heading: warnings.length ? 'Check before adding' : 'Tank considerations',
+  return { warnings, heading: warnings.length ? 'Check before adding' : 'Tank considerations',
     text: [...warnings, ...notes].join('\n') };
 }
