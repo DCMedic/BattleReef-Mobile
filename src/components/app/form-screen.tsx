@@ -10,11 +10,11 @@ export function FormScreen({ children, intro }: PropsWithChildren<{ intro: strin
     <SafeAreaView edges={['bottom', 'left', 'right']} style={styles.safeArea}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.flex}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <TankMenu/>
           <View style={styles.introWrap}>
             <View style={styles.rule} />
             <Text style={styles.intro}>{intro}</Text>
           </View>
+          <TankMenu />
           {children}
         </ScrollView>
       </KeyboardAvoidingView>
