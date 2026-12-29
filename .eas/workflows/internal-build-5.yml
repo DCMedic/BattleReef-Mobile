@@ -1,0 +1,12 @@
+name: BattleReef 0.9.2 (5) internal TestFlight
+jobs:
+  internal_testflight:
+    type: testflight
+    params:
+      build_id: d16cccfd-61e0-4d81-9736-992db29ca354
+      profile: internalBuild5
+      internal_groups:
+        - BattleReef Internal
+      submit_beta_review: false
+      changelog: >-
+        Try changing aquariums, adding livestock and equipment, and reviewing warnings with and without opening a profile. Check that Keep Editing, Discard and Add Anyway behave as expected. Verify inventory labels, deletion safeguards and offline backup recovery using sample records. Report the device, OS and steps with any issue.
