@@ -88,6 +88,8 @@ const { chromium } = require('playwright');
     await wait('Completed · Undo');
     assert.equal(await p.getByText('Filter check', { exact: true }).count(), 2);
     await click('More');
+    const { expo } = require('../app.json');
+    await wait('BattleReef Mobile · Beta ' + expo.version + ' (' + expo.ios.buildNumber + ')');
     await show('more');
     assert.ok(await p.locator('img').evaluateAll(nodes => nodes.every(img => img.complete && img.naturalWidth)));
     const save = async (t, file) => {
@@ -115,9 +117,10 @@ const { chromium } = require('playwright');
     await p.context().setOffline(true);
     await p.getByRole('button',{name:/Switch aquarium,/}).first().click();
     await click('Test Reef');
-    await p.waitForTimeout(400);
+    await p.getByText('78.2', { exact: false }).filter({ visible: true }).first().waitFor();
     await p.context().setOffline(false);
     await p.reload({ waitUntil: 'networkidle' });
+    await p.getByText('78.2', { exact: false }).filter({ visible: true }).first().waitFor();
     await show('reloaded');
     assert.match(await p.locator('body').innerText(), /78.2/);
     await p.close();
@@ -515,6 +518,22 @@ const { chromium } = require('playwright');
       await wait(name);
       assert.equal(await p.getByText(name, { exact: true }).filter({visible:true}).count(), 1);
     }
+    // The saved Achilles must trigger a warning on the next addition in either path.
+    await click('Add livestock');
+    await fish.fill('Purple Tang');
+    await click('View profile');
+    const pair = 'Achilles Tang · Achilles Tangs may attack other surgeonfish.';
+    await wait(pair);
+    await click('Hide profile');
+    await p.getByRole('button', { name: 'Use Purple Tang,' }).first().click();
+    await p.getByRole('button', { name: 'Add livestock', exact: true }).last().click();
+    await wait(pair);
+    await click('Keep Editing');
+    assert.equal(await fish.inputValue(), 'Purple Tang');
+    await p.getByRole('button', { name: 'Add livestock', exact: true }).last().click();
+    await click('Discard');
+    await fish.waitFor({state:'hidden'});
+    assert.equal(await p.getByText('Purple Tang',{exact:true}).filter({visible:true}).count(),0);
     assert.deepEqual(errors, []);
     console.log('PASS');
   } finally {

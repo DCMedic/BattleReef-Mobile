@@ -3,12 +3,12 @@
 ## Candidate identity
 
 - Product: BattleReef Mobile
-- Marketing version: 0.9.1
-- Internal beta build: 2
+- Marketing version: 0.9.2
+- Internal beta build: 5
 - iOS bundle identifier: com.battlereef.mobile
 - Android package: com.battlereef.mobile
 - URI scheme: battlereef
-- Distribution target: TestFlight and Google Play internal testing before wider beta
+- Distribution target: Internal TestFlight only. Hold Android distribution and all external testing.
 
 ## Repository-enforced checks
 
@@ -62,7 +62,7 @@ The iOS privacy manifest declares no tracking and no app-level collected-data ca
 
 The mobile app is linked to [BattleReef Application](https://expo.dev/accounts/battlereef-ltd/projects/battlereef-application). Verify the owner and project with `eas project:info` from a clean checkout. The simulator build cannot be installed on physical devices. TV has separate identifiers and a separate release process.
 
-1. Confirm the Apple team, agreements and access to Certificates, Identifiers & Profiles. Register or verify the existing bundle ID. Check the App Store Connect record before creating one. Check whether build 2 is available for 0.9.1. If already used, update the candidate numbers and rerun checks.
+1. Confirm the Apple team, agreements and access to Certificates, Identifiers & Profiles. Register or verify the existing bundle ID. Check the App Store Connect record before creating one. Check whether build 5 is available for 0.9.2. If already used, update the candidate numbers and rerun checks.
 2. Choose a path. For TestFlight, use `eas build --platform ios --profile internalStore` with authorized distribution credentials. For direct ad hoc testing, register each approved device with `eas device:create` before building with the preview profile. TestFlight does not require device registration.
 3. Confirm the Google Play package, highest version code and existing upload certificate before creating or replacing any key. For a Play bundle, run `eas build --platform android --profile internalStore`. Keep the disposable Lab key separate.
 4. Review the actual signed packages, permissions, privacy manifests, encryption answers and any store warnings. Check the release identifier, build, signing team and digest. Preserve the approved signing keys in protected storage. Keep account credentials out of Git.
@@ -99,7 +99,11 @@ Before public store release, complete:
 - final security and dependency audit
 - final Basic/Pro entitlement implementation and store billing configuration
 
-## 0.9.1 internal test plan
+## Build 5 acceptance
+
+Follow the [Build 5 device checklist](build-5-device-acceptance.md) before distribution. Android commands above are reference only.
+
+## Historical 0.9.1 internal test plan
 
 Build 2 uses SQLite schema 10 and backup schema 2. Preserve a private backup
 before upgrading an existing installation. Restore always makes a new tank.

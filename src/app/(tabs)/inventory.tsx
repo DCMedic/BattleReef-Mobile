@@ -8,6 +8,8 @@ import { Brand } from '@/constants/theme';
 import { useAppData } from '@/providers/app-data-provider';
 import { formatWhen } from '@/utils/format';
 
+const title = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+
 export default function InventoryScreen() {
   const { fontScale, width } = useWindowDimensions();
   const stack = fontScale > 1.3 || width / fontScale < 330;
@@ -35,7 +37,7 @@ export default function InventoryScreen() {
                 <View style={styles.icon}><Ionicons color={Brand.cyan} name="fish-outline" size={21} /></View>
                 <View style={[styles.body, stack && { flex: 0 }]}>
                   <Text style={styles.title}>{item.name}{item.quantity > 1 ? ` ×${item.quantity}` : ''}</Text>
-                  <Text style={styles.meta}>{item.species || item.kind} · {item.status}{item.acquiredAt ? ` · acquired ${formatWhen(item.acquiredAt)}` : ''}</Text>
+                  <Text style={styles.meta}>{item.species || title(item.kind)} · {title(item.status)}{item.acquiredAt ? ` · Acquired ${formatWhen(item.acquiredAt)}` : ''}</Text>
                 </View>
               </Pressable>
             ))}
@@ -47,7 +49,7 @@ export default function InventoryScreen() {
                 <View style={styles.icon}><Ionicons color={Brand.cyan} name="hardware-chip-outline" size={21} /></View>
                 <View style={[styles.body, stack && { flex: 0 }]}>
                   <Text style={styles.title}>{item.name}</Text>
-                  <Text style={styles.meta}>{[item.manufacturer, item.model, item.kind, item.status].filter(Boolean).join(' · ')}</Text>
+                  <Text style={styles.meta}>{[item.manufacturer, item.model, title(item.kind), title(item.status)].filter(Boolean).join(' · ')}</Text>
                   {item.warrantyEndsAt ? <Text style={styles.warranty}>Warranty ends {formatWhen(item.warrantyEndsAt)}</Text> : null}
                 </View>
               </Pressable>
@@ -67,6 +69,6 @@ const styles = StyleSheet.create({
   icon: { width: 42, height: 42, borderRadius: 13, backgroundColor: Brand.cyanSoft, alignItems: 'center', justifyContent: 'center' },
   body: { flex: 1 },
   title: { color: Brand.text, fontSize: 15, fontWeight: '800' },
-  meta: { color: Brand.textMuted, fontSize: 11, lineHeight: 16, marginTop: 3, textTransform: 'capitalize' },
+  meta: { color: Brand.textMuted, fontSize: 11, lineHeight: 16, marginTop: 3 },
   warranty: { color: Brand.amber, fontSize: 10, marginTop: 4 },
 });

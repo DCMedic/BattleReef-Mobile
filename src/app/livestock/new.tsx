@@ -55,7 +55,7 @@ function TankContent() {
     <View style={styles.chips}>{livestockKinds.map(x=><Pressable key={x} accessibilityRole="button" accessibilityState={{ selected: kind === x }} onPress={()=>setKind(x)} style={[styles.chip,kind===x&&styles.active]}><Text style={[styles.chipText,kind===x&&styles.activeText]}>{x}</Text></Pressable>)}</View>
     <Field label="Notes (optional)" multiline onChangeText={setNote} placeholder="Source, size, compatibility notes…" value={note} />
     {stamp.control}
-    <InventorySubmit draft={{ category: 'livestock', name, species }} disabled={!stamp.valid} save={save} discard={() => router.back()} />
+    <InventorySubmit draft={{ category: 'livestock', name, species, quantity: Number(quantity) }} disabled={!stamp.valid} save={save} discard={() => router.back()} />
   </Screen>;
 }
 const styles=StyleSheet.create({label:{color:Brand.text,fontSize:13,fontWeight:'800'},chips:{flexDirection:'row',flexWrap:'wrap',gap:8},chip:{minHeight:44,justifyContent:"center",paddingHorizontal:12,paddingVertical:9,borderRadius:11,backgroundColor:Brand.surface,borderWidth:1,borderColor:Brand.border},active:{backgroundColor:Brand.cyanSoft,borderColor:Brand.cyan},chipText:{color:Brand.textMuted,fontSize:12,fontWeight:'700',textTransform:'capitalize'},activeText:{color:Brand.cyan}});

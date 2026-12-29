@@ -100,6 +100,7 @@ export function RemoveRecord(props: Props) {
             </Text>
           )}
           <PrimaryButton
+            variant={choice === 'delete' ? 'danger' : 'primary'}
             disabled={busy || invalid}
             label={
               choice === 'delete'
@@ -112,6 +113,7 @@ export function RemoveRecord(props: Props) {
           />
           <PrimaryButton
             disabled={busy}
+            variant="secondary"
             label="Cancel"
             onPress={() => {
               choose(null);
