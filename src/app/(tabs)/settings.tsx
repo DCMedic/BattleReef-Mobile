@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, useWindowDimensions, Text, View, Alert, Platform } from 'react-native';
 
+import { expo } from '../../../app.json';
 import { Screen } from '@/components/app/screen';
 import { Card } from '@/components/app/ui';
 import { Brand } from '@/constants/theme';
@@ -149,7 +150,7 @@ export default function SettingsScreen() {
         </View>
       ))}
 
-      <Text style={styles.version}>BattleReef Mobile · Beta 0.9.2 (4)</Text>
+      <Text style={styles.version}>BattleReef Mobile · Beta {expo.version} ({Platform.OS === 'android' ? expo.android.versionCode : expo.ios.buildNumber})</Text>
     </Screen>
   );
 }
