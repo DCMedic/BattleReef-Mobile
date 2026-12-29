@@ -1,0 +1,50 @@
+name: Inspect BattleReef iOS Build 5 before submission
+jobs:
+  verify:
+    steps:
+      - uses: eas/download_build
+        id: previous
+        with:
+          build_id: 155d80b6-76f4-46dc-bf51-805ac074b233
+      - uses: eas/download_build
+        id: candidate
+        with:
+          build_id: d16cccfd-61e0-4d81-9736-992db29ca354
+      - name: Compare private archives without exporting them
+        run: |
+          python3 - "${{ steps.previous.outputs.artifact_path }}" "${{ steps.candidate.outputs.artifact_path }}" <<'PY'
+          import sys,zipfile,plistlib,hashlib,re,subprocess
+          def inspect(path,number):
+              with open(path,"rb") as f:
+                  print("IPA", number, "SHA256",hashlib.sha256(f.read()).hexdigest())
+              with zipfile.ZipFile(path) as z:
+                  root, = [p[:-10] for p in z.namelist() if re.fullmatch(r'Payload/[^/]+\.app/Info\.plist',p)]
+                  info=plistlib.loads(z.read(root+"Info.plist"))
+                  assert (info["CFBundleIdentifier"],info["CFBundleShortVersionString"],info["CFBundleVersion"]) == ("com.battlereef.mobile","0.9.2",number)
+                  assert info["ITSAppUsesNonExemptEncryption"] is False
+                  assert z.read(root+"_CodeSignature/CodeResources")
+                  cms=subprocess.run(["openssl","smime","-verify","-inform","der","-noverify"],input=z.read(root+"embedded.mobileprovision"),capture_output=True,check=True)
+                  profile=plistlib.loads(cms.stdout)
+                  ent=profile["Entitlements"]
+                  team,=profile["TeamIdentifier"]
+                  assert ent["application-identifier"]==team+".com.battlereef.mobile"
+                  assert ent.get("beta-reports-active") and not ent.get("get-task-allow")
+                  assert not profile.get("ProvisionsAllDevices") and not profile.get("ProvisionedDevices")
+                  permissions={k:v for k,v in info.items() if k.endswith("UsageDescription")}
+                  print("Permissions", sorted(permissions))
+                  assert "NSMicrophoneUsageDescription" not in permissions
+                  assert permissions.get("NSCameraUsageDescription") and permissions.get("NSPhotoLibraryUsageDescription")
+                  manifests={p[len(root):]:plistlib.loads(z.read(p)) for p in z.namelist() if p.startswith(root) and p.endswith("PrivacyInfo.xcprivacy")}
+                  assert "PrivacyInfo.xcprivacy" in manifests
+                  for name,m in manifests.items():
+                      assert not m.get("NSPrivacyTracking") and not m.get("NSPrivacyTrackingDomains"),name
+                      if m.get("NSPrivacyCollectedDataTypes"): print(name,[x["NSPrivacyCollectedDataType"] for x in m["NSPrivacyCollectedDataTypes"]])
+                  assert not manifests["PrivacyInfo.xcprivacy"].get("NSPrivacyCollectedDataTypes")
+                  print("Privacy manifests",len(manifests))
+                  return team,permissions,manifests,ent
+          old=inspect(sys.argv[1],"4")
+          new=inspect(sys.argv[2],"5")
+          for label,a,b in zip(["team","permissions","manifests","entitlements"],old,new):
+              if a!=b: raise ValueError("Review change in "+label)
+          print("PASS 0.9.2 (5) com.battlereef.mobile. Matching signing team, entitlements, permissions and privacy manifests.")
+          PY
