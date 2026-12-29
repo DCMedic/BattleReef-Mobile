@@ -10,6 +10,7 @@ export function Card({ children }: PropsWithChildren) {
 }
 
 export function PrimaryButton({
+  variant = 'primary',
   label,
   onPress,
   disabled,
@@ -17,6 +18,7 @@ export function PrimaryButton({
 }: {
   label: string;
   onPress: () => void;
+  variant?: 'primary' | 'danger' | 'secondary';
   disabled?: boolean;
   icon?: React.ComponentProps<typeof Ionicons>['name'];
 }) {
@@ -27,9 +29,12 @@ export function PrimaryButton({
       accessibilityState={{ disabled: Boolean(disabled) }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.primaryButton, disabled && styles.disabled, pressed && styles.pressed]}>
-      {icon ? <Ionicons color={Brand.navy} name={icon} size={18} /> : null}
-      <Text style={styles.primaryButtonText}>{label}</Text>
+      style={({ pressed }) => [styles.primaryButton,
+        variant === 'danger' && { backgroundColor: Brand.red },
+        variant === 'secondary' && { backgroundColor: 'transparent', borderWidth: 1, borderColor: Brand.textMuted },
+        disabled && styles.disabled, pressed && styles.pressed]}>
+      {icon ? <Ionicons color={variant === 'secondary' ? Brand.text : Brand.navy} name={icon} size={18} /> : null}
+      <Text style={[styles.primaryButtonText, variant === 'secondary' && { color: Brand.text }]}>{label}</Text>
     </Pressable>
   );
 }

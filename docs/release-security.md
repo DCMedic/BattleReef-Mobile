@@ -4,7 +4,7 @@ Use the exact candidate commit. The release owner must verify both **Dependency 
 
 ## Gate and schedule
 
-Run `npm run security:audit` for both lockfiles with Node 24 and npm. Any advisory, missing lockfile, registry failure or incomplete result blocks release. The mobile EAS pre-install hook and the main-only native validation workflow repeat this check. Run `npm ci` and `npm run beta:check` before release, including after a security fix. Run the TV checks in [beta-release.md](beta-release.md) and record the candidate SHA, results and device evidence. CI runs the existing regression suite for pull requests and pushes to main and the Build 4 integration branch. The weekly run audits the default branch each Monday at 12:23 UTC. Run CI manually for an on-demand recheck.
+Run `npm run security:audit` for both lockfiles with Node 24 and npm. Any advisory, missing lockfile, registry failure or incomplete result blocks release. The mobile EAS pre-install hook and the main-only native validation workflow repeat this check. Run `npm ci` and `npm run beta:check` before release, including after a security fix. Run the TV checks in [beta-release.md](beta-release.md) and record the candidate SHA, results and device evidence. CI runs the existing regression suite for pull requests and pushes to main and the Build 4 and Build 5 integration branches. The weekly run audits the default branch each Monday at 12:23 UTC. Run CI manually for an on-demand recheck.
 
 ## Triage
 

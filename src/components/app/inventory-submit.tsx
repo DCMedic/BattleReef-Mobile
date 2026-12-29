@@ -14,16 +14,16 @@ type Props = {
 };
 
 export function InventorySubmit({ draft, disabled, save, discard }: Props) {
-  const { selectedAquarium: tank } = useAppData();
+  const { selectedAquarium: tank, livestock, loading, dataError } = useAppData();
   const [warning, setWarning] = useState<ReturnType<typeof inventoryCheck>>(null);
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
   const label = draft.category === 'equipment' ? 'Add equipment' : 'Add livestock';
   async function submit(override = false) {
-    if (!tank || disabled || lock.current) return;
+    if (!tank || loading || dataError || disabled || lock.current) return;
     Keyboard.dismiss();
-    const check = inventoryCheck(draft, tank);
-    if (check && (!override || !warning)) {
+    const check = inventoryCheck(draft, tank, livestock);
+    if (check && (!override || JSON.stringify(check) !== JSON.stringify(warning))) {
       setWarning(check);
       return;
     }
@@ -39,7 +39,8 @@ export function InventorySubmit({ draft, disabled, save, discard }: Props) {
   }
   const edit = () => setWarning(null);
   return <>
-    <PrimaryButton label={label} disabled={disabled || busy || !tank} onPress={() => void submit()} />
+    <PrimaryButton label={label} disabled={disabled || busy || !tank || loading || !!dataError} onPress={() => void submit()} />
+    {draft.category === 'livestock' && <Text style={s.note}>Tankmate checks cover selected species only. Unrecognized entries cannot be assessed.</Text>}
     {warning && tank && (
       <Modal transparent visible animationType="none" onRequestClose={edit}>
         <SafeAreaView style={s.overlay}>

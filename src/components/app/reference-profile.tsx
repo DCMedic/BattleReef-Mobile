@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Brand } from '@/constants/theme';
+import { tankmateWarnings } from '@/data/tankmates';
+import { useAppData } from '@/providers/app-data-provider';
 import { tankAdvisory } from '@/data/compatibility';
 import { identityReviews } from '@/data/registry-edition';
 import { speciesEvidence } from '@/data/species-evidence';
@@ -25,6 +27,9 @@ export function ReferenceProfile(props: Props) {
 }
 
 function ProfileDetails({ item, tank, volumeGallons }: Props) {
+  const { selectedAquarium, livestock } = useAppData();
+  const conflicts = item.category === 'livestock' && selectedAquarium
+    ? tankmateWarnings(item, selectedAquarium.id, livestock) : [];
   const advisory = item.category === 'livestock' ? tankAdvisory(item, tank, volumeGallons) : null;
   const evidence = item.category === 'livestock' ? speciesEvidence(item) : undefined;
   const context = item.category === 'livestock' ? careContext(item) : null;
@@ -42,10 +47,11 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
     ? 'Retailer specifications' : 'Manufacturer specifications';
   const domain = item.source.split('/')[2].replace(/^www\./, '');
   return <View style={styles.card}>
-    {advisory && <View style={styles.advisory}>
-      <Text accessibilityRole="header" style={styles.heading}>{advisory.heading}</Text>
-      <Text style={styles.body}>{advisory.text}</Text>
-      <Text style={styles.small}>Check adult size and tankmates separately. No stocking approval is implied.</Text>
+    {(advisory || conflicts.length > 0) && <View style={styles.advisory}>
+      <Text accessibilityRole="header" style={styles.heading}>{conflicts.length ? 'Check before adding' : advisory?.heading}</Text>
+       {advisory && <Text style={styles.body}>{advisory.text}</Text>}
+      {conflicts.map(reason => <Text key={reason} style={styles.body}>{reason}</Text>)}
+      <Text style={styles.small}>Only selected tankmate risks are checked. Verify adult size and behavior separately. No stocking approval is implied.</Text>
     </View>}
     {photo && <>
       {views.length > 1 && <Pressable accessibilityRole="button" style={styles.link}

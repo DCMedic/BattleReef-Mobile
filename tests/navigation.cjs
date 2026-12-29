@@ -515,6 +515,22 @@ const { chromium } = require('playwright');
       await wait(name);
       assert.equal(await p.getByText(name, { exact: true }).filter({visible:true}).count(), 1);
     }
+    // The saved Achilles must trigger a warning on the next addition in either path.
+    await click('Add livestock');
+    await fish.fill('Purple Tang');
+    await click('View profile');
+    const pair = 'Achilles Tang · Achilles Tangs may attack other surgeonfish.';
+    await wait(pair);
+    await click('Hide profile');
+    await p.getByRole('button', { name: 'Use Purple Tang,' }).first().click();
+    await p.getByRole('button', { name: 'Add livestock', exact: true }).last().click();
+    await wait(pair);
+    await click('Keep Editing');
+    assert.equal(await fish.inputValue(), 'Purple Tang');
+    await p.getByRole('button', { name: 'Add livestock', exact: true }).last().click();
+    await click('Discard');
+    await fish.waitFor({state:'hidden'});
+    assert.equal(await p.getByText('Purple Tang',{exact:true}).filter({visible:true}).count(),0);
     assert.deepEqual(errors, []);
     console.log('PASS');
   } finally {

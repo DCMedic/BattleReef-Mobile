@@ -1,10 +1,11 @@
-import type { Aquarium } from '../domain/models';
+import { tankmateWarnings } from './tankmates';
+import type { Aquarium, Livestock } from '../domain/models';
 import { catalog, type Hardware, type Profile } from './catalog';
 import { tankAdvisory } from './compatibility';
 
 type Tank = Pick<Aquarium, 'type' | 'volumeGallons'>;
 type Draft = { name: string } & (
-  | { category: 'livestock'; species: string }
+  | { category: 'livestock'; species: string; quantity?: number }
   | { category: 'equipment'; manufacturer: string; model: string }
 );
 const normalize = (value: string) => value.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -61,10 +62,13 @@ export function equipmentWarnings(item: Hardware, tank: Tank) {
   return warnings;
 }
 
-export function inventoryCheck(draft: Draft, tank: Tank) {
+export function inventoryCheck(draft: Draft, tank: Tank & { id?: string }, residents: readonly Livestock[] = []) {
   const item = identify(draft);
   if (!item) return null;
   const reasons = item.category === 'equipment' ? equipmentWarnings(item, tank)
-    : tankAdvisory(item, tank.type, tank.volumeGallons)?.warnings ?? [];
+    : [
+      ...(tankAdvisory(item, tank.type, tank.volumeGallons)?.warnings ?? []),
+      ...tankmateWarnings(item, tank.id ?? '', residents, draft.category === 'livestock' ? draft.quantity : 1),
+    ];
   return reasons.length ? { name: item.name, reasons } : null;
 }
