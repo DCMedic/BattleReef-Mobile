@@ -491,10 +491,29 @@ const { chromium } = require('playwright');
     assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'');
     await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
     await wait('Custom manifold');
+    // LifeReef is a bundled equipment edition, available with networking disabled.
+    await click('Add equipment');
+    await gear.fill('HVS3-24');
+    await p.getByRole('button', { name: 'View profile for LifeReef HVS3-24' }).click();
+    await wait('Manufacturer specifications');
+    await p.getByText(/Minimum pump rating · 900 US gal\/h/).waitFor();
+    await p.getByText(/Rear clearance · 8 in/).waitFor();
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText(/Minimum pump rating · 900 US gal\/h/).scrollIntoViewIfNeeded();
+      await show('chart-library-lifereef-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Use this profile');
+    assert.equal(await p.getByPlaceholder('Manufacturer',{exact:true}).inputValue(),'LifeReef');
+    assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'HVS3-24');
+    await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
+    await wait('LifeReef HVS3-24');
     // A warning must work without opening View profile, including exact typed names.
     for (const [action, name, input, reason] of [
       ['Add livestock', 'Achilles Tang', fish, /below the supplier minimum of 180 US gal/],
       ['Add equipment', 'Fluval 107', gear, /listed range is 10–30 US gal/],
+      ['Add equipment', 'LifeReef VS3-30', gear, /listed range is 250–400 US gal/],
     ]) {
       const submit = () => p.getByRole('button', { name: action, exact: true }).last().click();
       await click(action);

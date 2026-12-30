@@ -7,9 +7,10 @@ import { retail } from './retail-edition';
 
 import { identityReviews, registry } from './registry-edition';
 import { cultivars, eheim } from './supplier-edition';
+import { lifereef } from './lifereef-edition';
 
-export const edition = 10;
-export const reviewed = '2026-12-28';
+export const edition = 11;
+export const reviewed = '2026-12-30';
 
 type Identity = { name: string; aliases: string; source: string };
 export type Animal = Identity & {
@@ -309,4 +310,5 @@ export const catalog: readonly Profile[] = [
   ...['0.5','1.0','1.5','2.0','2.5','3.0','3.5','4.0','5.0'].map((m,i) => gear('Sicce', 'Syncra Silent ' + m, 'pump',
     'Maximum flow · ' + [700,950,1350,2150,2400,2700,2500,3500,5000][i] + ' L/h', 'return pump',
     'https://www.sicce.com/en/products/multifunction-pumps/syncra-silent.html', 'Ratings for 230–240 V, 50 Hz models.')),
+  ...lifereef,
 ];

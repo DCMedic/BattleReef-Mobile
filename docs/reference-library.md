@@ -2,6 +2,10 @@
 
 From Inventory, open Add livestock or Add equipment. Type in the name field to search offline. Choose a result to fill the form, then review it before saving. To start from a custom name, choose Use custom name. Clearing the name also clears unchanged suggestions. Quantity and notes are personal fields and stay in the draft.
 
+## Edition 11 · LifeReef equipment expansion
+
+14 LifeReef profiles (13 standard models and the configurable Shorty 20) expand the catalog to 514 equipment and 1,500 livestock profiles, 2,014 total. All earlier profile identities and image credits are retained. See the [manufacturer specification and scope review](lifereef-skimmers.md).
+
 ## Edition 10 · Additional photography
 
 16 more photographs cover 17 profiles. The 1,320 images illustrate 1,097 taxon labels and 1,154 of 1,500 livestock profiles. See the [346 remaining requests](photo-review.md). The catalog and all name review holds are unchanged. Supplier requests confer no rights. These additions use only individually credited open licenses or CC0.
