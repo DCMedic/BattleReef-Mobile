@@ -15,7 +15,7 @@ test('offline seed is repeatable, repairs missing entries and keeps inventory se
   sql.exec("CREATE TABLE livestock(name TEXT); INSERT INTO livestock VALUES ('My fish'); PRAGMA user_version = 11");
   for (const category of ['livestock', 'equipment']) {
     const first = await loadProfiles(db,category);
-    assert.equal(first.length,category === 'livestock' ? 1500 : 514);
+    assert.equal(first.length,category === 'livestock' ? 1500 : 518);
     assert.ok(first.every(p => p.category === category && p.source.startsWith('https://')));
     assert.deepEqual(await loadProfiles(db,category),first);
     sql.prepare('DELETE FROM reference_profiles WHERE name = ?').run(first[0].name);
@@ -44,7 +44,7 @@ test('scientific names, aliases, punctuation, typos and model fragments', () => 
 
 test('source coverage, plant cultivars and model-specific ratings', () => {
   const find = name => catalog.find(p => p.name === name);
-  assert.equal(new Set(catalog.map(p => p.name)).size,2014);
+  assert.equal(new Set(catalog.map(p => p.name)).size,2018);
   for (const item of catalog) {
     assert.equal(new URL(item.source).protocol,'https:');
     if (item.category === 'livestock') assert.ok(item.care?.text,item.name);
@@ -105,7 +105,7 @@ test('safety source corrections and verified manufacturer links are separately a
   }
 });
 
-test('2,014-row scale exercise uses three parameters and indexed category reads', t => {
+test('2,018-row scale exercise uses three parameters and indexed category reads', t => {
   const sql = new DatabaseSync(':memory:');
   t.after(() => sql.close());
   sql.exec('CREATE TABLE reference_profiles (edition INTEGER NOT NULL, category TEXT NOT NULL, name TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(edition, category, name))');
@@ -115,7 +115,7 @@ test('2,014-row scale exercise uses three parameters and indexed category reads'
     sql.prepare("INSERT OR REPLACE INTO reference_profiles (edition, category, name, payload) SELECT ?, ?, json_extract(value, '$.name'), value FROM json_each(?)")
       .run(edition, category, JSON.stringify(samples.filter(p => p.category === category)));
   }
-  assert.equal(sql.prepare('SELECT count(*) AS n FROM reference_profiles').get().n, 2014);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM reference_profiles').get().n, 2018);
   const plan = sql.prepare('EXPLAIN QUERY PLAN SELECT payload FROM reference_profiles WHERE edition = ? AND category = ? ORDER BY name').all(edition,'livestock');
   assert.ok(plan.some(row => /INDEX/i.test(row.detail)));
   const seeded = performance.now() - start;
@@ -123,13 +123,13 @@ test('2,014-row scale exercise uses three parameters and indexed category reads'
   for (const query of ['Clark', 'MP40', 'shrimp', 'Acropora', 'HI772', 'Orbit 4', 'zzzzzzz']) {
     const at = performance.now(); matches(samples, query); times.push(performance.now() - at);
   }
-  t.diagnostic(`2,014-row catalog seed: ${seeded.toFixed(1)}ms; search max: ${Math.max(...times).toFixed(1)}ms on host (not device SLA)`);
+  t.diagnostic(`2,018-row catalog seed: ${seeded.toFixed(1)}ms; search max: ${Math.max(...times).toFixed(1)}ms on host (not device SLA)`);
 });
 
-test('edition 11 retains measurements, source scope and synonyms without hiding exact names', () => {
-  assert.equal(edition,11);
+test('edition 12 retains measurements, source scope and synonyms without hiding exact names', () => {
+  assert.equal(edition,12);
   const normalized = catalog.map(p => p.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,''));
-  assert.equal(new Set(normalized).size,2014);
+  assert.equal(new Set(normalized).size,2018);
   const records = catalog.filter(p => p.care?.scope === 'FishBase species record');
   assert.equal(records.length,403);
   assert.equal(new Set(records.map(p => p.species)).size,403);
@@ -141,7 +141,7 @@ test('edition 11 retains measurements, source scope and synonyms without hiding 
   assert.equal(matches(records,'Corydoras agassizii')[0].species,'Brochis agassizii');
   assert.equal(matches(catalog,'Acropora tenuis')[0].name,'Acropora tenuis');
   assert.ok(matches(catalog,'Ctenoides scaber').some(row => row.species === 'Lima scabra'));
-  assert.equal(catalog.filter(p => p.manufacturerSource).length,14);
+  assert.equal(catalog.filter(p => p.manufacturerSource).length,18);
   assert.match(matches(catalog,'HI782')[0].manufacturerSource,/hannainst\.com/);
 });
 

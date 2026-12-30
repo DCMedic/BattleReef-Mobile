@@ -2,6 +2,10 @@
 
 From Inventory, open Add livestock or Add equipment. Type in the name field to search offline. Choose a result to fill the form, then review it before saving. To start from a custom name, choose Use custom name. Clearing the name also clears unchanged suggestions. Quantity and notes are personal fields and stay in the draft.
 
+## Edition 12 · NooPsyche lighting expansion
+
+Four verified NooPsyche fixture profiles, including the current PRO IV and three legacy models, expand the catalog to 518 equipment and 1,500 livestock profiles, 2,018 total. All prior profiles are retained. See the [lighting source and model-generation review](noopsyche-lighting.md).
+
 ## Edition 11 · LifeReef equipment expansion
 
 14 LifeReef profiles (13 standard models and the configurable Shorty 20) expand the catalog to 514 equipment and 1,500 livestock profiles, 2,014 total. All earlier profile identities and image credits are retained. See the [manufacturer specification and scope review](lifereef-skimmers.md).
