@@ -64,21 +64,21 @@ test('LifeReef selections preserve existing compatibility warning semantics and 
   assert.equal(check('Shorty 20', 75), null);
 });
 
-test('edition 11 seeds an existing edition-10 database offline without modifying owned equipment', async t => {
+test('current edition seeds an existing edition-10 database offline without modifying owned equipment', async t => {
   const sql = new DatabaseSync(':memory:');
   t.after(() => sql.close());
   sql.exec(`CREATE TABLE reference_profiles (edition INTEGER NOT NULL, category TEXT NOT NULL, name TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(edition, category, name));
     CREATE TABLE equipment (name TEXT); INSERT INTO equipment VALUES ('My original skimmer'); PRAGMA user_version = 11`);
-  const previous = catalog.filter(p => p.category === 'equipment' && p.manufacturer !== 'LifeReef');
+  const previous = catalog.filter(p => p.category === 'equipment' && !['LifeReef','NooPsyche'].includes(p.manufacturer));
   sql.prepare("INSERT INTO reference_profiles SELECT 10, 'equipment', json_extract(value, '$.name'), value FROM json_each(?)").run(JSON.stringify(previous));
   const db = {
     execAsync: async s => sql.exec(s),
     runAsync: async (s,...args) => sql.prepare(s).run(...args),
     getAllAsync: async (s,...args) => sql.prepare(s).all(...args),
   };
-  assert.equal(edition, 11);
+  assert.equal(edition, 12);
   const result = await loadProfiles(db, 'equipment');
-  assert.equal(result.length, 514);
+  assert.equal(result.length, 518);
   assert.equal(result.filter(p => p.manufacturer === 'LifeReef').length, 14);
   assert.deepEqual(await loadProfiles(db, 'equipment'), result);
   assert.equal(sql.prepare('SELECT count(*) AS n FROM reference_profiles WHERE edition=10').get().n, 500);

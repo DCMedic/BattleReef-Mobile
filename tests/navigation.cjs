@@ -509,6 +509,24 @@ const { chromium } = require('playwright');
     assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'HVS3-24');
     await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
     await wait('LifeReef HVS3-24');
+    // Search the light fixture offline, check the model-specific profile and save deliberately.
+    await click('Add equipment');
+    await gear.fill('K7 V4');
+    await p.getByRole('button', { name: 'View profile for NooPsyche K7 PRO IV' }).click();
+    await wait('Manufacturer specifications');
+    await p.getByText(/Power · 100 W \(storefront rating\)/).waitFor();
+    await p.getByText(/AP connection only for PRO IV/).waitFor();
+    for (const [width,height] of [[320,700],[844,390],[768,1024],[1440,900],[390,844]]) {
+      await p.setViewportSize({width,height});
+      await p.getByText(/Power · 100 W \(storefront rating\)/).scrollIntoViewIfNeeded();
+      await show('chart-library-noopsyche-' + width);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await click('Use this profile');
+    assert.equal(await p.getByPlaceholder('Manufacturer',{exact:true}).inputValue(),'NooPsyche');
+    assert.equal(await p.getByPlaceholder('Model',{exact:true}).inputValue(),'K7 PRO IV');
+    await p.getByRole('button',{name:'Add equipment',exact:true}).last().click();
+    await wait('NooPsyche K7 PRO IV');
     // A warning must work without opening View profile, including exact typed names.
     for (const [action, name, input, reason] of [
       ['Add livestock', 'Achilles Tang', fish, /below the supplier minimum of 180 US gal/],

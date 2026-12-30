@@ -8,8 +8,9 @@ import { retail } from './retail-edition';
 import { identityReviews, registry } from './registry-edition';
 import { cultivars, eheim } from './supplier-edition';
 import { lifereef } from './lifereef-edition';
+import { noopsyche } from './noopsyche-edition';
 
-export const edition = 11;
+export const edition = 12;
 export const reviewed = '2026-12-30';
 
 type Identity = { name: string; aliases: string; source: string };
@@ -311,4 +312,5 @@ export const catalog: readonly Profile[] = [
     'Maximum flow · ' + [700,950,1350,2150,2400,2700,2500,3500,5000][i] + ' L/h', 'return pump',
     'https://www.sicce.com/en/products/multifunction-pumps/syncra-silent.html', 'Ratings for 230–240 V, 50 Hz models.')),
   ...lifereef,
+  ...noopsyche,
 ];
