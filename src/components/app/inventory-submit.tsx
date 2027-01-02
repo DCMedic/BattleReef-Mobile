@@ -13,6 +13,20 @@ type Props = {
   discard: () => void;
 };
 
+export function InventoryPreview({ draft }: Pick<Props, 'draft'>) {
+  const { selectedAquarium: tank, livestock, loading, dataError } = useAppData();
+  if (!tank || loading || dataError || !draft.name.trim()) return null;
+  const check = inventoryCheck(draft, tank, livestock);
+  if (!check) return null;
+  return (
+    <View testID="inventory-preview" accessibilityLiveRegion="polite" style={s.preview}>
+      <Text accessibilityRole="header" style={s.heading}>Compatibility warning</Text>
+      <Text style={s.subject}>{check.name} · {tank.name}</Text>
+      {check.reasons.map(reason => <Text key={reason} style={s.reason}>{reason}</Text>)}
+    </View>
+  );
+}
+
 export function InventorySubmit({ draft, disabled, save, discard }: Props) {
   const { selectedAquarium: tank, livestock, loading, dataError } = useAppData();
   const [warning, setWarning] = useState<ReturnType<typeof inventoryCheck>>(null);
@@ -40,7 +54,7 @@ export function InventorySubmit({ draft, disabled, save, discard }: Props) {
   const edit = () => setWarning(null);
   return <>
     <PrimaryButton label={label} disabled={disabled || busy || !tank || loading || !!dataError} onPress={() => void submit()} />
-    {draft.category === 'livestock' && <Text style={s.note}>Tankmate checks cover selected species only. Unrecognized entries cannot be assessed.</Text>}
+    {draft.category === 'livestock' && <Text style={s.note}>Checks cover selected species only. No warning does not guarantee compatibility.</Text>}
     {warning && tank && (
       <Modal transparent visible animationType="none" onRequestClose={edit}>
         <SafeAreaView style={s.overlay}>
@@ -68,6 +82,8 @@ export function InventorySubmit({ draft, disabled, save, discard }: Props) {
 }
 
 const s = StyleSheet.create({
+  preview: { backgroundColor: Brand.surface, borderLeftWidth: 4, borderColor: Brand.amber, padding: 16, gap: 8, borderRadius: 12 },
+  heading: { fontSize: 18, fontWeight: '700', color: Brand.text },
   overlay: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,8,16,0.78)', padding: 16 },
   panel: { width: '100%', maxWidth: 480, maxHeight: '100%', borderRadius: 20, overflow: 'hidden', backgroundColor: Brand.surface, borderWidth: 1, borderColor: Brand.border },
   content: { padding: 20, gap: 12 },

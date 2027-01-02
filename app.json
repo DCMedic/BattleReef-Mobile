@@ -8,7 +8,7 @@
         "projectId": "44368162-0f4c-4d32-bc58-cd8e640766d1"
       }
     },
-    "version": "0.9.2",
+    "version": "0.9.3",
     "orientation": "default",
     "icon": "./assets/brand/tile-light.png",
     "scheme": "battlereef",
@@ -20,7 +20,7 @@
       },
       "bundleIdentifier": "com.battlereef.mobile",
       "supportsTablet": true,
-      "buildNumber": "5",
+      "buildNumber": "6",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -38,7 +38,7 @@
         "monochromeImage": "./assets/brand/adaptive-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 5,
+      "versionCode": 6,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.SYSTEM_ALERT_WINDOW",

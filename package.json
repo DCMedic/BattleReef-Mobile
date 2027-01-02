@@ -1,7 +1,7 @@
 {
   "name": "battlereef-mobile",
   "main": "expo-router/entry",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "expo": "~58.1.5",
