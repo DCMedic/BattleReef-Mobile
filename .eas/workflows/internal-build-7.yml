@@ -1,0 +1,73 @@
+name: BattleReef 0.9.4 (7) internal TestFlight
+jobs:
+  build_ios:
+    type: build
+    params:
+      platform: ios
+      profile: internalStore
+  verify:
+    needs: [build_ios]
+    steps:
+      - uses: eas/download_build
+        id: previous
+        with:
+          build_id: 70863aaa-6258-471b-a03a-9452bdd04994
+      - uses: eas/download_build
+        id: candidate
+        with:
+          build_id: ${{ needs.build_ios.outputs.build_id }}
+      - name: Compare private archives without exporting them
+        run: |
+          python3 - "${{ steps.previous.outputs.artifact_path }}" "${{ steps.candidate.outputs.artifact_path }}" <<'PY'
+          import sys,zipfile,plistlib,hashlib,re,subprocess
+          def inspect(path,version,number):
+              with open(path,"rb") as f:
+                  print("IPA", number, "SHA256",hashlib.sha256(f.read()).hexdigest())
+              with zipfile.ZipFile(path) as z:
+                  root, = [p[:-10] for p in z.namelist() if re.fullmatch(r'Payload/[^/]+\.app/Info\.plist',p)]
+                  info=plistlib.loads(z.read(root+"Info.plist"))
+                  assert (info["CFBundleIdentifier"],info["CFBundleShortVersionString"],info["CFBundleVersion"]) == ("com.battlereef.mobile",version,number)
+                  assert info["ITSAppUsesNonExemptEncryption"] is False
+                  assert z.read(root+"_CodeSignature/CodeResources")
+                  cms=subprocess.run(["openssl","smime","-verify","-inform","der","-noverify"],input=z.read(root+"embedded.mobileprovision"),capture_output=True,check=True)
+                  profile=plistlib.loads(cms.stdout)
+                  ent=profile["Entitlements"]
+                  team,=profile["TeamIdentifier"]
+                  assert ent["application-identifier"]==team+".com.battlereef.mobile"
+                  assert ent.get("beta-reports-active") and not ent.get("get-task-allow")
+                  assert not profile.get("ProvisionsAllDevices") and not profile.get("ProvisionedDevices")
+                  permissions={k:v for k,v in info.items() if k.endswith("UsageDescription")}
+                  print("Permissions", sorted(permissions))
+                  assert "NSMicrophoneUsageDescription" not in permissions
+                  assert permissions.get("NSCameraUsageDescription") and permissions.get("NSPhotoLibraryUsageDescription")
+                  manifests={p[len(root):]:plistlib.loads(z.read(p)) for p in z.namelist() if p.startswith(root) and p.endswith("PrivacyInfo.xcprivacy")}
+                  assert "PrivacyInfo.xcprivacy" in manifests
+                  for name,m in manifests.items():
+                      assert not m.get("NSPrivacyTracking") and not m.get("NSPrivacyTrackingDomains"),name
+                      if m.get("NSPrivacyCollectedDataTypes"): print(name,[x["NSPrivacyCollectedDataType"] for x in m["NSPrivacyCollectedDataTypes"]])
+                  assert not manifests["PrivacyInfo.xcprivacy"].get("NSPrivacyCollectedDataTypes")
+                  print("Privacy manifests",len(manifests))
+                  if number == "7":
+                      jpg=set()
+                      for f in z.infolist():
+                          if f.filename.startswith(root) and 500 < f.file_size < 16000000:
+                              with z.open(f) as stream:
+                                  if stream.read(2)==bytes.fromhex('ffd8'):
+                                      jpg.add(hashlib.sha256(stream.read()).digest())
+                      print('Distinct JPEGs',len(jpg))
+                      assert len(jpg) >= 1334, "Review bundled photos"
+                  return team,permissions,manifests,ent
+          old=inspect(sys.argv[1],"0.9.3","6")
+          new=inspect(sys.argv[2],"0.9.4","7")
+          for label,a,b in zip(["team","permissions","manifests","entitlements"],old,new):
+              if a!=b: raise ValueError("Review change in "+label)
+          print("PASS 0.9.4 (7) com.battlereef.mobile. Matching signing team, entitlements, permissions and privacy manifests.")
+          PY
+  internal_testflight:
+    needs: [build_ios, verify]
+    type: submit
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: internalBuild7
+      groups:
+        - BattleReef Internal

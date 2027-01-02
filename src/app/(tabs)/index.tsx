@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import { cardLayout, textColumn } from '@/components/app/reflow';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 
@@ -18,7 +20,7 @@ import { formatWhen } from '@/utils/format';
 export default function HomeScreen() {
   const { width, fontScale } = useWindowDimensions();
   const stack = width < 360 || fontScale > 1.3;
-  const wide = width >= 760 && fontScale <= 1.2;
+  const { pair: wide, verticalTotals } = cardLayout(width, fontScale);
   const router = useRouter();
   const { dataError, husbandryEvents, loading, readings, stabilityReadings, selectedAquarium, targetOverrides, tasks } = useAppData();
 
@@ -27,9 +29,9 @@ export default function HomeScreen() {
     return result;
   }, {});
   const openTasks = tasks.filter((task) => !task.completedAt).length;
-  const stability = selectedAquarium ? calculateStabilityScore(selectedAquarium, stabilityReadings, targetOverrides) : null;
-  const materialChanges = findMaterialChanges(readings, husbandryEvents, tasks);
-  const advisories = selectedAquarium ? buildAdvisories(selectedAquarium, readings, targetOverrides) : [];
+  const stability = useMemo(() => selectedAquarium ? calculateStabilityScore(selectedAquarium, stabilityReadings, targetOverrides) : null, [selectedAquarium, stabilityReadings, targetOverrides]);
+  const materialChanges = useMemo(() => findMaterialChanges(readings, husbandryEvents, tasks), [readings, husbandryEvents, tasks]);
+  const advisories = useMemo(() => selectedAquarium ? buildAdvisories(selectedAquarium, readings, targetOverrides) : [], [selectedAquarium, readings, targetOverrides]);
 
   return (
     <Screen wide={wide}
@@ -61,29 +63,29 @@ export default function HomeScreen() {
           <View style={wide && { flex: 1 }}>
           <Card>
             <View style={[styles.tankHeader, stack && { flexDirection: 'column', gap: 8 }]}>
-              <View style={{ flex: stack ? 0 : 1 }}>
+              <View style={textColumn(stack)}>
                 <Text style={[styles.tankName, stack && { fontSize: 16 }]}>{selectedAquarium.name}</Text>
                 <Text style={styles.tankMeta}>
                   {selectedAquarium.volumeGallons} gal · {selectedAquarium.type}
                 </Text>
               </View>
-              <View style={styles.localBadge}>
+              <View accessible accessibilityLabel="Stored locally on this device" style={styles.localBadge}>
                 <Ionicons color={Brand.green} name="shield-checkmark" size={14} />
                 <Text style={styles.localText}>Local</Text>
               </View>
             </View>
-            <View style={[styles.summaryRow, fontScale > 1.3 && { flexDirection: 'column', gap: 8 }]}>
-              <View style={[styles.summaryItem, fontScale > 1.3 && { flex: 0 }]}>
+            <View style={[styles.summaryRow, verticalTotals && { flexDirection: 'column', alignItems: 'stretch', gap: 12 }]}>
+              <View accessible style={[styles.summaryItem, textColumn(verticalTotals)]}>
                 <Text style={styles.summaryValue}>{readings.length === 250 ? '250+' : readings.length}</Text>
                 <Text style={styles.summaryLabel}>{readings.length === 1 ? 'reading' : 'readings'}</Text>
               </View>
-              {fontScale <= 1.3 && <View style={styles.divider} />}
-              <View style={[styles.summaryItem, fontScale > 1.3 && { flex: 0 }]}>
+              {!verticalTotals && <View style={styles.divider} />}
+              <View accessible style={[styles.summaryItem, textColumn(verticalTotals)]}>
                 <Text style={styles.summaryValue}>{openTasks}</Text>
                 <Text style={styles.summaryLabel}>{openTasks === 1 ? 'open task' : 'open tasks'}</Text>
               </View>
-              {fontScale <= 1.3 && <View style={styles.divider} />}
-              <View style={[styles.summaryItem, fontScale > 1.3 && { flex: 0 }]}>
+              {!verticalTotals && <View style={styles.divider} />}
+              <View accessible style={[styles.summaryItem, textColumn(verticalTotals)]}>
                 <Text style={styles.summaryValue}>{Object.keys(latest).length}</Text>
                 <Text style={styles.summaryLabel}>{Object.keys(latest).length === 1 ? 'parameter' : 'parameters'}</Text>
               </View>
@@ -144,7 +146,7 @@ export default function HomeScreen() {
                       size={22}
                     />
                   </View>
-                  <View style={[styles.insightBody, stack && { flex: 0 }]}>
+                  <View style={[styles.insightBody, textColumn(stack)]}>
                     <Text style={styles.insightTitle}>{advisory.title}</Text>
                     <Text style={styles.insightText}>{advisory.summary}</Text>
                     <Text style={styles.insightMeta}>{advisory.evidence.length} evidence point{advisory.evidence.length === 1 ? '' : 's'}</Text>
@@ -169,7 +171,7 @@ export default function HomeScreen() {
                   <View style={styles.insightIcon}>
                     <Ionicons color={Brand.cyan} name="git-compare-outline" size={21} />
                   </View>
-                  <View style={[styles.insightBody, stack && { flex: 0 }]}>
+                  <View style={[styles.insightBody, textColumn(stack)]}>
                     <Text style={styles.insightTitle}>{parameterCatalog[change.parameter].label}</Text>
                     <Text style={styles.insightText}>{change.summary}</Text>
                     <Text style={styles.insightMeta}>
@@ -266,15 +268,15 @@ const styles = StyleSheet.create({
   chipActive: { backgroundColor: Brand.cyanSoft, borderColor: Brand.cyan },
   chipText: { color: Brand.textMuted, fontSize: 13, fontWeight: '700' },
   chipTextActive: { color: Brand.cyan },
-  tankHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  tankHeader: { gap: 8, flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   tankName: { color: Brand.text, fontSize: 22, fontWeight: '800' },
   tankMeta: { color: Brand.textMuted, fontSize: 13, marginTop: 4, textTransform: 'capitalize' },
   localBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#0D382F', paddingHorizontal: 9, paddingVertical: 6, borderRadius: 10 },
   localText: { color: Brand.green, fontSize: 11, fontWeight: '800' },
   summaryRow: { flexDirection: 'row', alignItems: 'center', marginTop: 22 },
-  summaryItem: { flex: 1, alignItems: 'center' },
+  summaryItem: { alignItems: 'center' },
   summaryValue: { color: Brand.text, fontSize: 24, fontWeight: '900' },
-  summaryLabel: { color: Brand.textMuted, fontSize: 11, marginTop: 2 },
+  summaryLabel: { maxWidth: '100%', textAlign: 'center', color: Brand.textMuted, fontSize: 11, marginTop: 2 },
   divider: { height: 36, width: 1, backgroundColor: Brand.border },
   stabilityRow: { flexDirection: 'row', gap: 18, alignItems: 'center' },
   scoreLine: { flexDirection: 'row', alignItems: 'baseline', marginTop: 4 },
@@ -297,7 +299,7 @@ const styles = StyleSheet.create({
   advisoryIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: '#3A2816', alignItems: 'center', justifyContent: 'center' },
   insightCard: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: Brand.surface, borderColor: Brand.border, borderWidth: 1, borderRadius: 17, padding: 14 },
   insightIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: Brand.cyanSoft, alignItems: 'center', justifyContent: 'center' },
-  insightBody: { flex: 1 },
+  insightBody: { maxWidth: '100%' },
   insightTitle: { color: Brand.text, fontSize: 14, fontWeight: '800' },
   insightText: { color: Brand.textMuted, fontSize: 12, lineHeight: 17, marginTop: 3 },
   insightMeta: { color: Brand.textFaint, fontSize: 10, marginTop: 5 },

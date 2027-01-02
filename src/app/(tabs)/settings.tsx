@@ -1,3 +1,4 @@
+import { cardLayout, textColumn } from '@/components/app/reflow';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -19,7 +20,7 @@ const roadmap = [
 
 export default function SettingsScreen() {
   const { fontScale, width } = useWindowDimensions();
-  const stack = fontScale > 1.3 || width / fontScale < 330;
+  const { stack } = cardLayout(width, fontScale);
   const router = useRouter();
   const { deleteAquarium, loading, aquariums, getSelectedAquariumExportData, selectedAquarium } = useAppData();
   const [exporting, setExporting] = useState(false);
@@ -89,13 +90,13 @@ export default function SettingsScreen() {
       <View style={[styles.sectionHeader, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}><Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>Aquariums</Text><Text style={styles.count}>{aquariums.length}</Text></View>
       <Pressable accessibilityRole="button" onPress={() => router.push('/aquarium/new')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
         <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="add" size={21} /></View>
-        <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Add aquarium</Text><Text style={styles.menuBody}>Create another independent record</Text></View>
+        <View style={[styles.menuText, textColumn(stack)]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Add aquarium</Text><Text style={styles.menuBody}>Create another independent record</Text></View>
         {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
       </Pressable>
       {selectedAquarium ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/targets')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
           <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="options-outline" size={21} /></View>
-          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Parameter targets</Text><Text style={styles.menuBody}>Customize target ranges for {selectedAquarium.name}</Text></View>
+          <View style={[styles.menuText, textColumn(stack)]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Parameter targets</Text><Text style={styles.menuBody}>Customize target ranges for {selectedAquarium.name}</Text></View>
           {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
         </Pressable>
       ) : null}
@@ -103,7 +104,7 @@ export default function SettingsScreen() {
       {selectedAquarium ? (
         <Pressable accessibilityRole="button" onPress={() => router.push('/photos')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
           <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="images-outline" size={21} /></View>
-          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Photo timeline</Text><Text style={styles.menuBody}>Visual history for {selectedAquarium.name}</Text></View>
+          <View style={[styles.menuText, textColumn(stack)]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Photo timeline</Text><Text style={styles.menuBody}>Visual history for {selectedAquarium.name}</Text></View>
           {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
         </Pressable>
       ) : null}
@@ -113,19 +114,19 @@ export default function SettingsScreen() {
           <Text accessibilityRole="header" style={[styles.sectionTitle, stack && { fontSize: 15 }]}>Your data</Text>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting || deleting }} disabled={exporting || deleting} onPress={() => void runExport('backup')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
             <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="archive-outline" size={21} /></View>
-            <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Export BattleReef backup</Text><Text style={styles.menuBody}>Versioned full backup of records and managed photo files for {selectedAquarium.name}</Text></View>
+            <View style={[styles.menuText, textColumn(stack)]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Export BattleReef backup</Text><Text style={styles.menuBody}>Versioned full backup of records and managed photo files for {selectedAquarium.name}</Text></View>
             <Ionicons color={Brand.textFaint} name="share-outline" size={19} />
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: exporting || deleting }} disabled={exporting || deleting} onPress={() => void runExport('csv')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
             <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="document-text-outline" size={21} /></View>
-            <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Export water tests as CSV</Text><Text style={styles.menuBody}>Portable spreadsheet-friendly history with values, timestamps, sources, and notes</Text></View>
+            <View style={[styles.menuText, textColumn(stack)]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Export water tests as CSV</Text><Text style={styles.menuBody}>Portable spreadsheet-friendly history with values, timestamps, sources, and notes</Text></View>
             <Ionicons color={Brand.textFaint} name="share-outline" size={19} />
           </Pressable>
         </>
       ) : null}
       <Pressable accessibilityRole="button" onPress={() => router.push('/backup/restore')} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
         <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name="cloud-upload-outline" size={21} /></View>
-        <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Restore BattleReef backup</Text><Text style={styles.menuBody}>Validate and import a BattleReef archive as a separate aquarium</Text></View>
+        <View style={[styles.menuText, textColumn(stack)]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>Restore BattleReef backup</Text><Text style={styles.menuBody}>Validate and import a BattleReef archive as a separate aquarium</Text></View>
         {!stack && <Ionicons color={Brand.textFaint} name="chevron-forward" size={19} />}
       </Pressable>
       <Text style={styles.dataNote}>Full backups include readable BattleReef-managed photo files plus their metadata. Missing or legacy photo references remain represented and are reported during restore.</Text>
@@ -135,7 +136,7 @@ export default function SettingsScreen() {
           accessibilityState={{ disabled: loading || exporting || deleting, busy: deleting }}
           disabled={loading || exporting || deleting} onPress={confirmDeletion} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
           <Ionicons accessible={false} name="trash-outline" size={24} color={Brand.red} />
-          <View style={[styles.menuText, stack && { flex: 0 }]}>
+          <View style={[styles.menuText, textColumn(stack)]}>
             <Text style={[styles.menuTitle, { color: Brand.red }]}>{deleting ? 'Deleting…' : 'Delete aquarium'}</Text>
             <Text style={styles.menuBody}>{selectedAquarium.name}</Text>
           </View>
@@ -146,7 +147,7 @@ export default function SettingsScreen() {
       {roadmap.map((item) => (
         <View key={item.title} style={[styles.menuRow, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
           <View style={[styles.menuIcon, stack && { display: 'none' }]}><Ionicons color={Brand.cyan} name={item.icon} size={21} /></View>
-          <View style={[styles.menuText, stack && { flex: 0 }]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>{item.title}</Text><Text style={styles.menuBody}>{item.body}</Text></View>
+          <View style={[styles.menuText, textColumn(stack)]}><Text style={[styles.menuTitle, stack && { fontSize: 13 }]}>{item.title}</Text><Text style={styles.menuBody}>{item.body}</Text></View>
         </View>
       ))}
 
@@ -169,7 +170,7 @@ const styles = StyleSheet.create({
   count: { color: Brand.cyan, fontSize: 13, fontWeight: '900' },
   menuRow: { flexDirection: 'row', alignItems: 'center', gap: 13, backgroundColor: Brand.surface, borderColor: Brand.border, borderWidth: 1, borderRadius: 17, padding: 14 },
   menuIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: Brand.cyanSoft, alignItems: 'center', justifyContent: 'center' },
-  menuText: { flex: 1 },
+  menuText: { maxWidth: '100%' },
   menuTitle: { color: Brand.text, fontSize: 14, fontWeight: '800' },
   menuBody: { color: Brand.textMuted, fontSize: 12, lineHeight: 17, marginTop: 3 },
   dataNote: { color: Brand.textFaint, fontSize: 11, lineHeight: 17, paddingHorizontal: 3 },

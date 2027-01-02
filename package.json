@@ -1,7 +1,7 @@
 {
   "name": "battlereef-mobile",
   "main": "expo-router/entry",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "expo": "~58.1.5",
@@ -53,7 +53,7 @@
     "beta:check": "npm run security:audit && npm test && npm run typecheck && npm run lint && npm run doctor && npm run config:check && npm run export:web && npm run test:browser",
     "test": "node --import tsx --test tests/*.test.cjs",
     "tv:prepare": "node scripts/prepare-tv.cjs && node scripts/tv-assets.cjs",
-    "test:browser": "bash tests/browser.sh"
+    "test:browser": "bash tests/browser.sh && bash tests/browser.sh dist layout7"
   },
   "private": true,
   "overrides": {

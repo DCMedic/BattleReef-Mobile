@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { cardLayout, textColumn } from '@/components/app/reflow';
+import { useMemo, useState } from 'react';
 import { Choices, TimelineCharts } from '@/components/app/timeline-charts';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
@@ -32,12 +33,12 @@ type TimelineItem =
 
 export default function LogbookScreen() {
   const { fontScale, width } = useWindowDimensions();
-  const stack = fontScale > 1.3 || width / fontScale < 330;
+  const { stack } = cardLayout(width, fontScale);
   const [mode, setMode] = useState('History');
   const router = useRouter();
   const { equipment, husbandryEvents, inventoryEvents, livestock, loading, photos, readings, selectedAquarium, targetOverrides, tasks } = useAppData();
 
-  const timeline: TimelineItem[] = [
+  const timeline = useMemo<TimelineItem[]>(() => [
     ...readings.map((reading) => ({ kind: 'reading' as const, at: reading.recordedAt, id: reading.id, reading })),
     ...husbandryEvents.map((event) => ({ kind: 'husbandry' as const, at: event.occurredAt, id: event.id, event })),
     ...livestock.map((item) => ({ kind: 'livestock' as const, at: item.acquiredAt ?? item.createdAt, id: item.id, item })),
@@ -48,7 +49,7 @@ export default function LogbookScreen() {
     ...tasks
       .filter((task) => task.completedAt)
       .map((task) => ({ kind: 'task-completed' as const, at: task.completedAt!, id: `${task.id}-completed`, title: task.title })),
-  ].sort((a, b) => b.at.localeCompare(a.at));
+  ].sort((a, b) => b.at.localeCompare(a.at)), [readings, husbandryEvents, livestock, equipment, inventoryEvents, photos, tasks]);
 
   return (
     <Screen
@@ -85,11 +86,11 @@ export default function LogbookScreen() {
             status === 'unconfigured' ? Brand.textFaint :
             Brand.amber;
           return (
-            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
+            <View accessible key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={parameterCatalog[reading.parameter].icon} size={20} />
               </View>
-              <View style={[styles.details, stack && { flex: 0 }]}>
+              <View style={[styles.details, textColumn(stack)]}>
                 <View style={styles.labelRow}>
                   <Text style={styles.label}>{parameterCatalog[reading.parameter].label}</Text>
                   <View style={styles.sourceBadge}>
@@ -118,11 +119,11 @@ export default function LogbookScreen() {
             event.note,
           ].filter(Boolean).join(' · ');
           return (
-            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
+            <View accessible key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={config.icon} size={20} />
               </View>
-              <View style={[styles.details, stack && { flex: 0 }]}>
+              <View style={[styles.details, textColumn(stack)]}>
                 <Text style={styles.label}>{config.label}</Text>
                 <Text style={styles.time}>{formatWhen(event.occurredAt)}{details ? ` · ${details}` : ''}</Text>
               </View>
@@ -133,11 +134,11 @@ export default function LogbookScreen() {
         if (item.kind === 'photo') {
           const linked = livestock.find((entry) => entry.id === item.photo.linkedLivestockId);
           return (
-            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
+            <View accessible key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name="image-outline" size={20} />
               </View>
-              <View style={[styles.details, stack && { flex: 0 }]}>
+              <View style={[styles.details, textColumn(stack)]}>
                 <Text style={styles.label}>Photo added</Text>
                 <Text style={styles.time}>{formatWhen(item.at)}{linked ? ` · ${linked.name}` : ''}{item.photo.caption ? ` · ${item.photo.caption}` : ''}</Text>
               </View>
@@ -159,11 +160,11 @@ export default function LogbookScreen() {
             ? `${entity?.name ?? 'Inventory item'} · ${event.fromStatus ?? 'unknown'} → ${event.toStatus ?? 'unknown'}${event.note ? ' · '+event.note : ''}`
             : `${entity?.name ?? 'Inventory item'}${event.note ? ` · ${event.note}` : ''}`;
           return (
-            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
+            <View accessible key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={event.kind === 'service' ? 'construct-outline' : 'swap-horizontal-outline'} size={20} />
               </View>
-              <View style={[styles.details, stack && { flex: 0 }]}>
+              <View style={[styles.details, textColumn(stack)]}>
                 <Text style={styles.label}>{title}</Text>
                 <Text style={styles.time}>{formatWhen(item.at)} · {detail}</Text>
               </View>
@@ -174,11 +175,11 @@ export default function LogbookScreen() {
         if (item.kind === 'livestock' || item.kind === 'equipment') {
           const livestockItem = item.kind === 'livestock';
           return (
-            <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
+            <View accessible key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
               <View style={styles.icon}>
                 <Ionicons color={Brand.cyan} name={livestockItem ? 'fish-outline' : 'hardware-chip-outline'} size={20} />
               </View>
-              <View style={[styles.details, stack && { flex: 0 }]}>
+              <View style={[styles.details, textColumn(stack)]}>
                 <Text style={styles.label}>{livestockItem ? 'Livestock added' : 'Equipment installed'}</Text>
                 <Text style={styles.time}>{formatWhen(item.at)} · {item.item.name}</Text>
               </View>
@@ -188,11 +189,11 @@ export default function LogbookScreen() {
 
         const completed = item.kind === 'task-completed';
         return (
-          <View key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
+          <View accessible key={item.id} style={[styles.row, stack && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }]}>
             <View style={[styles.icon, completed && styles.completedIcon]}>
               <Ionicons color={completed ? Brand.green : Brand.cyan} name={completed ? 'checkmark-circle' : 'calendar-outline'} size={20} />
             </View>
-            <View style={[styles.details, stack && { flex: 0 }]}>
+            <View style={[styles.details, textColumn(stack)]}>
               <Text style={styles.label}>{completed ? 'Maintenance completed' : 'Maintenance scheduled'}</Text>
               <Text style={styles.time}>{formatWhen(item.at)} · {item.title}</Text>
             </View>
@@ -207,7 +208,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: Brand.surface, borderColor: Brand.border, borderWidth: 1, borderRadius: 17, padding: 14 },
   icon: { width: 42, height: 42, borderRadius: 13, backgroundColor: Brand.cyanSoft, alignItems: 'center', justifyContent: 'center' },
   completedIcon: { backgroundColor: '#0D382F' },
-  details: { flex: 1 },
+  details: { maxWidth: '100%' },
   labelRow: { flexDirection: 'row', alignItems: 'center', gap: 7, flexWrap: 'wrap' },
   label: { color: Brand.text, fontSize: 15, fontWeight: '800' },
   sourceBadge: { backgroundColor: Brand.cyanSoft, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 7 },

@@ -335,3 +335,26 @@ test('restore honors a chosen name, protects existing tanks and rejects invalid 
   await assert.rejects(restoreBackup(db, backup, undefined, 'nursery REEF'), /already in use/);
   assert.equal((await repo.listAquariums(db)).length, 2);
 });
+
+test('restored feeder lifecycle, notes and event history remain independent after restart', async t => {
+  const db = await database(t);
+  const aquarium = await repo.createAquarium(db, { ...tank, name: 'Isolation Reef', volumeGallons: 250 });
+  const original = await repo.createEquipment(db, aquarium.id, {
+    name: 'GHL Automatic Fish Feeder', manufacturer: 'GHL', model: 'Automatic Fish Feeder',
+    kind: 'other', status: 'active', installedAt: new Date().toISOString(), warrantyEndsAt: null, note: 'Preserve this note',
+  });
+  const backup = createBackup({ aquarium, equipment: [original], livestock: [], readings: [],
+    photos: [], tasks: [], inventoryEvents: [], targetOverrides: [], husbandryEvents: [] });
+  const id = await restoreBackup(db, parseAndValidateBackup(JSON.stringify(backup)), undefined, 'Restored Reef');
+  const [copy] = await repo.listEquipment(db, id);
+  assert.notEqual(copy.id, original.id);
+  assert.equal(copy.note, original.note);
+  assert.equal(copy.installedAt, original.installedAt);
+  await repo.updateEquipmentStatus(db, copy, 'spare');
+  await migrateDatabase(db);
+  assert.deepEqual((await repo.listEquipment(db, aquarium.id)).map(x => x.status), ['active']);
+  assert.deepEqual((await repo.listEquipment(db, id)).map(x => x.status), ['spare']);
+  assert.equal((await repo.listInventoryEvents(db, aquarium.id)).length, 0);
+  assert.equal((await repo.listInventoryEvents(db, id)).length, 1);
+  assert.deepEqual(await db.getAllAsync('PRAGMA foreign_key_check'), []);
+});
