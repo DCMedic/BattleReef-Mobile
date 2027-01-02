@@ -47,6 +47,11 @@
         "releaseStatus": "draft"
       },
       "ios": {}
+    },
+    "internalBuild6": {
+      "ios": {
+        "ascAppId": "6852904890"
+      }
     }
   }
 }

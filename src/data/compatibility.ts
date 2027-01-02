@@ -591,8 +591,14 @@ export function tankAdvisory(item: Animal, tank?: AquariumType, volumeGallons?: 
   const fresh = tank === 'freshwater' || tank === 'planted' || tank === 'pond';
   const warnings: string[] = [];
   const notes: string[] = [];
-  const uncertain = !!identityReviews[item.species];
-  if (uncertain) warnings.push('Confirm the species before relying on the supplier guidance.');
+  const review = identityReviews[item.species];
+  const uncertain = !!review;
+  if (review) {
+    const status = review.status === 'conflict' ? 'Conflicting identification'
+      : review.status === 'likely' ? 'Possible match only' : 'Name correction only';
+    warnings.push('Confirm the species before relying on the supplier guidance. ' +
+      status + ' · ' + item.species + ' / ' + review.reference + '.');
+  }
   const mismatch = (marine && item.habitat === 'Freshwater') || (fresh && item.habitat === 'Marine');
   if (item.species === 'Gobioides broussonnetii') {
     warnings.push('The violet goby occurs across salinities. Confirm its current water conditions before transfer.');

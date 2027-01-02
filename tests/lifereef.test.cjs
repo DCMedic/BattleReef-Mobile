@@ -69,16 +69,16 @@ test('current edition seeds an existing edition-10 database offline without modi
   t.after(() => sql.close());
   sql.exec(`CREATE TABLE reference_profiles (edition INTEGER NOT NULL, category TEXT NOT NULL, name TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(edition, category, name));
     CREATE TABLE equipment (name TEXT); INSERT INTO equipment VALUES ('My original skimmer'); PRAGMA user_version = 11`);
-  const previous = catalog.filter(p => p.category === 'equipment' && !['LifeReef','NooPsyche'].includes(p.manufacturer));
+  const previous = catalog.filter(p => p.category === 'equipment' && !['GHL','LifeReef','NooPsyche'].includes(p.manufacturer));
   sql.prepare("INSERT INTO reference_profiles SELECT 10, 'equipment', json_extract(value, '$.name'), value FROM json_each(?)").run(JSON.stringify(previous));
   const db = {
     execAsync: async s => sql.exec(s),
     runAsync: async (s,...args) => sql.prepare(s).run(...args),
     getAllAsync: async (s,...args) => sql.prepare(s).all(...args),
   };
-  assert.equal(edition, 12);
+  assert.equal(edition, 13);
   const result = await loadProfiles(db, 'equipment');
-  assert.equal(result.length, 518);
+  assert.equal(result.length, 523);
   assert.equal(result.filter(p => p.manufacturer === 'LifeReef').length, 14);
   assert.deepEqual(await loadProfiles(db, 'equipment'), result);
   assert.equal(sql.prepare('SELECT count(*) AS n FROM reference_profiles WHERE edition=10').get().n, 500);

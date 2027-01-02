@@ -62,12 +62,12 @@ test('NooPsyche lights warn for freshwater without mistaking watts, beam angle o
   }
 });
 
-test('edition 12 upgrades an edition-11 cache and preserves all prior profiles and owned equipment', async t => {
+test('edition 13 upgrades an edition-11 cache and preserves all prior profiles and owned equipment', async t => {
   const sql = new DatabaseSync(':memory:');
   t.after(() => sql.close());
   sql.exec(`CREATE TABLE reference_profiles (edition INTEGER NOT NULL, category TEXT NOT NULL, name TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(edition, category, name));
     CREATE TABLE equipment (name TEXT); INSERT INTO equipment VALUES ('My existing light'); PRAGMA user_version = 11`);
-  const prior = catalog.filter(p => p.category === 'equipment' && p.manufacturer !== 'NooPsyche');
+  const prior = catalog.filter(p => p.category === 'equipment' && !['GHL','NooPsyche'].includes(p.manufacturer));
   assert.equal(prior.length, 514);
   sql.prepare("INSERT INTO reference_profiles SELECT 11, 'equipment', json_extract(value, '$.name'), value FROM json_each(?)").run(JSON.stringify(prior));
   const db = {
@@ -75,9 +75,9 @@ test('edition 12 upgrades an edition-11 cache and preserves all prior profiles a
     runAsync: async (s,...args) => sql.prepare(s).run(...args),
     getAllAsync: async (s,...args) => sql.prepare(s).all(...args),
   };
-  assert.equal(edition, 12);
+  assert.equal(edition, 13);
   const found = await loadProfiles(db, 'equipment');
-  assert.equal(found.length, 518);
+  assert.equal(found.length, 523);
   assert.deepEqual(found.filter(p => p.manufacturer === 'NooPsyche').map(p => p.name).sort(), fixtures.map(p => p.name).sort());
   for (const item of prior) assert.deepEqual(found.find(p => p.name === item.name), item);
   assert.equal(found.filter(p => p.manufacturer === 'LifeReef').length,14);

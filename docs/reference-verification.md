@@ -1,5 +1,11 @@
 # Reference Library verification register
 
+## Edition 13 · January 2, 2027
+
+The [ITIS record](https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=70119) lists Astraea tecta under Lithopoma tectum. The eight WoRMS Aphia records below were checked using the [registry service](https://www.marinespecies.org/rest/). All eight returned accepted names matching the reference column. This confirms the target names only. Four supported corrections remain searchable, four candidate matches remain unindexed, and the conflicting Pavona record remains on hold. Each warning now displays both labels and the level of uncertainty before Add. Preserve original names on existing records.
+
+Photo review covered 169 species requests against GBIF and iNaturalist. Six research-grade observation photographs and eight collection specimens were accepted. Collection material has a separate caption. Do not infer live color or cultivar from a preserved specimen. Remaining requests include 155 species photos, 172 exact varieties and five identification holds. See the [credits](reference-library.md) and [worklist](photo-review.md).
+
 ## Edition 10 · 28 December 2026
 
 ### Nine supplier labels

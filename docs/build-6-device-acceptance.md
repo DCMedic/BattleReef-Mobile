@@ -4,7 +4,14 @@ Operation BattleReef 1.0 begins with a change to Inventory. The form now shows w
 
 ## Catalog baseline
 
-Edition 12 includes the [LifeReef](lifereef-skimmers.md) and [NooPsyche](noopsyche-lighting.md) catalogs. Preserve 1,500 livestock and 518 equipment entries. Keep the nine [identity flags](reference-verification.md) and [photo worklist](photo-review.md) open until evidence supports changes. Unrecognized entries and missing warnings provide no assurance of compatibility.
+Edition 13 adds five GHL devices and includes the [LifeReef](lifereef-skimmers.md) and [NooPsyche](noopsyche-lighting.md) catalogs. Preserve 1,500 livestock and 523 equipment entries. Keep the nine [identity flags](reference-verification.md) and [photo worklist](photo-review.md) open until evidence supports changes. Unrecognized entries and missing warnings provide no assurance of compatibility.
+
+## Edition 13 checks
+
+- In offline Inventory, search for ProfiLux 4 and 4e. Check the model and make sure the base measurements differ. Select the feeder and both Doser 2.2 models. EXT requires an external controller. No record may pair or command hardware.
+- View Panda Goby, Pavona Coral and Red Knob Sea Star. Verify the possible match, conflict and spelling correction appear before Add. No warning should imply a confirmed specimen.
+- Check a preserved specimen (Alveopora ocellata), an in-water photograph (Neolamprologus brevis) and a text-only listing (Acropora arabensis). Compare source and rights links online. Verify the app still works offline.
+- Confirm the release screen displays 0.9.3 (6) in TestFlight and the prior build remains available to existing testers.
 
 ## Review record · January 2, 2027
 

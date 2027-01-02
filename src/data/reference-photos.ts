@@ -7,10 +7,81 @@ type Credit = {
   license: string;
   terms: string;
   ratio: number;
+  specimen?: boolean;
 };
 
 // Existing Commons thumbnails. No modifications to the photographs.
 export const photos: Partial<Record<string, Credit>> = {
+  'Argolebias nigripinnis': {
+    image: require('../../assets/reference/argolebias-nigripinnis-ed13.jpg'), ratio: 500/225,
+    title: "https://www.inaturalist.org/photos/323683382", author: "Ivan Grela",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Leiarius marmoratus': {
+    image: require('../../assets/reference/leiarius-marmoratus-ed13.jpg'), ratio: 500/291,
+    title: "https://www.inaturalist.org/photos/671998758", author: "Wairambar Rainforest",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Hoplisoma leucomelas': {
+    image: require('../../assets/reference/hoplisoma-leucomelas-ed13.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/726562616", author: "Pablo Silva",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Cryptocentrus pavoninoides': {
+    image: require('../../assets/reference/cryptocentrus-pavoninoides-ed13.jpg'), ratio: 375/500,
+    title: "https://www.inaturalist.org/photos/771851111", author: "Schrodiskitten",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Neolamprologus brevis': {
+    image: require('../../assets/reference/neolamprologus-brevis-ed13.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/777681576", author: "Zach Johnson",
+    license: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  'Megalodoras uranoscopus': {
+    image: require('../../assets/reference/megalodoras-uranoscopus-ed13.jpg'), ratio: 500/375,
+    title: "https://www.inaturalist.org/photos/13309056", author: "allan7",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  'Alveopora ocellata': {
+    image: require('../../assets/reference/alveopora-ocellata-ed13.jpg'), ratio: 640/427,
+    title: "https://www.gbif.org/occurrence/1320402342", author: "Smithsonian Institution, NMNH, Invertebrate Zoology (Andrew Baird)",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
+  'Aponogeton longiplumulosus': {
+    image: require('../../assets/reference/aponogeton-longiplumulosus-ed13.jpg'), ratio: 1082/1920,
+    title: "https://www.gbif.org/occurrence/2513507287", author: "Naturalis Biodiversity Center",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
+  'Cryptocoryne undulata': {
+    image: require('../../assets/reference/cryptocoryne-undulata-ed13.jpg'), ratio: 1083/1920,
+    title: "https://www.gbif.org/occurrence/2513714832", author: "Naturalis Biodiversity Center",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
+  'Aponogeton boivinianus': {
+    image: require('../../assets/reference/aponogeton-boivinianus-ed13.jpg'), ratio: 1232/1920,
+    title: "https://www.gbif.org/occurrence/2515845556", author: "Naturalis Biodiversity Center",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
+  'Cryptocoryne nurii': {
+    image: require('../../assets/reference/cryptocoryne-nurii-ed13.jpg'), ratio: 1535/2000,
+    title: "https://www.gbif.org/occurrence/2592239088", author: "Smithsonian Institution, NMNH, Botany (Conveyor Belt)",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
+  'Cryptocoryne affinis': {
+    image: require('../../assets/reference/cryptocoryne-affinis-ed13.jpg'), ratio: 1533/2000,
+    title: "https://www.gbif.org/occurrence/2592315420", author: "Smithsonian Institution, NMNH, Botany (Conveyor Belt)",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
+  'Anubias gracilis': {
+    image: require('../../assets/reference/anubias-gracilis-ed13.jpg'), ratio: 1172/1920,
+    title: "https://www.gbif.org/occurrence/3771098365", author: "Naturalis Biodiversity Center",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
+  'Aponogeton ulvaceus': {
+    image: require('../../assets/reference/aponogeton-ulvaceus-ed13.jpg'), ratio: 1513/2000,
+    title: "https://www.gbif.org/occurrence/6341268321", author: "Smithsonian Institution, NMNH, Botany (Ingrid P. Lin)",
+    license: 'CC0', terms: 'https://creativecommons.org/publicdomain/zero/1.0/', specimen: true,
+  },
   "Lysimachia nummularia 'Aurea'": {
     image: require('../../assets/reference/lysimachia-nummularia-aurea-g.jpg'), ratio: 600/800,
     title: "Lysimachia_nummularia_Aurea_submers.jpg", author: "AquariaNR",

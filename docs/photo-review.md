@@ -1,6 +1,6 @@
-# Unillustrated livestock | Edition 10
+# Unillustrated livestock | Edition 13
 
-346 entries across 278 labels need photographs. The last column identifies the catalog record only. It grants no image rights.
+332 entries across 264 labels need photographs. The last column identifies the catalog record only. It grants no image rights.
 
 For an exact variety request a matching photograph with author, source, license, attribution wording and commercial redistribution rights for offline copies. Obtain direct identification evidence for disputed listings first. For an unambiguous species an identified taxon photograph can illustrate the species across listings. Do not claim that a species photo depicts a particular cultivar.
 
@@ -78,7 +78,6 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | coral | Alveopora fenestrata | Alveopora fenestrata | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207196) |
 | coral | Alveopora japonica | Alveopora japonica | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=289257) |
 | coral | Alveopora minuta | Alveopora minuta | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=289259) |
-| coral | Alveopora ocellata | Alveopora ocellata | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207202) |
 | coral | Alveopora Coral | Alveopora sp. | Exact trade or cultivar photo | [Listing or record](https://www.liveaquaria.com/products/alveopora-coral-1) |
 | coral | Alveopora superficialis | Alveopora superficialis | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207199) |
 | coral | Alveopora tizardi | Alveopora tizardi | Species photo | [Listing or record](https://www.marinespecies.org/aphia.php?p=taxdetails&id=207195) |
@@ -205,27 +204,21 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | coral | Colony Polyp, Ultra Colored | Zoanthus sp. | Exact trade or cultivar photo | [Listing or record](https://www.liveaquaria.com/products/colony-polyp-ultra-colored) |
 | fish | Whitebarred catfish | Agamyxis pectinifrons | Species photo | [Listing or record](https://www.fishbase.se/summary/Agamyxis-pectinifrons.html) |
 | fish | Redflank bloodfin | Aphyocharax rathbuni | Species photo | [Listing or record](https://www.fishbase.se/summary/Aphyocharax-rathbuni.html) |
-| fish | Blackfin pearlfish | Argolebias nigripinnis | Species photo | [Listing or record](https://www.fishbase.se/summary/Austrolebias-nigripinnis.html) |
 | fish | Banded Longfin Basslet | Belonepterygion fasciolatum | Species photo | [Listing or record](https://www.liveaquaria.com/products/banded-longfin-basslet) |
 | fish | Guitarrita | Bunocephalus coracoideus | Species photo | [Listing or record](https://www.fishbase.se/summary/Bunocephalus-coracoideus.html) |
 | fish | Carinotetraodon irrubesco | Carinotetraodon irrubesco | Species photo | [Listing or record](https://www.fishbase.se/summary/Carinotetraodon-irrubesco.html) |
 | fish | Blackwing hatchetfish | Carnegiella marthae | Species photo | [Listing or record](https://www.fishbase.se/summary/Carnegiella-marthae.html) |
 | fish | Mulleri Butterflyfish | Chelmon muelleri | Species photo | [Listing or record](https://www.liveaquaria.com/products/mulleri-butterflyfish) |
-| fish | Bluespotted Watchman Goby | Cryptocentrus pavoninoides | Species photo | [Listing or record](https://www.liveaquaria.com/products/bluespotted-watchman-goby) |
 | fish | Dascyllus auripinnis | Dascyllus auripinnis | Species photo | [Listing or record](https://www.fishbase.se/summary/Dascyllus-auripinnis.html) |
 | fish | Flying fox | Epalzeorhynchos kalopterum | Species photo | [Listing or record](https://www.fishbase.se/summary/Epalzeorhynchos-kalopterus.html) |
 | fish | Erythrinus erythrinus | Erythrinus erythrinus | Species photo | [Listing or record](https://www.fishbase.se/summary/Erythrinus-erythrinus.html) |
 | fish | Dwarf corydoras | Gastrodermus hastatus | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-hastatus.html) |
 | fish | January tetra | Hemigrammus hyanuary | Species photo | [Listing or record](https://www.fishbase.se/summary/Hemigrammus-hyanuary.html) |
 | fish | Candy Cane Wrasse | Hologymnosus rhodonotus | Species photo | [Listing or record](https://www.liveaquaria.com/products/candy-cane-wrasse) |
-| fish | False spotted catfish | Hoplisoma leucomelas | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-leucomelas.html) |
 | fish | Panda corydoras | Hoplisoma panda | Species photo | [Listing or record](https://www.fishbase.se/summary/Corydoras-panda.html) |
-| fish | Leiarius marmoratus | Leiarius marmoratus | Species photo | [Listing or record](https://www.fishbase.se/summary/Leiarius-marmoratus.html) |
 | fish | Caribbean Deepwater Cave Basslet | Liopropoma mowbrayi | Species photo | [Listing or record](https://www.liveaquaria.com/products/caribbean-deepwater-cave-basslet) |
 | fish | Long pectoral-fin minnow | Macrochirichthys macrochirus | Species photo | [Listing or record](https://www.fishbase.se/summary/Macrochirichthys-macrochirus.html) |
-| fish | Megalodoras uranoscopus | Megalodoras uranoscopus | Species photo | [Listing or record](https://www.fishbase.se/summary/Megalodoras-uranoscopus.html) |
 | fish | Helfrichi Firefish | Nemateleotris helfrichi | Species photo | [Listing or record](https://www.liveaquaria.com/products/helfrichi-firefish) |
-| fish | Neolamprologus brevis | Neolamprologus brevis | Species photo | [Listing or record](https://www.fishbase.se/summary/Neolamprologus-brevis.html) |
 | fish | Colin's Angelfish | Paracentropyge colini | Identify first | [Listing or record](https://www.liveaquaria.com/products/colins-angelfish-expert-only) |
 | fish | Bell's Flasher Wrasse | Paracheilinus bellae | Species photo | [Listing or record](https://www.liveaquaria.com/products/bells-flasher-wrasse) |
 | fish | Linespot Flasher Wrasse | Paracheilinus lineopunctatus | Species photo | [Listing or record](https://www.liveaquaria.com/products/linespot-flasher-wrasse) |
@@ -285,7 +278,6 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | plant | Alternanthera reineckii 'Red Ruby' | Alternanthera reineckii 'Red Ruby' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Alternantherareineckii%C2%B4RedRuby%C2%B4(30477)/29993) |
 | plant | Alternanthera reineckii 'Red' | Alternanthera reineckii 'Red' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Alternantherareineckii%27Red%27(107)/27802) |
 | plant | Anubias barteri var. nana 'Stardust' | Anubias barteri var. nana 'Stardust' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubias%C2%A0barteri%C2%A0var.%C2%A0nana%C2%A0%27Stardust%27(30611)/31036) |
-| plant | Anubias gracilis | Anubias gracilis | Species photo | [Listing or record](https://tropica.com/products/anubias-gracilis-101d) |
 | plant | Anubias nana 'Bigfoot' | Anubias nana 'Bigfoot' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasnana%27Bigfoot%27(30277)/22979) |
 | plant | Anubias nana 'Bonsai' | Anubias nana 'Bonsai' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasnana%27Bonsai%27(30028)/27828) |
 | plant | Anubias nana 'Gold' | Anubias nana 'Gold' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasnana%27Gold%27(785)/27818) |
@@ -294,22 +286,16 @@ Check the actual image, source ID, dimensions, authorship, terms and duplicates 
 | plant | Anubias nana 'Kirin' | Anubias nana 'Kirin' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasbarterivar.nana%C2%B4Kirin%C2%B4(30465)/29995) |
 | plant | Anubias nana 'Mbuna S' | Anubias nana 'Mbuna S' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/AnubiasnanaMbunaS(695)/27904) |
 | plant | Anubias nana 'Pinto' | Anubias nana 'Pinto' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Anubiasnana%27Pinto%27(30030)/27813) |
-| plant | Aponogeton boivinianus | Aponogeton boivinianus | Species photo | [Listing or record](https://tropica.com/products/aponogeton-boivinianus) |
-| plant | Aponogeton longiplumulosus | Aponogeton longiplumulosus | Species photo | [Listing or record](https://tropica.com/products/aponogeton-longiplumulosus) |
-| plant | Aponogeton ulvaceus | Aponogeton ulvaceus | Species photo | [Listing or record](https://tropica.com/products/aponogeton-ulvaceus) |
 | plant | Bucephalandra micrantha 'Needle Leaf' | Bucephalandra micrantha 'Needle Leaf' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Bucephalandramicrantha%27NeedleLeaf%27(30267)/22986) |
 | plant | Bucephalandra pygmaea 'Bukit Kelam' | Bucephalandra pygmaea | Species photo | [Listing or record](https://tropica.com/products/bucephalandra-pygmaea-bukit-kelam-139-tc) |
 | plant | Bucephalandra sordidula 'Blue' | Bucephalandra sordidula | Species photo | [Listing or record](https://tropica.com/products/bucephalandra-sordidula-blue) |
 | plant | Bucephalandra sp. 'Red Scorpio' | Bucephalandra sp. 'Red Scorpio' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Bucephalandrasp.%C2%B4RedScorpio%C2%B4(30511)/30170) |
 | plant | Bucephalandra sp. 'Serimbu Brown' | Bucephalandra sp. 'Serimbu Brown' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Bucephalandraspec.%27SerimbuBrown%27(30268)/22987) |
-| plant | Cryptocoryne affinis | Cryptocoryne affinis | Species photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocoryneaffinis(774)/27838) |
 | plant | Cryptocoryne affinis ' Dark Orange' | Cryptocoryne affinis ' Dark Orange' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocoryneaffinis%27DarkOrange%27(30594)/30765) |
 | plant | Cryptocoryne lucens | Cryptocoryne lucens | Species photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynelucens(648)/27840) |
 | plant | Cryptocoryne lutea | Cryptocoryne lutea | Species photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynelutea(435)/27841) |
 | plant | Cryptocoryne lutea 'Hobbit' | Cryptocoryne lutea 'Hobbit' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynelutea%27Hobbit%27(30031)/27842) |
-| plant | Cryptocoryne nurii | Cryptocoryne nurii | Species photo | [Listing or record](https://tropica.com/products/cryptocoryne-nurii) |
 | plant | Cryptocoryne sp. 'Flamingo' | Cryptocoryne sp. 'Flamingo' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynespec.%27Flamingo%27(945)/27772) |
-| plant | Cryptocoryne undulata 'Broad Leaf' | Cryptocoryne undulata | Species photo | [Listing or record](https://tropica.com/products/cryptocoryne-undulata-broad-leaf-110b-tc) |
 | plant | Cryptocoryne wendtii 'Broad Leaf' | Cryptocoryne wendtii 'Broad Leaf' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynewendtii%27BroadLeaf%27(30057)/22993) |
 | plant | Cryptocoryne wendtii 'Brown' | Cryptocoryne wendtii 'Brown' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynewendtii%27Brown%27(412)/27845) |
 | plant | Cryptocoryne wendtii 'Compact' | Cryptocoryne wendtii 'Compact' | Exact trade or cultivar photo | [Listing or record](https://dennerleplants.com/en/plants/plantdetails/Cryptocorynewendtii%27Compact%27(437)/27847) |

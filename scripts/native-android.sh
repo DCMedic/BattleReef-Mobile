@@ -1,5 +1,7 @@
 set -euo pipefail
 cd "$PROJECT"
+expected_version=$(node -p "require('./app.json').expo.version")
+expected_code=$(node -p "require('./app.json').expo.android.versionCode")
 export NODE_ENV=production
 node <<'JS'
 const fs=require('node:fs'), config=require('./app.json');
@@ -17,7 +19,7 @@ keytool -genkeypair -keystore app/debug.keystore -storepass android -keypass and
 cd app/build/outputs/apk/release
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 "$tools/apksigner" verify --print-certs app-release.apk
-"$tools/aapt" dump badging app-release.apk | grep "^package:" | grep -F ".lab'" | grep "versionName='0.9.1'"
+"$tools/aapt" dump badging app-release.apk | grep "^package:" | grep -F ".lab'" | grep -F "versionName='$expected_version'" | grep -F "versionCode='$expected_code'"
 "$tools/aapt" dump permissions app-release.apk | tee permissions.txt
 if grep -Eq 'RECORD_AUDIO|SYSTEM_ALERT_WINDOW|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE' permissions.txt; then exit 1; fi
 sha256sum app-release.apk > SHA256SUMS

@@ -1,4 +1,27 @@
-# Reference Library · 0.9.2 (4)
+# Reference Library · 0.9.3 (6)
+
+## Edition 13 · January 2, 2027
+
+1,500 livestock and 523 equipment profiles. GHL additions cover ProfiLux 4 and 4e, the Automatic Fish Feeder, and Doser 2.2 SA and EXT. Inventory only. Each model links to the corresponding manufacturer page.
+
+1168 profiles have reference images. [The remaining 332 entries](photo-review.md) use text. The following source images are distributed unchanged. A preserved specimen documents structure, not live coloration or a specific cultivar.
+
+| Record | Credit | License | Subject |
+| --- | --- | --- | --- |
+| [Argolebias nigripinnis](https://www.inaturalist.org/photos/323683382) | Ivan Grela | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Species photograph |
+| [Leiarius marmoratus](https://www.inaturalist.org/photos/671998758) | Wairambar Rainforest | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Species photograph |
+| [Hoplisoma leucomelas](https://www.inaturalist.org/photos/726562616) | Pablo Silva | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Species photograph |
+| [Cryptocentrus pavoninoides](https://www.inaturalist.org/photos/771851111) | Schrodiskitten | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Species photograph |
+| [Neolamprologus brevis](https://www.inaturalist.org/photos/777681576) | Zach Johnson | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Species photograph |
+| [Megalodoras uranoscopus](https://www.inaturalist.org/photos/13309056) | allan7 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Species photograph |
+| [Alveopora ocellata](https://www.gbif.org/occurrence/1320402342) | Smithsonian Institution, NMNH, Invertebrate Zoology (Andrew Baird) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
+| [Aponogeton longiplumulosus](https://www.gbif.org/occurrence/2513507287) | Naturalis Biodiversity Center | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
+| [Cryptocoryne undulata](https://www.gbif.org/occurrence/2513714832) | Naturalis Biodiversity Center | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
+| [Aponogeton boivinianus](https://www.gbif.org/occurrence/2515845556) | Naturalis Biodiversity Center | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
+| [Cryptocoryne nurii](https://www.gbif.org/occurrence/2592239088) | Smithsonian Institution, NMNH, Botany (Conveyor Belt) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
+| [Cryptocoryne affinis](https://www.gbif.org/occurrence/2592315420) | Smithsonian Institution, NMNH, Botany (Conveyor Belt) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
+| [Anubias gracilis](https://www.gbif.org/occurrence/3771098365) | Naturalis Biodiversity Center | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
+| [Aponogeton ulvaceus](https://www.gbif.org/occurrence/6341268321) | Smithsonian Institution, NMNH, Botany (Ingrid P. Lin) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Preserved specimen |
 
 From Inventory, open Add livestock or Add equipment. Type in the name field to search offline. Choose a result to fill the form, then review it before saving. To start from a custom name, choose Use custom name. Clearing the name also clears unchanged suggestions. Quantity and notes are personal fields and stay in the draft.
 

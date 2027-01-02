@@ -9,17 +9,22 @@ export async function loadProfiles(db: SQLiteDatabase, category: Profile['catego
     edition INTEGER NOT NULL, category TEXT NOT NULL, name TEXT NOT NULL, payload TEXT NOT NULL,
     PRIMARY KEY(edition, category, name))`);
   const seed = catalog.filter(item => item.category === category);
-  const read = () => db.getAllAsync<{ payload: string }>(
-    'SELECT payload FROM reference_profiles WHERE edition = ? AND category = ? ORDER BY name', edition, category);
+  const read = () => db.getAllAsync<{ name: string; payload: string }>(
+    'SELECT name, payload FROM reference_profiles WHERE edition = ? AND category = ? ORDER BY name', edition, category);
+  // A correct row count alone cannot detect stale guidance or a swapped profile.
+  const expected = new Map(seed.map(item => [item.name, JSON.stringify(item)]));
+  const valid = (rows: {name: string; payload: string}[]) =>
+    rows.length === seed.length && rows.every(row => expected.get(row.name) === row.payload);
   let rows = await read();
-  if (rows.length !== seed.length) {
+  if (!valid(rows)) {
     // Keep the bind count constant even on SQLite builds with a 999-variable limit.
     await db.runAsync(`INSERT OR REPLACE INTO reference_profiles (edition, category, name, payload)
       SELECT ?, ?, json_extract(value, '$.name'), value FROM json_each(?)`,
       edition, category, JSON.stringify(seed));
     rows = await read();
   }
-  return rows.map(row => JSON.parse(row.payload) as Profile);
+  // Ignore unexpected cache keys. Never delete inventory or use unchecked payloads.
+  return valid(rows) ? rows.map(row => JSON.parse(row.payload) as Profile) : seed;
 }
 
 const normalize = (text: string) => text.normalize('NFKD').toLowerCase()

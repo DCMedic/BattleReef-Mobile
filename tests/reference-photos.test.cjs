@@ -10,15 +10,15 @@ test('all bundled reference photos exist, have unique content, supported license
   const source = fs.readFileSync(path.join(root, 'src/data/reference-photos.ts'), 'utf8');
   const doc = fs.readFileSync(path.join(root, 'docs/reference-library.md'), 'utf8');
   const records = [...source.matchAll(/^  ['"](.+)['"]: \{\n\s+image: require\('\.\.\/\.\.\/([^']+)'\), ratio: (\d+)\/(\d+),\n\s+title: (.+), author: (.+),\n\s+license: '([^']+)', terms: '([^']+)',/gm)];
-  assert.equal(records.length, 1320);
+  assert.equal(records.length, 1334);
   const taxa = new Set(catalog.filter(p => p.category === 'livestock').map(p => p.species));
   const illustrated = new Set(records.map(row => row[1]));
-  assert.equal(illustrated.size, 1097);
-  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,1154);
+  assert.equal(illustrated.size, 1111);
+  assert.equal(catalog.filter(p => p.category === 'livestock' && illustrated.has(p.species)).length,1168);
   const missing = catalog.filter(p => p.category === 'livestock' && !illustrated.has(p.species));
   assert.equal(records.filter(row => row[1] === 'Protoreaster linckii').length,2);
   const queue = fs.readFileSync(path.join(root,'docs/photo-review.md'),'utf8');
-  assert.equal(missing.length,346);
+  assert.equal(missing.length,332);
   for (const item of missing) assert.ok(queue.includes('| ' + item.name + ' | ' + item.species + ' |'),item.name);
   for (const label of ['Pavona decussatus','Linckia teres','Paragobius lacunicolus','Euphyllia parancora','Paracentropyge colini'])
     assert.ok(!illustrated.has(label));

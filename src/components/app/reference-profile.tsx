@@ -53,7 +53,13 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
       {conflicts.map(reason => <Text key={reason} style={styles.body}>{reason}</Text>)}
       <Text style={styles.small}>Only selected tankmate risks are checked. Verify adult size and behavior separately. No stocking approval is implied.</Text>
     </View>}
+    {!photo && item.category === 'livestock' && (
+      <Text style={styles.small}>{review
+        ? 'Photo withheld until the identification is confirmed.'
+        : 'No verified photo for this entry. Check the source before identifying an animal or variety.'}</Text>
+    )}
     {photo && <>
+      {photo.specimen && <Text style={styles.small}>Preserved specimen · Live color and form may differ.</Text>}
       {views.length > 1 && <Pressable accessibilityRole="button" style={styles.link}
         onPress={() => setView(index => (index + 1) % views.length)}>
         <Text style={styles.anchor}>Next photo · {view + 1} of {views.length}</Text>
@@ -62,7 +68,7 @@ function ProfileDetails({ item, tank, volumeGallons }: Props) {
         <Image source={photo.image} accessible accessibilityLabel={(item.category === 'livestock' ? item.species : item.name) + ' reference photograph'}
         resizeMode="contain" style={{ width: '100%', height: '100%', borderRadius: 12 }} />
       </View>
-      <Text accessibilityLiveRegion="polite" style={styles.small}>Species photo by {photo.author} · {provider}</Text>
+      <Text accessibilityLiveRegion="polite" style={styles.small}>{photo.specimen ? 'Preserved specimen' : 'Species photo'} by {photo.author} · {provider}</Text>
     </>}
     <Text accessibilityRole="header" style={styles.heading}>
       {item.category === 'equipment' ? equipmentLabel : care?.scope ?? 'Identification'}

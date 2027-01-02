@@ -10,8 +10,10 @@ import { cultivars, eheim } from './supplier-edition';
 import { lifereef } from './lifereef-edition';
 import { noopsyche } from './noopsyche-edition';
 
-export const edition = 12;
-export const reviewed = '2026-12-30';
+import { ghl } from './ghl-edition';
+
+export const edition = 13;
+export const reviewed = '2027-01-02';
 
 type Identity = { name: string; aliases: string; source: string };
 export type Animal = Identity & {
@@ -313,4 +315,5 @@ export const catalog: readonly Profile[] = [
     'https://www.sicce.com/en/products/multifunction-pumps/syncra-silent.html', 'Ratings for 230–240 V, 50 Hz models.')),
   ...lifereef,
   ...noopsyche,
+  ...ghl,
 ];
